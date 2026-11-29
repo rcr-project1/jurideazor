@@ -1,6 +1,9 @@
-doc,page,gold,ocr
-loi_90_11,490,eval/ocr_quality/gold/loi_90_11_p490.txt,eval/ocr_quality/ocr_pages/loi_90_11_p490.txt
-loi_90_11,491,eval/ocr_quality/gold/loi_90_11_p491.txt,eval/ocr_quality/ocr_pages/loi_90_11_p491.txt
-loi_90_11,492,eval/ocr_quality/gold/loi_90_11_p492.txt,eval/ocr_quality/ocr_pages/loi_90_11_p492.txt
-loi_90_11,493,eval/ocr_quality/gold/loi_90_11_p493.txt,eval/ocr_quality/ocr_pages/loi_90_11_p493.txt
-loi_90_11,494,eval/ocr_quality/gold/loi_90_11_p494.txt,eval/ocr_quality/ocr_pages/loi_90_11_p494.txt
+doc,page,gold,ocr,lang
+loi_90_11,490,eval/ocr_quality/gold/fr/loi_90_11_p490.txt,eval/ocr_quality/ocr_pages/loi_90_11_p490.txt,fr
+loi_90_11,491,eval/ocr_quality/gold/fr/loi_90_11_p491.txt,eval/ocr_quality/ocr_pages/loi_90_11_p491.txt,fr
+loi_90_11,492,eval/ocr_quality/gold/fr/loi_90_11_p492.txt,eval/ocr_quality/ocr_pages/loi_90_11_p492.txt,fr
+loi_90_11,493,eval/ocr_quality/gold/fr/loi_90_11_p493.txt,eval/ocr_quality/ocr_pages/loi_90_11_p493.txt,fr
+loi_90_11,494,eval/ocr_quality/gold/fr/loi_90_11_p494.txt,eval/ocr_quality/ocr_pages/loi_90_11_p494.txt,fr
+loi_90_11,562,eval/ocr_quality/gold/ar/loi_90_11_ar_p562.txt,eval/ocr_quality/ocr_pages/loi_90_11_ar_p562.txt,ar
+loi_90_11,564,eval/ocr_quality/gold/ar/loi_90_11_ar_p564.txt,eval/ocr_quality/ocr_pages/loi_90_11_ar_p564.txt,ar
+loi_90_11,565,eval/ocr_quality/gold/ar/loi_90_11_ar_p565.txt,eval/ocr_quality/ocr_pages/loi_90_11_ar_p565.txt,ar
