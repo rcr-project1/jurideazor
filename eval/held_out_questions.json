@@ -1,0 +1,102 @@
+[
+  {
+    "id": "H1",
+    "question": "Que prévoit l'article 87 bis de la loi 90-11 sur le salaire national minimum garanti (SNMG) ?",
+    "lang": "fr",
+    "expected_article": "Art. 87 bis",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rules",
+    "notes": "Article ajouté par décret législatif 94-03, abrogé par loi 14-10 (2014). La réponse complète doit mentionner l'abrogation."
+  },
+  {
+    "id": "H2",
+    "question": "Quelle est la durée maximale de la période d'essai pour un travailleur nouvellement recruté ?",
+    "lang": "fr",
+    "expected_article": "Art. 18",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rag",
+    "notes": "6 mois max (12 pour haute qualification). Le PDF FR JORA imprime 'dix (10) mois' par erreur — le texte arabe dit 'ستة (06) أشهر' (6 mois). Rectificatif MTESS corrige à 6 mois."
+  },
+  {
+    "id": "H3",
+    "question": "Qu'est-ce que le travail de nuit selon la législation algérienne et quelles sont les restrictions d'âge applicables ?",
+    "lang": "fr",
+    "expected_article": "Art. 27, Art. 28",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rag",
+    "notes": "Art. 27: travail de nuit = 21h à 5h. Art. 28: interdit aux moins de 19 ans. Articles non modifiés."
+  },
+  {
+    "id": "H4",
+    "question": "Le travailleur a-t-il droit à un repos hebdomadaire, et quel jour est normalement prévu ?",
+    "lang": "fr",
+    "expected_article": "Art. 33",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rag",
+    "notes": "Une journée entière de repos par semaine, jour normal = vendredi. Article non modifié."
+  },
+  {
+    "id": "H5",
+    "question": "Comment est organisée la participation des travailleurs au sein de l'organisme employeur ?",
+    "lang": "fr",
+    "expected_article": "Art. 91, Art. 93, Art. 93 bis",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "graphrag",
+    "notes": "Art. 91 et 93 modifiés par ordonnance 96-21. Art. 93 bis ajouté par 96-21 (lieu de travail unique). GraphRAG doit signaler les modifications."
+  },
+  {
+    "id": "H6",
+    "question": "Quels sont les cas de suspension de plein droit de la relation de travail, y compris les ajouts récents ?",
+    "lang": "fr",
+    "expected_article": "Art. 64",
+    "expected_law": "loi-90-11, loi-22-16",
+    "source": "held-out",
+    "layer": "graphrag",
+    "notes": "Art. 64 original: 8 cas. Complété par loi 22-16 (2022): 9e cas = congé pour création d'entreprise. RAG seul risque de manquer le 9e cas."
+  },
+  {
+    "id": "H7",
+    "question": "ما هي الحالات التي يجوز فيها إبرام عقد عمل محدد المدة، وما دور مفتش العمل في مراقبة ذلك؟",
+    "lang": "ar",
+    "expected_article": "المادة 12, المادة 12 مكرر",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "graphrag",
+    "notes": "Art. 12 original: 4 cas CDD. Complété par ord. 96-21: 5e cas (activités temporaires). Art. 12 bis ajouté par 96-21: rôle de l'inspecteur du travail."
+  },
+  {
+    "id": "H8",
+    "question": "En 1995, quelles étaient les sanctions pénales prévues pour le recrutement illégal de jeunes travailleurs n'ayant pas l'âge requis ?",
+    "lang": "fr",
+    "expected_article": "Art. 140",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rules",
+    "notes": "En 1995 → v1 (1990): amende 1.000 à 2.000 DA, récidive 15j à 2 mois prison + double amende. Art. modifié en 2015 par ordonnance 15-01 (amende portée à 10.000–20.000 DA). La réponse doit utiliser les montants de 1990, pas ceux de 2015."
+  },
+  {
+    "id": "H9",
+    "question": "في سنة 1990، كيف كان يُحدَّد الخطأ الجسيم الذي يبرر التسريح التأديبي؟",
+    "lang": "ar",
+    "expected_article": "المادة 73",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rules",
+    "notes": "En 1990 → v1: pas de liste légale de fautes graves, qualification par le règlement intérieur de l'employeur. Après 1991 (loi 91-29) → v2: liste légale ajoutée. La réponse doit utiliser v1 (1990), pas v2."
+  },
+  {
+    "id": "H10",
+    "question": "Quelles formes de discrimination sont interdites dans les relations de travail en Algérie ?",
+    "lang": "fr",
+    "expected_article": "Art. 17",
+    "expected_law": "loi-90-11",
+    "source": "held-out",
+    "layer": "rag",
+    "notes": "Toute discrimination fondée sur l'âge, le sexe, la situation sociale/matrimoniale, les liens familiaux, les convictions politiques, l'affiliation syndicale est nulle et de nul effet. Article non modifié."
+  }
+]
