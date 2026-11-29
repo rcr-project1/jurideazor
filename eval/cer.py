@@ -1,6 +1,6 @@
 """Character Error Rate (CER) between a hand-typed reference and an OCR output.
 
-    .venv/bin/python src/eval/cer.py --ref eval/ar_truth/A1997003_p6.txt \
+    python eval/cer.py --ref eval/ocr_quality/gold/ar/A1997003_p6.txt \
         --hyp-page data/raw/joradp/text_v2/ar/1997/A1997003.txt:6 --lang ar
 
 CER = edit_distance(ref, hyp) / len(ref). 0.0 = identical, 1.0 = unusable.

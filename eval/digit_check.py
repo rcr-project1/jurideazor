@@ -10,8 +10,8 @@ What this can and cannot do (learned the hard way, 17/11):
     For accuracy use cer.py on an aligned span.
 
 Usage:
-    python src/eval/digit_check.py
-    python src/eval/digit_check.py --root data/raw/joradp/text_v2 \
+    python eval/digit_check.py
+    python eval/digit_check.py --root data/raw/joradp/text_v2 \
         --out data/processed/digit_check.csv
 """
 
