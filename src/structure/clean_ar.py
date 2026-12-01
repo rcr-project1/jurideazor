@@ -1,6 +1,6 @@
-"""Clean the Arabic OCR output (layout only, never letters, never numbers).
+"""Clean the Arabic OCR output.
 
-Rules, learned from an audit of the 5 files (see doc 021 §1):
+Phase 1 — layout cleaning (never letters, never numbers):
   * banner/header lines are dropped only in the FIRST 3 non-empty lines of a
     page (the Arabic running header is often glued with other junk, and a body
     line can legitimately start with "الموافق 11 يناير سنة 1997");
@@ -11,6 +11,14 @@ Rules, learned from an audit of the 5 files (see doc 021 §1):
   * digit-only lines are kept (a bare year is content, not a page number);
   * words are NOT joined across lines: Arabic is broken by spaces, not hyphens,
     so joining would invent words.
+
+Phase 2 — OCR artifact removal (conservative letter-level fixes):
+  * spurious trailing hamza (ء) after consonants that never precede a final
+    hamza in standard Arabic (ر, ل, ه, ن, د, etc.); hamza after ا, و, ي is
+    kept because those are legitimate Arabic word endings (بناء, سوء, شيء);
+  * double hamza (ءء → ء);
+  * trailing apostrophes after Arabic letters;
+  * isolated 1-2 letter Latin tokens surrounded by Arabic text.
 
 Usage:
     python src/structure/clean_ar.py
@@ -42,6 +50,64 @@ DIGITS_ONLY = re.compile(r"^[\d\s.,\-/]+$")
 ARABIC_INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 EXTENDED_INDIC = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
 INVISIBLE = re.compile("[\u200b-\u200f\u061c\u202a-\u202e\ufeff]")
+
+# --- Phase 2: OCR artifact patterns ---
+
+# Hamza after \u0627 \u0648 \u064a is legitimate (\u0628\u0646\u0627\u0621, \u0633\u0648\u0621, \u0634\u064a\u0621). After any other Arabic
+# letter it is an OCR artifact (\u0627\u0644\u062f\u0633\u062a\u0648\u0631\u0621, \u0627\u0644\u0639\u0645\u0644\u0621, \u0623\u0639\u0644\u0627\u0647\u0621).
+HAMZA_SAFE_PREDECESSORS = set("\u0627\u0648\u064a")
+SPURIOUS_HAMZA = re.compile(
+    r"([\u0600-\u06ff])\u0621(?=[\s.,\u061b;:!\u061f\n]|$)"
+)
+
+DOUBLE_HAMZA = re.compile(r"\u0621\u0621")
+
+TRAILING_APOSTROPHE = re.compile(r"([\u0600-\u06ff])'(?=\s|$)")
+MID_APOSTROPHE = re.compile(r"([\u0600-\u06ff])'(?=[\u0600-\u06ff])")
+
+# 1-2 Latin letters surrounded by whitespace, not adjacent to digits (which
+# would be part of a law reference like "90-11").
+ISOLATED_LATIN = re.compile(r"(?:(?<=\s)|(?<=^))([A-Za-z]{1,2})(?=\s|$)", re.MULTILINE)
+
+
+def fix_ocr_artifacts(text: str) -> tuple[str, dict[str, int]]:
+    """Remove OCR artifacts from Arabic text (phase 2)."""
+    counts = {"hamza_fixed": 0, "apostrophe_fixed": 0, "latin_removed": 0}
+
+    hamza_count = [0]
+
+    def _fix_spurious_hamza(match: re.Match) -> str:
+        if match.group(1) in HAMZA_SAFE_PREDECESSORS:
+            return match.group(0)
+        hamza_count[0] += 1
+        return match.group(1)
+
+    text = SPURIOUS_HAMZA.sub(_fix_spurious_hamza, text)
+    text, dbl = DOUBLE_HAMZA.subn("\u0621", text)
+    counts["hamza_fixed"] = hamza_count[0] + dbl
+
+    text, n1 = TRAILING_APOSTROPHE.subn(r"\1", text)
+    text, n2 = MID_APOSTROPHE.subn(r"\1 ", text)
+    counts["apostrophe_fixed"] = n1 + n2
+
+    latin_count = [0]
+    frozen = text
+
+    def _remove_latin(match: re.Match) -> str:
+        start, end = match.start(), match.end()
+        before = frozen[max(0, start - 2):start]
+        after = frozen[end:end + 2]
+        if re.search(r"\d", before + after):
+            return match.group(0)
+        latin_count[0] += 1
+        return " "
+
+    text = ISOLATED_LATIN.sub(_remove_latin, text)
+    counts["latin_removed"] = latin_count[0]
+
+    text = re.sub(r"  +", " ", text)
+
+    return text, counts
 
 
 def normalize(text: str) -> tuple[str, int]:
@@ -99,6 +165,10 @@ def clean_ar(text: str) -> tuple[str, dict[str, int]]:
         out_pages.append(page_text)
 
     cleaned = PAGE_SEP.join(p for p in out_pages if p)
+
+    cleaned, artifact_counts = fix_ocr_artifacts(cleaned)
+    counters.update(artifact_counts)
+
     counters["pages_kept"] = sum(1 for p in out_pages if p)
     counters["chars_before"] = before
     counters["chars_after"] = len(cleaned)
@@ -130,7 +200,8 @@ def main() -> int:
             f"{f.name}: {c['pages_kept']} pages, {c['chars_before']} -> {c['chars_after']} "
             f"({ratio:.3f}) | têtes {c['header_dropped']}, bandeaux {c['banner_dropped']}, "
             f"sommaire {c['toc_dropped']}, couverture {c['cover_dropped']}, "
-            f"ponctuation {c['orphan_dropped']}, lignes chiffres gardées {c['digit_lines_kept']}"
+            f"ponctuation {c['orphan_dropped']}, lignes chiffres gardées {c['digit_lines_kept']} "
+            f"| hamza {c['hamza_fixed']}, apo {c['apostrophe_fixed']}, latin {c['latin_removed']}"
         )
 
     report = Path(args.report)

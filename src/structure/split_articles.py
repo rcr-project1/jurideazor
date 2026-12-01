@@ -57,7 +57,7 @@ def normalize_article_number(number: str, lang: str) -> str:
     if lang == "fr":
         if number.lower() in {"1er", "ler"}:
             return "1"
-        return re.sub(r"\s+", "", number).lower()
+        return re.sub(r"\s+", " ", number).strip().lower()
 
     if lang == "ar":
         result = AR_ORDINALS.get(
