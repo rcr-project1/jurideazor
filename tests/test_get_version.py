@@ -40,3 +40,19 @@ def test_load_versions_preserves_real_entries():
 def test_get_version_rejects_invalid_iso_dates(query_date):
     with pytest.raises(ValueError):
         get_version("73", query_date)
+
+
+def test_article_87_bis_before_repeal_returns_original_version():
+    version = get_version("87 bis", "2010-01-01")
+
+    assert version is not None
+    assert version["action"] == "added"
+    assert version["date"] == "1994-04-11"
+
+
+def test_article_87_bis_after_repeal_returns_repealed_record():
+    version = get_version("87 bis", "2020-01-01")
+
+    assert version is not None
+    assert version["action"] == "repealed"
+    assert version["date"] == "2014-12-30"

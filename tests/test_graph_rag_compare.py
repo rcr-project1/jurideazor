@@ -77,8 +77,8 @@ def test_live_loads_root_env_without_exposing_api_key(
         value = Path(dotenv_path).read_text(encoding="utf-8").split("=", 1)[1]
         monkeypatch.setenv("GROQ_API_KEY", value.strip())
 
-    def fake_run_comparison(selected, dry_run, progress_path=None):
-        run_calls.append((selected, dry_run, progress_path))
+    def fake_run_comparison(selected, dry_run, progress_path=None, model=None):
+        run_calls.append((selected, dry_run, progress_path, model))
         return []
 
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
@@ -100,7 +100,7 @@ def test_live_loads_root_env_without_exposing_api_key(
     graph.main()
 
     assert load_calls == [root / ".env"]
-    assert run_calls == [([0], False, output_path)]
+    assert run_calls == [([0], False, output_path.resolve(), graph.DEFAULT_MODEL)]
     output = capsys.readouterr().out
     assert secret not in output
 
@@ -153,7 +153,7 @@ def test_live_output_refuses_to_overwrite_existing_file(tmp_path):
 
 def test_default_live_output_path_is_unchanged():
     assert graph.OUTPUT_PATH == (
-        graph.ROOT / "data" / "search" / "graphrag_live_results.json"
+        graph.ROOT / "eval" / "graphrag_results_full.json"
     )
 
 
@@ -163,8 +163,8 @@ def test_output_option_passes_custom_path_to_progressive_runner(
     output_path = tmp_path / "custom" / "results.json"
     run_calls = []
 
-    def fake_run_comparison(selected, dry_run, progress_path=None):
-        run_calls.append((selected, dry_run, progress_path))
+    def fake_run_comparison(selected, dry_run, progress_path=None, model=None):
+        run_calls.append((selected, dry_run, progress_path, model))
         return []
 
     monkeypatch.setenv("GROQ_API_KEY", "test-secret")
@@ -184,7 +184,9 @@ def test_output_option_passes_custom_path_to_progressive_runner(
 
     graph.main()
 
-    assert run_calls == [([1], False, output_path.resolve())]
+    assert run_calls == [
+        ([1], False, output_path.resolve(), graph.DEFAULT_MODEL)
+    ]
 
 
 def test_output_option_refuses_existing_custom_path(
@@ -213,18 +215,107 @@ def test_output_option_refuses_existing_custom_path(
     assert output_path.read_text(encoding="utf-8") == "previous results"
 
 
-def test_model_is_fixed_and_cli_does_not_accept_model_override(monkeypatch):
+def test_model_default_and_diagnostic_override_guard(monkeypatch):
     assert graph.DEFAULT_MODEL == "openai/gpt-oss-120b"
     monkeypatch.setattr(
         sys,
         "argv",
-        ["graph_rag_compare.py", "--dry-run", "--model", "another-model"],
+        [
+            "graph_rag_compare.py",
+            "--dry-run",
+            "--questions",
+            "0",
+            "--model",
+            "another-model",
+        ],
     )
 
     with pytest.raises(SystemExit) as exc_info:
         graph.main()
 
     assert exc_info.value.code == 2
+
+
+def test_model_override_is_only_allowed_for_diagnostic_runs(monkeypatch):
+    observed = []
+    monkeypatch.setattr(
+        graph,
+        "run_comparison",
+        lambda selected, dry_run, progress_path=None, model=None: (
+            observed.append(model) or []
+        ),
+    )
+    monkeypatch.setattr(graph, "print_summary", lambda results: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "graph_rag_compare.py",
+            "--dry-run",
+            "--questions",
+            "0",
+            "--model",
+            "diagnostic-model",
+            "--allow-diagnostic-model",
+        ],
+    )
+
+    graph.main()
+
+    assert observed == ["diagnostic-model"]
+
+
+def test_call_llm_returns_finish_reason_and_uses_configured_token_limit(
+    monkeypatch,
+):
+    observed = {}
+
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            self.chat = types.SimpleNamespace(
+                completions=types.SimpleNamespace(create=self.create)
+            )
+
+        def create(self, **kwargs):
+            observed.update(kwargs)
+            return types.SimpleNamespace(
+                choices=[
+                    types.SimpleNamespace(
+                        message=types.SimpleNamespace(content="partial"),
+                        finish_reason="length",
+                    )
+                ]
+            )
+
+    monkeypatch.setenv("GROQ_API_KEY", "test-secret")
+    monkeypatch.setitem(
+        sys.modules, "groq", types.SimpleNamespace(Groq=FakeGroq)
+    )
+
+    assert graph.call_llm([], model="diagnostic-model") == ("partial", "length")
+    assert observed["model"] == "diagnostic-model"
+    assert observed["max_tokens"] == 2048
+
+
+def test_call_llm_rejects_malformed_response_safely(monkeypatch):
+    class FakeGroq:
+        def __init__(self, **kwargs):
+            self.chat = types.SimpleNamespace(
+                completions=types.SimpleNamespace(
+                    create=lambda **kwargs: types.SimpleNamespace(choices=[])
+                )
+            )
+
+    monkeypatch.setenv("GROQ_API_KEY", "test-secret")
+    monkeypatch.setitem(
+        sys.modules, "groq", types.SimpleNamespace(Groq=FakeGroq)
+    )
+
+    with pytest.raises(graph.GroqRequestError) as exc_info:
+        graph.call_llm([])
+
+    assert exc_info.value.exception_type == "MalformedResponse"
+    assert exc_info.value.status_code is None
 
 
 def test_call_llm_uses_fixed_model_timeout_and_retries_transient_error(
@@ -250,7 +341,8 @@ def test_call_llm_uses_fixed_model_timeout_and_retries_transient_error(
             return types.SimpleNamespace(
                 choices=[
                     types.SimpleNamespace(
-                        message=types.SimpleNamespace(content="answer")
+                        message=types.SimpleNamespace(content="answer"),
+                        finish_reason="stop",
                     )
                 ]
             )
@@ -261,12 +353,13 @@ def test_call_llm_uses_fixed_model_timeout_and_retries_transient_error(
     )
     monkeypatch.setattr(graph.time, "sleep", delays.append)
 
-    assert graph.call_llm([]) == "answer"
+    assert graph.call_llm([]) == ("answer", "stop")
     init_kwargs = calls[0][1]
     request_kwargs = calls[1][1]
     assert init_kwargs["timeout"] == graph.HTTP_TIMEOUT_SECONDS
     assert init_kwargs["max_retries"] == 0
     assert request_kwargs["model"] == "openai/gpt-oss-120b"
+    assert request_kwargs["max_tokens"] == graph.MAX_COMPLETION_TOKENS
     assert sum(call[0] == "create" for call in calls) == graph.MAX_API_ATTEMPTS
     assert delays == [
         graph.BASE_RETRY_DELAY_SECONDS,
@@ -294,7 +387,10 @@ def test_call_llm_does_not_retry_permanent_errors_or_expose_api_key(
 
         def create(self, **kwargs):
             calls.append(kwargs)
-            raise PermanentAPIError(f"invalid credential {secret}")
+            raise PermanentAPIError(
+                f"invalid credential {secret}; Authorization: Bearer {secret}; "
+                f'"x-api-key": "{secret}"'
+            )
 
     monkeypatch.setenv("GROQ_API_KEY", secret)
     monkeypatch.setitem(
@@ -306,6 +402,9 @@ def test_call_llm_does_not_retry_permanent_errors_or_expose_api_key(
 
     assert len(calls) == 1
     assert secret not in str(exc_info.value)
+    assert exc_info.value.exception_type == "PermanentAPIError"
+    assert exc_info.value.status_code == 401
+    assert "[REDACTED]" in str(exc_info.value)
     assert secret not in capsys.readouterr().out
 
 
@@ -333,7 +432,8 @@ def test_call_llm_retries_rate_limit_and_server_errors(
             return types.SimpleNamespace(
                 choices=[
                     types.SimpleNamespace(
-                        message=types.SimpleNamespace(content="answer")
+                        message=types.SimpleNamespace(content="answer"),
+                        finish_reason="stop",
                     )
                 ]
             )
@@ -344,7 +444,7 @@ def test_call_llm_retries_rate_limit_and_server_errors(
     )
     monkeypatch.setattr(graph.time, "sleep", delays.append)
 
-    assert graph.call_llm([]) == "answer"
+    assert graph.call_llm([]) == ("answer", "stop")
     assert len(calls) == 2
     assert delays == [graph.BASE_RETRY_DELAY_SECONDS]
 
@@ -370,7 +470,8 @@ def test_call_llm_respects_retry_after_header(monkeypatch):
             return types.SimpleNamespace(
                 choices=[
                     types.SimpleNamespace(
-                        message=types.SimpleNamespace(content="answer")
+                        message=types.SimpleNamespace(content="answer"),
+                        finish_reason="stop",
                     )
                 ]
             )
@@ -381,7 +482,7 @@ def test_call_llm_respects_retry_after_header(monkeypatch):
     )
     monkeypatch.setattr(graph.time, "sleep", delays.append)
 
-    assert graph.call_llm([]) == "answer"
+    assert graph.call_llm([]) == ("answer", "stop")
     assert delays == [17.0]
 
 
@@ -405,14 +506,16 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     monkeypatch.setattr(graph, "load_versions", lambda: [])
     api_calls = []
 
-    def fake_call_llm(messages):
+    def fake_call_llm(messages, model=graph.DEFAULT_MODEL):
         api_calls.append(messages)
         graph.API_CALL_COUNT += 1
         if len(api_calls) == 3:
             raise graph.GroqRequestError("simulated transient failure")
         if len(api_calls) == 6:
-            return ""
-        return "completed answer"
+            return "", "stop"
+        if len(api_calls) == 8:
+            return "truncated text", "length"
+        return "completed answer", "stop"
 
     monkeypatch.setattr(graph, "call_llm", fake_call_llm)
     output_path = tmp_path / "graphrag_live_results.json"
@@ -428,6 +531,9 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     assert results[0]["status"] == "completed"
     assert results[0]["rag_status"] == "completed"
     assert results[0]["graphrag_status"] == "completed"
+    assert results[0]["rag_finish_reason"] == "stop"
+    assert results[0]["graphrag_finish_reason"] == "stop"
+    assert results[0]["model"] == graph.DEFAULT_MODEL
     assert results[0]["api_calls"] == 2
     assert results[1]["status"] == "error"
     assert "RAG-only: simulated transient failure" in results[1]["error"]
@@ -435,16 +541,37 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     assert results[1]["graphrag_answer"] == "completed answer"
     assert results[1]["rag_status"] == "error"
     assert results[1]["graphrag_status"] == "completed"
+    assert results[1]["rag_error"]["exception_type"] == "GroqRequestError"
     assert results[1]["api_calls"] == 2
     assert results[2]["status"] == "error"
     assert results[2]["rag_answer"] == "completed answer"
     assert results[2]["graphrag_answer"] == ""
     assert results[2]["rag_status"] == "completed"
     assert results[2]["graphrag_status"] == "error"
+    assert results[2]["graphrag_finish_reason"] == "stop"
     assert "empty answer" in results[2]["error"]
     assert results[2]["api_calls"] == 2
-    assert results[3]["status"] == "completed"
+    assert results[3]["status"] == "truncated"
+    assert results[3]["rag_status"] == "completed"
+    assert results[3]["graphrag_status"] == "truncated"
+    assert results[3]["graphrag_finish_reason"] == "length"
+    assert results[3]["model"] == graph.DEFAULT_MODEL
     assert graph.API_CALL_COUNT == 60
+
+
+@pytest.mark.parametrize(
+    ("answer", "finish_reason", "expected_status"),
+    [
+        ("valid response", "stop", "completed"),
+        ("partial response", "length", "truncated"),
+        ("", "stop", "error"),
+        ("   ", "stop", "error"),
+    ],
+)
+def test_completion_status_uses_finish_reason_and_nonempty_content(
+    answer, finish_reason, expected_status
+):
+    assert graph._completion_status(answer, finish_reason) == expected_status
 
 
 def test_final_summary_reports_status_call_count_and_output_path(
@@ -455,10 +582,30 @@ def test_final_summary_reports_status_call_count_and_output_path(
 
     graph.print_run_summary(
         [
-            {"rag_status": "completed", "graphrag_status": "completed"},
-            {"rag_status": "completed", "graphrag_status": "error"},
-            {"rag_status": "error", "graphrag_status": "completed"},
-            {"rag_status": "error", "graphrag_status": "error"},
+            {
+                "rag_status": "completed",
+                "graphrag_status": "completed",
+                "rag_answer": "RAG answer",
+                "graphrag_answer": "GraphRAG answer",
+            },
+            {
+                "rag_status": "completed",
+                "graphrag_status": "error",
+                "rag_answer": "RAG answer",
+                "graphrag_answer": None,
+            },
+            {
+                "rag_status": "error",
+                "graphrag_status": "completed",
+                "rag_answer": None,
+                "graphrag_answer": "GraphRAG answer",
+            },
+            {
+                "rag_status": "error",
+                "graphrag_status": "error",
+                "rag_answer": None,
+                "graphrag_answer": None,
+            },
         ],
         output_path,
     )
@@ -468,5 +615,30 @@ def test_final_summary_reports_status_call_count_and_output_path(
     assert "RAG réussi / GraphRAG échoué : 1" in output
     assert "GraphRAG réussi / RAG échoué : 1" in output
     assert "RAG et GraphRAG échoués : 1" in output
+    assert "RAG : completed=2, truncated=0, empty=2" in output
+    assert "GraphRAG : completed=2, truncated=0, empty=2" in output
+    assert f"Modèle : {graph.DEFAULT_MODEL}" in output
     assert "Nombre d'appels API : 7" in output
     assert str(output_path) in output
+
+
+def test_final_summary_counts_truncated_and_empty_pipeline_answers(
+    monkeypatch, capsys, tmp_path
+):
+    monkeypatch.setattr(graph, "API_CALL_COUNT", 2)
+
+    graph.print_run_summary(
+        [
+            {
+                "rag_status": "truncated",
+                "graphrag_status": "completed",
+                "rag_answer": "partial",
+                "graphrag_answer": "complete",
+            }
+        ],
+        tmp_path / "results.json",
+    )
+
+    output = capsys.readouterr().out
+    assert "RAG : completed=0, truncated=1, empty=0" in output
+    assert "GraphRAG : completed=1, truncated=0, empty=0" in output

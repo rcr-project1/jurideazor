@@ -7,36 +7,60 @@ sys.path.insert(0, str(ROOT))
 
 from src.search.get_version import get_version
 
-cases_path = ROOT / "eval" / "temporal_cases.json"
-cases = json.loads(cases_path.read_text(encoding="utf-8"))
+CASES_PATH = ROOT / "eval" / "temporal_cases.json"
 
-passed = 0
+EXPECTED_DATES = {
+    "T1": "1990-04-21",
+    "T2": "1991-12-21",
+    "T3": None,
+    "T4": "1996-07-09",
+    "T5": "1991-12-21",
+}
 
-for case in cases:
-    version = get_version(case["article"], case["date"])
 
-    if version is None:
-        result = "NOT YET CREATED"
-    else:
-        result = (
-            f"date={version['date']}, "
-            f"source={version.get('source')}, "
-            f"action={version.get('action')}"
-        )
+def main():
+    with CASES_PATH.open("r", encoding="utf-8-sig") as file:
+        cases = json.load(file)
 
-    print(f"\n{case['id']} | Article {case['article']} | {case['date']}")
-    print(f"Expected: {case['expected']}")
-    print(f"Retrieved: {result}")
+    passed = 0
+    failed = 0
 
-    if version is None:
-        success = case["id"] == "T3"
-    else:
-        success = version["date"] <= case["date"]
+    print("\nTEMPORAL EVALUATION")
+    print("=" * 55)
 
-    if success:
-        passed += 1
-        print("Result: PASS (version lookup)")
-    else:
-        print("Result: FAIL")
+    for case in cases:
+        case_id = case["id"]
+        article = case["article"]
+        query_date = case["date"]
+        expected_date = EXPECTED_DATES.get(case_id)
 
-print(f"\nTemporal lookup: {passed}/{len(cases)} scenarios passed")
+        version = get_version(article, query_date)
+        actual_date = version.get("date") if version else None
+
+        success = actual_date == expected_date
+
+        if success:
+            passed += 1
+            status = "PASS"
+        else:
+            failed += 1
+            status = "FAIL"
+
+        print(f"\n{case_id}: {status}")
+        print(f"Article: {article}")
+        print(f"Query date: {query_date}")
+        print(f"Expected version: {expected_date}")
+        print(f"Actual version:   {actual_date}")
+
+    total = passed + failed
+
+    print("\n" + "=" * 55)
+    print(f"Results: {passed}/{total} passed")
+    print(f"Failed:  {failed}")
+
+    if failed:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

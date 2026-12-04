@@ -37,9 +37,10 @@ SEARCH_RESULTS_PATH = DATA / "search" / "comparison_results.json"
 RELATIONS_PATH = DATA / "processed" / "relations.json"
 VERSIONS_PATH = DATA / "processed" / "article_versions.json"
 QUESTIONS_PATH = ROOT / "eval" / "test_questions.json"
-OUTPUT_PATH = DATA / "search" / "graphrag_live_results.json"
+OUTPUT_PATH = ROOT / "eval" / "graphrag_results_full.json"
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
+MAX_COMPLETION_TOKENS = 2048
 HTTP_TIMEOUT_SECONDS = 30.0
 MAX_API_ATTEMPTS = 6
 BASE_RETRY_DELAY_SECONDS = 1.0
@@ -319,6 +320,51 @@ def build_graphrag_messages(
 class GroqRequestError(RuntimeError):
     """Sanitized Groq failure that never includes request credentials."""
 
+    def __init__(
+        self,
+        message: str,
+        exception_type: str = "GroqRequestError",
+        status_code: int | None = None,
+    ) -> None:
+        self.exception_type = exception_type
+        self.status_code = status_code
+        super().__init__(message)
+
+    def as_dict(self) -> dict[str, str | int | None]:
+        return {
+            "exception_type": self.exception_type,
+            "status_code": self.status_code,
+            "message": str(self),
+        }
+
+
+def _safe_error_message(error: Exception, api_key: str) -> str:
+    message = str(error)
+    if api_key:
+        message = message.replace(api_key, "[REDACTED]")
+    message = re.sub(
+        r"""(?i)(["']?(?:authorization|x-api-key|api-key)["']?\s*[:=]\s*["']?)(?:bearer\s+)?[^"'\s,;}]+["']?""",
+        r"\1[REDACTED]",
+        message,
+    )
+    message = re.sub(r"\bgsk_[A-Za-z0-9_-]+\b", "[REDACTED]", message)
+    return message[:500] or "No additional error details."
+
+
+def _api_error(error: Exception, api_key: str) -> GroqRequestError:
+    status_code = getattr(error, "status_code", None)
+    if not isinstance(status_code, int):
+        status_code = None
+    message = _safe_error_message(error, api_key)
+    detail = f"{type(error).__name__}"
+    if status_code is not None:
+        detail += f" (HTTP {status_code})"
+    return GroqRequestError(
+        f"Groq API request failed: {detail}: {message}",
+        exception_type=type(error).__name__,
+        status_code=status_code,
+    )
+
 
 def _is_retryable_api_error(error: Exception) -> bool:
     retryable_names = {
@@ -381,7 +427,7 @@ def _retry_after_seconds(error: Exception) -> float | None:
     return None
 
 
-def call_llm(messages: list[dict]) -> str:
+def call_llm(messages: list[dict], model: str = DEFAULT_MODEL) -> tuple[str, str]:
     global API_CALL_COUNT
 
     api_key = os.getenv("GROQ_API_KEY")
@@ -399,26 +445,27 @@ def call_llm(messages: list[dict]) -> str:
             timeout=HTTP_TIMEOUT_SECONDS,
             max_retries=0,
         )
-    except Exception:
-        raise GroqRequestError("Could not initialize the Groq client.") from None
+    except Exception as error:
+        raise _api_error(error, api_key) from None
 
     for attempt in range(1, MAX_API_ATTEMPTS + 1):
         try:
             API_CALL_COUNT += 1
             response = client.chat.completions.create(
-                model=DEFAULT_MODEL,
+                model=model,
                 messages=messages,
                 temperature=0.1,
-                max_tokens=512,
+                max_tokens=MAX_COMPLETION_TOKENS,
             )
         except Exception as error:
             if not _is_retryable_api_error(error):
-                raise GroqRequestError(
-                    "Groq API request failed with a non-retryable error."
-                ) from None
+                raise _api_error(error, api_key) from None
             if attempt == MAX_API_ATTEMPTS:
+                final_error = _api_error(error, api_key)
                 raise GroqRequestError(
-                    f"Groq API request failed after {MAX_API_ATTEMPTS} attempts."
+                    f"{final_error} after {MAX_API_ATTEMPTS} attempts.",
+                    exception_type=final_error.exception_type,
+                    status_code=final_error.status_code,
                 ) from None
             retry_after = _retry_after_seconds(error)
             delay = (
@@ -430,10 +477,16 @@ def call_llm(messages: list[dict]) -> str:
             continue
 
         try:
-            return response.choices[0].message.content.strip()
-        except (AttributeError, IndexError, TypeError):
+            choice = response.choices[0]
+            content = choice.message.content
+            finish_reason = choice.finish_reason
+            if not isinstance(content, str) or not isinstance(finish_reason, str):
+                raise TypeError("response content or finish_reason has an invalid type")
+            return content.strip(), finish_reason
+        except (AttributeError, IndexError, TypeError, KeyError) as error:
             raise GroqRequestError(
-                "Groq API returned an invalid response."
+                f"Groq API returned a malformed response: {type(error).__name__}.",
+                exception_type="MalformedResponse",
             ) from None
 
     raise GroqRequestError("Groq API request failed.")
@@ -472,6 +525,16 @@ def _has_answer(answer: object) -> bool:
     return isinstance(answer, str) and bool(answer.strip())
 
 
+def _completion_status(answer: object, finish_reason: object) -> str:
+    if not _has_answer(answer):
+        return "error"
+    if finish_reason == "length":
+        return "truncated"
+    if finish_reason == "stop":
+        return "completed"
+    return "error"
+
+
 # ---------------------------------------------------------------------------
 # Main comparison
 # ---------------------------------------------------------------------------
@@ -480,6 +543,7 @@ def run_comparison(
     selected: list[int],
     dry_run: bool,
     progress_path: Path | None = None,
+    model: str = DEFAULT_MODEL,
 ) -> list[dict]:
     global API_CALL_COUNT
 
@@ -564,50 +628,84 @@ def run_comparison(
             print("\n  [DRY RUN] Skipping API calls")
             rag_answer = None
             graphrag_answer = None
+            rag_finish_reason = None
+            graphrag_finish_reason = None
             rag_status = "dry_run"
             graphrag_status = "dry_run"
             status = "dry_run"
+            rag_error = None
+            graphrag_error = None
         else:
             rag_answer = None
             graphrag_answer = None
+            rag_finish_reason = None
+            graphrag_finish_reason = None
             rag_status = "error"
             graphrag_status = "error"
-            errors = []
+            rag_error = None
+            graphrag_error = None
+            errors: list[str] = []
             for pipeline_name, messages in (
                 ("RAG-only", rag_msgs),
                 ("GraphRAG", graphrag_msgs),
             ):
                 print(f"\n  Calling LLM ({pipeline_name})...")
                 try:
-                    answer = call_llm(messages)
+                    answer, finish_reason = call_llm(messages, model)
                 except GroqRequestError as error:
+                    if pipeline_name == "RAG-only":
+                        rag_error = error.as_dict()
+                    else:
+                        graphrag_error = error.as_dict()
                     errors.append(f"{pipeline_name}: {error}")
                     print(f"  {pipeline_name} failed: {error}")
                     continue
 
                 if pipeline_name == "RAG-only":
                     rag_answer = answer
-                    if _has_answer(answer):
-                        rag_status = "completed"
-                    else:
-                        errors.append("RAG-only: Groq returned an empty answer.")
-                        print("  RAG-only failed: Groq returned an empty answer.")
+                    rag_finish_reason = finish_reason
+                    rag_status = _completion_status(answer, finish_reason)
+                    if rag_status == "error":
+                        message = (
+                            "Groq returned an empty answer."
+                            if not _has_answer(answer)
+                            else f"Unexpected finish_reason: {finish_reason}."
+                        )
+                        rag_error = {
+                            "exception_type": "InvalidCompletion",
+                            "status_code": None,
+                            "message": message,
+                        }
+                        errors.append(f"RAG-only: {message}")
                 else:
                     graphrag_answer = answer
-                    if _has_answer(answer):
-                        graphrag_status = "completed"
-                    else:
-                        errors.append("GraphRAG: Groq returned an empty answer.")
-                        print("  GraphRAG failed: Groq returned an empty answer.")
+                    graphrag_finish_reason = finish_reason
+                    graphrag_status = _completion_status(answer, finish_reason)
+                    if graphrag_status == "error":
+                        message = (
+                            "Groq returned an empty answer."
+                            if not _has_answer(answer)
+                            else f"Unexpected finish_reason: {finish_reason}."
+                        )
+                        graphrag_error = {
+                            "exception_type": "InvalidCompletion",
+                            "status_code": None,
+                            "message": message,
+                        }
+                        errors.append(f"GraphRAG: {message}")
                 print(f"  {pipeline_name} answer:\n    {answer[:300]}")
 
-            status = (
-                "completed"
-                if rag_status == "completed" and graphrag_status == "completed"
-                else "error"
-            )
+            pipeline_statuses = (rag_status, graphrag_status)
+            if "error" in pipeline_statuses:
+                status = "error"
+            elif "truncated" in pipeline_statuses:
+                status = "truncated"
+            else:
+                status = "completed"
             if errors:
                 error_message = "; ".join(errors)
+            else:
+                error_message = None
 
         results.append({
             "question_index": qi,
@@ -616,6 +714,11 @@ def run_comparison(
             "status": status,
             "rag_status": rag_status,
             "graphrag_status": graphrag_status,
+            "model": model,
+            "rag_finish_reason": rag_finish_reason,
+            "graphrag_finish_reason": graphrag_finish_reason,
+            "rag_error": rag_error,
+            "graphrag_error": graphrag_error,
             "error": error_message,
             "api_calls": API_CALL_COUNT - question_api_calls_before,
             "lang": lang,
@@ -693,7 +796,11 @@ def print_summary(results: list[dict]) -> None:
         print()
 
 
-def print_run_summary(results: list[dict], output_path: Path) -> None:
+def print_run_summary(
+    results: list[dict],
+    output_path: Path,
+    model: str = DEFAULT_MODEL,
+) -> None:
     both_succeeded = sum(
         result.get("rag_status") == "completed"
         and result.get("graphrag_status") == "completed"
@@ -719,12 +826,43 @@ def print_run_summary(results: list[dict], output_path: Path) -> None:
     print(f"  RAG réussi / GraphRAG échoué : {rag_only_succeeded}")
     print(f"  GraphRAG réussi / RAG échoué : {graphrag_only_succeeded}")
     print(f"  RAG et GraphRAG échoués : {both_failed}")
+    for pipeline, answer_key, status_key in (
+        ("RAG", "rag_answer", "rag_status"),
+        ("GraphRAG", "graphrag_answer", "graphrag_status"),
+    ):
+        completed = sum(
+            result.get(status_key) == "completed" for result in results
+        )
+        truncated = sum(
+            result.get(status_key) == "truncated" for result in results
+        )
+        empty = sum(
+            not _has_answer(result.get(answer_key)) for result in results
+        )
+        print(
+            f"  {pipeline} : completed={completed}, "
+            f"truncated={truncated}, empty={empty}"
+        )
+    print(f"  Modèle : {model}")
     print(f"  Nombre d'appels API : {API_CALL_COUNT}")
     print(f"  Fichier JSON : {output_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="GraphRAG comparison")
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_MODEL,
+        help=(
+            f"Model for the run (default: {DEFAULT_MODEL}); alternate models "
+            "require --allow-diagnostic-model and are for controlled diagnostics only"
+        ),
+    )
+    parser.add_argument(
+        "--allow-diagnostic-model",
+        action="store_true",
+        help="Permit --model to select a non-default model for diagnostics.",
+    )
     parser.add_argument("--dry-run", action="store_true",
                         help="Show prompts and graph context, skip API calls")
     parser.add_argument(
@@ -741,6 +879,11 @@ def main() -> None:
 
     selected = args.questions if args.questions is not None else SELECTED
     output_path = args.output.expanduser().resolve()
+    if args.model != DEFAULT_MODEL and not args.allow_diagnostic_model:
+        parser.error(
+            "a non-default model requires --allow-diagnostic-model; "
+            "the project evaluation model remains the default"
+        )
     if len(selected) == 0:
         print("Error: at least one question index must be selected.")
         sys.exit(1)
@@ -770,6 +913,7 @@ def main() -> None:
             selected,
             args.dry_run,
             progress_path=None if args.dry_run else output_path,
+            model=args.model,
         )
     except FileExistsError:
         print(
@@ -786,7 +930,7 @@ def main() -> None:
     if args.dry_run:
         print("Dry-run terminé : aucun appel API effectué et aucun fichier live écrasé.")
     else:
-        print_run_summary(results, output_path)
+        print_run_summary(results, output_path, args.model)
 
 
 if __name__ == "__main__":
