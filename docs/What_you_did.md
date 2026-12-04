@@ -40,7 +40,7 @@
 **Focus:** Write explicit rules, combine with LLM reasoning, practical case calculations.
 
 - **Nouha HAROUDI:**
-- **Hadil BOUKHALFA:**
+- **Hadil BOUKHALFA:*Created `eval/find_conflicts.py` and `eval/verify_relations.py`; generated `eval/relation_conflicts.json` and `eval/relation_verification.json`; reviewed 30 sampled relations (25/30 correct, 83.3%); and prepared `eval/cas_pratiques_gold.json` with five practical cases, including one missing-data case.*
 - **Rania Halima BENZERAFA:**
 - **Malak ALIOUAT:**
 
