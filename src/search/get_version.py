@@ -93,13 +93,15 @@ def _parse_iso_date(query_date: str) -> date:
         raise ValueError(f"Invalid ISO date: {query_date}") from exc
 
 
-def get_version(article: str | int, query_date: str) -> dict[str, Any] | None:
-    """Return the latest recorded version effective on query_date."""
+def get_version(
+    article: str | int, query_date: str | None = None
+) -> dict[str, Any] | None:
+    """Return the version effective on query_date, or the latest if omitted."""
     article_key = str(article).strip()
     if not article_key:
         return None
 
-    target_date = _parse_iso_date(query_date)
+    target_date = _parse_iso_date(query_date) if query_date is not None else date.max
     for entry in load_versions():
         if str(entry.get("article", "")).strip() != article_key:
             continue
