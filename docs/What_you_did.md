@@ -40,7 +40,7 @@
 **Focus:** Write explicit rules, combine with LLM reasoning, practical case calculations.
 
 - **Nouha HAROUDI:**
-- **Hadil BOUKHALFA:**
+- **Hadil BOUKHALFA:** Created `eval/find_conflicts.py` and `eval/verify_relations.py`; generated `eval/relation_conflicts.json` and `eval/relation_verification.json`; reviewed 30 sampled relations (25/30 correct, 83.3%); and prepared `eval/cas_pratiques_gold.json` with five practical cases, including one case documenting the unresolved discrepancy between the official French and Arabic versions of Article 18 of Law 90-11.
 - **Rania Halima BENZERAFA:**
 - **Malak ALIOUAT:**
 

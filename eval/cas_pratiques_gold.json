@@ -1,0 +1,84 @@
+[
+  {
+    "id": 1,
+    "question": "Un salarié effectue 45 heures pendant une semaine normale. Son salaire horaire normal est de 600 DA. Quel est le montant minimal dû pour ses heures supplémentaires, si les conditions légales de recours sont réunies ?",
+    "type": "calculation",
+    "articles_needed": [
+      "Art. 2 de l’ordonnance 97-03",
+      "Art. 31 et 32 de la loi 90-11"
+    ],
+    "steps": [
+      "1. La durée légale hebdomadaire est de 40 heures.",
+      "2. Heures supplémentaires = 45 - 40 = 5 heures.",
+      "3. Plafond ordinaire de l’article 31 : 20 % de 40 heures = 8 heures ; les 5 heures respectent ce plafond, sous réserve de l’article 07.",
+      "4. Majoration minimale : 50 %. Taux horaire minimal des heures supplémentaires = 600 × 1,5 = 900 DA.",
+      "5. Montant minimal = 5 × 900 = 4 500 DA."
+    ],
+    "answer": "Le salarié a effectué 5 heures supplémentaires. Leur rémunération minimale est de 4 500 DA, si les conditions légales de recours aux heures supplémentaires sont réunies.",
+    "source": "Art. 2 de l’ordonnance 97-03 et art. 31-32 de la loi 90-11. JORADP : https://www.joradp.dz/FTP/Jo-Francais/1997/F1997003.pdf et https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf"
+  },
+  {
+    "id": 2,
+    "question": "Un salarié a travaillé pendant 6 mois de la période de référence. Combien de jours de congé annuel rémunéré acquiert-il, en supposant qu’il ne relève pas d’un régime spécial ?",
+    "type": "calculation",
+    "articles_needed": [
+      "Art. 40 et 41 de la loi 90-11"
+    ],
+    "steps": [
+      "1. Le congé est calculé sur la période de référence définie à l’article 40.",
+      "2. Droit acquis = 2,5 jours par mois de travail.",
+      "3. Calcul : 6 × 2,5 = 15 jours calendaires.",
+      "4. Le plafond annuel ordinaire est de 30 jours calendaires."
+    ],
+    "answer": "Pour 6 mois de travail, le salarié acquiert 15 jours calendaires de congé annuel rémunéré, sous réserve des règles applicables à sa situation.",
+    "source": "Art. 40 et 41 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf"
+  },
+  {
+    
+  "id": 3,
+  "question": "Quelle est la durée maximale légale de la période d’essai pour un poste qui n’est pas de haute qualification ?",
+  "type": "rule_application",
+  "articles_needed": [
+    "Art. 18 de la loi 90-11"
+  ],
+  "steps": [
+    "1. La version française de l’article 18 indique un plafond général de dix (10) mois.",
+    "2. La version arabe officielle indique six (06) mois pour un poste qui n’est pas de haute qualification.",
+    "3. Les deux versions officielles divergent ; cet échantillon ne permet donc pas de fixer une réponse juridique unique sans vérification ou interprétation faisant autorité."
+  ],
+  "answer": "La réponse est indéterminée dans cet échantillon en raison d’une divergence entre les versions officielles : dix (10) mois dans le texte français et six (06) mois dans le texte arabe. Il faut signaler cette divergence et demander une vérification juridique faisant autorité.",
+  "source": "Art. 18 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf ; consulter aussi la version arabe officielle du même numéro."
+  },
+  {
+    "id": 4,
+    "question": "Le tribunal constate qu’un licenciement viole l’article 73. La réintégration est refusée par l’une des parties. Le salaire mensuel du travailleur est de 50 000 DA. Quel est le montant minimal de la compensation prévue par l’article 73-4 ?",
+    "type": "calculation",
+    "articles_needed": [
+      "Art. 73 et 73-4 de la loi 90-11"
+    ],
+    "steps": [
+      "1. Les faits précisent que le tribunal a constaté une violation de l’article 73.",
+      "2. Les faits précisent aussi que la réintégration est refusée par l’une des parties.",
+      "3. La compensation ne peut être inférieure à 6 mois de salaire.",
+      "4. Calcul du minimum : 6 × 50 000 = 300 000 DA."
+    ],
+    "answer": "La compensation minimale prévue par l’article 73-4 est de 300 000 DA. Le montant accordé peut être supérieur et les dommages-intérêts éventuels sont distincts.",
+    "source": "Art. 73-4 de la loi 90-11, modifié par l’art. 9 de l’ordonnance 96-21, JORADP n° 43 de 1996 : https://www.joradp.dz/FTP/Jo-Francais/1996/F1996043.pdf"
+  },
+  {
+    "id": 5,
+    "question": "Un salarié demande le calcul de son congé annuel rémunéré, mais ne précise pas combien de mois il a travaillé pendant la période de référence. Peut-on calculer son nombre exact de jours de congé ?",
+    "type": "missing_data",
+    "articles_needed": [
+      "Art. 40 et 41 de la loi 90-11"
+    ],
+    "steps": [
+      "1. L’article 41 prévoit 2,5 jours de congé par mois de travail.",
+      "2. Le nombre de mois travaillés pendant la période de référence n’est pas indiqué.",
+      "3. Sans cette donnée, le calcul exact est impossible.",
+      "4. Il faut demander le nombre de mois travaillés, puis appliquer la formule : mois travaillés × 2,5, dans la limite annuelle applicable."
+    ],
+    "answer": "Impossible de calculer le nombre exact de jours sans connaître le nombre de mois travaillés pendant la période de référence.",
+    "source": "Art. 40 et 41 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf"
+  }
+]
