@@ -42,6 +42,7 @@
 - **Nouha HAROUDI:**
 - **Hadil BOUKHALFA:** Created `eval/find_conflicts.py` and `eval/verify_relations.py`; generated `eval/relation_conflicts.json` and `eval/relation_verification.json`; reviewed 30 sampled relations (25/30 correct, 83.3%); and prepared `eval/cas_pratiques_gold.json` with five practical cases, including one case documenting the unresolved discrepancy between the official French and Arabic versions of Article 18 of Law 90-11.
 - **Rania Halima BENZERAFA:**
+- Created the legal reasoning engine (src/search/engine.py) and integrated it into the RAG pipeline (src/search/pipeline.py); developed the unit tests in tests/test_engine.py, achieving 5/5 passing tests; implemented the evaluation of legal rules on 10 questions, with 6/10 answers rated as helpful; evaluated the complete pipeline on five practical legal cases, obtaining 1 correct, 2 partially correct, and 2 incorrect answers; and prepared the experimental notebook juridazor2.ipynb to test the legal RAG pipeline, examine its results, and conduct further experiments.
 - **Malak ALIOUAT:**
 
 ---
