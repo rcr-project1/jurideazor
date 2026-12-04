@@ -16,14 +16,14 @@
     "family": "priority",
     "name_fr": "Lex specialis derogat legi generali",
     "description_fr": "La loi spéciale l'emporte sur la loi générale pour le détail qu'elle traite",
-    "description_ar": "القانون الخاص يفوز على القانون العام في التفاصيل التي يعالجها",
+    "description_ar": "القانون الخاص يقيّد القانون العام في المسائل التي ينظمها",
     "logic": "Si un décret d'application et la loi-cadre traitent du même sujet, le décret précise le détail",
     "trigger": "chunks from different law types (loi vs décret/ordonnance/arrêté) cover the same article",
     "action": "Signaler que le texte le plus spécifique prime pour le détail",
     "uses": ["relations.json", "corpus_index.csv"],
     "example": "Décret 91-519 précise les modalités d'application de loi 90-11 sur les commissions paritaires",
     "status": "not_implemented",
-    "status_reason": "Le corpus actuel (12 textes) ne contient que des lois, ordonnances et décrets législatifs, tous de même rang (rank=2). Aucun décret d'application n'est présent. La règle reste définie pour un enrichissement futur du corpus."
+    "status_reason": "corpus_index.csv (12 textes : 7 lois, 4 ordonnances, 1 décret législatif) donne le même rang (rank=2) à tous les textes. Des décrets et arrêtés d'application sont présents dans chunks.json et relations.json (ex. décret 91-519), mais sans rang ni lien vérifié vers leur loi-cadre. La règle ne peut donc pas être appliquée de façon fiable ; elle reste définie pour un enrichissement futur de corpus_index.csv."
   },
   {
     "id": "R3_repeal_priority",
@@ -42,7 +42,7 @@
     "family": "inheritance",
     "name_fr": "Propagation des modifications",
     "description_fr": "Si un article est modifié, les articles qui le référencent doivent utiliser la version modifiée",
-    "description_ar": "إذا تعدّلت مادة، كل المواد اللي تشير إليها لازم تستعمل النسخة المعدّلة",
+    "description_ar": "إذا عُدّلت مادة، وجب أن تستند المواد التي تحيل إليها إلى الصيغة المعدّلة",
     "logic": "Trouver les articles liés (N-1 à N-6, bis/ter) à un article modifié et signaler la dépendance",
     "trigger": "article has current_status = 'modified' AND related articles (N-x, bis) exist in versions data",
     "action": "Signaler que les articles liés se réfèrent à la version modifiée",
@@ -54,7 +54,7 @@
     "family": "inheritance",
     "name_fr": "Cascade d'abrogation",
     "description_fr": "L'abrogation d'un article peut rendre inopérants les articles qui en dépendent",
-    "description_ar": "إلغاء مادة ممكن يخلّي المواد اللي تعتمد عليها بدون أساس قانوني",
+    "description_ar": "إلغاء مادة قد يجعل المواد التي تعتمد عليها دون أساس قانوني",
     "logic": "Si article X est abrogé et article Y renvoie à X, signaler que Y est potentiellement affecté",
     "trigger": "article has current_status = 'repealed' AND other articles reference it",
     "action": "Avertir que les articles dépendants sont potentiellement sans base légale",
@@ -90,12 +90,12 @@
     "family": "chaining",
     "name_fr": "Chaîne inter-lois",
     "description_fr": "Reconstituer la chaîne complète quand plusieurs lois modifient successivement le même texte",
-    "description_ar": "إعادة بناء السلسلة الكاملة عندما عدة قوانين تعدّل نفس النص تباعا",
+    "description_ar": "إعادة بناء السلسلة الكاملة عندما تعدّل عدة قوانين النص نفسه تباعا",
     "logic": "Traverser relations.json en suivant source_law → target_law, collecter toutes les lois modificatrices d'un même texte cible",
     "trigger": "target_law appears in multiple relations with different source_laws",
     "action": "Lister toutes les lois qui ont modifié le texte cible, dans l'ordre chronologique",
     "uses": ["relations.json"],
-    "example": "Loi 90-11 modifiée par: 91-29, 96-21, 97-03, 15-01, 17-11 — chaîne de 5 lois modificatrices"
+    "example": "Loi 90-11 modifiée, complétée ou abrogée par : 91-29, 94-03, 96-21, 97-02, 97-03, 15-01, 17-11, 22-16 — chaîne de 8 textes modificateurs dans relations.json"
   },
   {
     "id": "R9_temporal_scope",
@@ -115,7 +115,7 @@
     "family": "chaining",
     "name_fr": "Vérification de complétude",
     "description_fr": "Collecter TOUS les articles pertinents y compris ceux ajoutés par des lois modificatives",
-    "description_ar": "جمع كل المواد المعنية بما فيها اللي أُضيفت بقوانين لاحقة",
+    "description_ar": "جمع كل المواد المعنية بما فيها التي أُضيفت بقوانين لاحقة",
     "logic": "Pour un article N, chercher aussi N bis, N ter, N-1 à N-6 dans article_versions + chunks. Pour un article complété, inclure les ajouts",
     "trigger": "article has current_status = 'completed' OR related bis/ter/N-x articles exist",
     "action": "Lister les articles complémentaires à inclure pour une réponse complète",
