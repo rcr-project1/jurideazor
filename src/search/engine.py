@@ -1,20 +1,28 @@
-
 """
 Legal Rules Engine for JuriDeazor.
 
 Main flow:
     Question + retrieved chunks
         -> Load legal data
-        -> Extract articles
+        -> Extract articles and laws
         -> Apply rules R1-R10
         -> Build enriched context
         -> Return context for the LLM prompt
 
 Important:
-- The latest recorded version is not automatically legally applicable.
-- A publication date is not automatically an effective date.
-- Relations are evidence, not proof of cross-article dependency.
-- Structural article numbering alone does not prove legal dependency.
+- The engine DECIDES which version to use (R1 = latest version,
+  R9 = latest version on or before the requested year) and tells
+  the LLM explicitly.
+- A repealed article is flagged decisively (R3) and its chunk is
+  labelled in the context so the LLM does not mix it with the
+  repealing text.
+- Every chunk is labelled with its law and article so the LLM never
+  sees chunks from different laws as a single text.
+- Publication date is not automatically an effective date.
+- Relations are evidence, not proof of legal dependency.
+- Structural article numbering does not prove legal dependency.
+- An article number without a verified law must never be used
+  to guess an article from another law.
 """
 
 from __future__ import annotations
@@ -38,6 +46,17 @@ VERSIONS_PATH = DATA_DIR / "article_versions.json"
 RELATIONS_PATH = DATA_DIR / "relations.json"
 RULES_PATH = Path(__file__).parent / "rules.json"
 
+# Shared vocabularies (used by R1, R3 and the chunk labelling).
+REPEALED_STATUSES = ("repealed", "abrogated", "abrogé", "abroge")
+REPEAL_ACTIONS = (
+    "repealed",
+    "repeal",
+    "abrogated",
+    "abrogation",
+    "abrogé",
+    "abroge",
+)
+
 
 # ============================================================
 # 2. DATA LOADING
@@ -45,6 +64,7 @@ RULES_PATH = Path(__file__).parent / "rules.json"
 
 def load_json(path):
     """Read a JSON file without modifying it."""
+
     if not path.exists():
         raise FileNotFoundError(f"File not found: {path}")
 
@@ -74,6 +94,11 @@ def load_data():
             "relations.json must contain a list."
         )
 
+    if not isinstance(rules, (dict, list)):
+        raise ValueError(
+            "rules.json must contain a JSON object or list."
+        )
+
     return {
         "article_versions": article_versions,
         "relations": relations,
@@ -93,7 +118,7 @@ def as_list(value):
 
 
 def normalize_law(value):
-    """Normalize law identifiers such as 90-11 or loi-90-11."""
+    """Normalize identifiers such as 90-11 or loi-90-11."""
 
     if value is None:
         return ""
@@ -101,12 +126,19 @@ def normalize_law(value):
     value = str(value).strip().lower()
     value = value.replace(" ", "")
 
-    value = re.sub(r"^(loi|law|قانون)-?", "", value)
+    value = re.sub(
+        r"^(loi|law|قانون|decret|décret|ordonnance)-?",
+        "",
+        value,
+        flags=re.IGNORECASE,
+    )
 
-    return value
+    return value.replace("_", "-")
 
 
 def normalize_article(value):
+    """Normalize article identifiers such as 73 bis or 73-1."""
+
     if value is None:
         return ""
 
@@ -116,11 +148,44 @@ def normalize_article(value):
     return value
 
 
+def law_from_source_file(source_file):
+    """
+    Extract a law identifier from a source filename.
+
+    Examples:
+        texts/1990/loi-90-11.txt -> 90-11
+        texts/1988/decret-88-08.txt -> 88-08
+
+    Return None when no clear identifier is found.
+    """
+
+    if not source_file:
+        return None
+
+    filename = Path(
+        str(source_file).replace("\\", "/")
+    ).stem.lower()
+
+    match = re.search(
+        r"(?:loi|law|decret|décret|ordonnance|ord|arrete|arrêté)"
+        r"[-_ ]*(\d{2,4}[-_]\d{1,3})",
+        filename,
+        re.IGNORECASE,
+    )
+
+    if not match:
+        return None
+
+    return match.group(1).replace("_", "-")
+
+
 # ============================================================
 # 4. DATE HELPERS
 # ============================================================
 
 def parse_date(value):
+    """Parse an ISO-like date."""
+
     if not value:
         return None
 
@@ -133,7 +198,8 @@ def parse_date(value):
 def version_date(version):
     """
     Prefer explicit effective_date.
-    Otherwise classify date as publication/recorded date.
+
+    If unavailable, use date as a publication/recorded date.
     """
 
     effective = parse_date(
@@ -154,25 +220,41 @@ def version_date(version):
 
 
 def sort_versions(versions):
+    """Sort versions chronologically; undated versions come last."""
 
     def sort_key(version):
         parsed, _ = version_date(version)
 
         return (
             parsed is None,
-            parsed or date.max
+            parsed or date.max,
         )
 
     return sorted(versions, key=sort_key)
 
 
 def extract_year(question):
+    """Extract a year between 1900 and 2099."""
+
     match = re.search(
         r"\b(19|20)\d{2}\b",
-        question or ""
+        question or "",
     )
 
     return int(match.group(0)) if match else None
+
+
+def version_label_of(version):
+    """Return a label such as 'v2', or 'non identifiée'."""
+
+    number = version.get("version")
+
+    if number is None or str(number).strip() == "":
+        return "non identifiée"
+
+    text = str(number).strip()
+
+    return text if text.lower().startswith("v") else f"v{text}"
 
 
 # ============================================================
@@ -180,26 +262,30 @@ def extract_year(question):
 # ============================================================
 
 def get_article_data(article, article_versions):
-    """Find an article by number and, when available, its law."""
+    """
+    Find an article using both its number and its law.
 
-    if isinstance(article, dict):
+    Strict behavior:
+    - Unknown law -> no lookup.
+    - No guessing from article number alone.
+    """
 
-        number = normalize_article(
-            article.get("article")
-            or article.get("article_number")
-            or article.get("number")
-        )
+    if not isinstance(article, dict):
+        return None
 
-        law = normalize_law(
-            article.get("law")
-            or article.get("law_id")
-        )
+    number = normalize_article(
+        article.get("article")
+        or article.get("article_number")
+        or article.get("number")
+    )
 
-    else:
-        number = normalize_article(article)
-        law = ""
+    law = normalize_law(
+        article.get("law")
+        or article.get("law_id")
+    )
 
-    matches = []
+    if not number or not law:
+        return None
 
     for item in article_versions:
 
@@ -214,26 +300,14 @@ def get_article_data(article, article_versions):
             item.get("law")
         )
 
-        if item_number != number:
-            continue
+        if item_number == number and item_law == law:
+            return item
 
-        if law and item_law != law:
-            continue
-
-        matches.append(item)
-
-    if not matches:
-        return None
-
-    # If no law was supplied, avoid silently selecting
-    # an ambiguous article from another law.
-    if not law and len(matches) > 1:
-        return None
-
-    return matches[0]
+    return None
 
 
 def get_versions(article_data):
+    """Return sorted version dictionaries."""
 
     if not article_data:
         return []
@@ -252,7 +326,6 @@ def get_versions(article_data):
 
 
 def get_article_status(article_data):
-
     if not article_data:
         return None
 
@@ -261,9 +334,43 @@ def get_article_status(article_data):
     ).strip().lower()
 
 
+def is_repeal_action(version):
+    return str(
+        version.get("action", "")
+    ).strip().lower() in REPEAL_ACTIONS
+
+
 # ============================================================
 # 6. ARTICLE EXTRACTION FROM RAG CHUNKS
 # ============================================================
+
+SOURCE_FILE_KEYS = (
+    "source_file",
+    "source",
+    "file",
+    "filename",
+    "file_name",
+    "path",
+)
+
+
+def first_source_file(*containers):
+    """Return the first source-file-like value found in the containers."""
+
+    for container in containers:
+
+        if not isinstance(container, dict):
+            continue
+
+        for key in SOURCE_FILE_KEYS:
+
+            value = container.get(key)
+
+            if value:
+                return value
+
+    return None
+
 
 def article_number_from_chunk(chunk):
     """Extract article number from a RAG chunk."""
@@ -298,9 +405,10 @@ def article_number_from_chunk(chunk):
     )
 
     patterns = [
-        r"\barticle\s+(\d+\s*(?:bis|ter)?)\b",
-        r"\bart\.\s*(\d+\s*(?:bis|ter)?)\b",
-        r"المادة\s+(\d+(?:\s*مكرر|\s*مكررًا)?)",
+        r"\barticle\s+(\d+\s*(?:bis|ter|quater)?)\b",
+        r"\bart\.\s*(\d+\s*(?:bis|ter|quater)?)\b",
+        # Matches both "المادة" and "المادّة" (with shadda).
+        r"المادّ?ة\s+(\d+(?:\s*مكرر|\s*مكررًا)?)",
     ]
 
     for pattern in patterns:
@@ -308,7 +416,7 @@ def article_number_from_chunk(chunk):
         match = re.search(
             pattern,
             text,
-            re.IGNORECASE
+            re.IGNORECASE,
         )
 
         if match:
@@ -321,12 +429,16 @@ def article_number_from_chunk(chunk):
 
 def extract_articles(items):
     """
-    Extract article and law information.
+    Extract article number and law identifier.
 
     Accepts:
     - RAG chunks
     - article dictionaries
-    - article numbers
+    - bare article numbers
+
+    Bare article numbers have no verified law and cannot be looked up.
+    The law is taken from the chunk fields, or else from the
+    source filename (e.g. texts/1990/loi-90-11.txt -> 90-11).
     """
 
     results = []
@@ -356,11 +468,17 @@ def extract_articles(items):
                 or metadata.get("law_id")
             )
 
+            source_file = first_source_file(item, metadata)
+
+            if not law:
+                law = law_from_source_file(source_file)
+
             if number:
 
                 results.append({
                     "article": normalize_article(number),
                     "law": law,
+                    "source_file": source_file,
                     "original": item,
                 })
 
@@ -369,10 +487,11 @@ def extract_articles(items):
             results.append({
                 "article": normalize_article(item),
                 "law": None,
+                "source_file": None,
                 "original": item,
             })
 
-    # Remove duplicate articles.
+    # Remove duplicate article/law pairs.
     unique = []
     seen = set()
 
@@ -380,7 +499,7 @@ def extract_articles(items):
 
         key = (
             item["article"],
-            normalize_law(item["law"])
+            normalize_law(item["law"]),
         )
 
         if key not in seen:
@@ -402,10 +521,10 @@ def parse_target_articles(value):
         73
         73;74
         73,74
+        73 et 74
         73-1
+        73 bis
         73 à 75
-
-    Structural article numbers are preserved.
     """
 
     if value is None:
@@ -430,10 +549,14 @@ def parse_target_articles(value):
     text = re.sub(
         r"^\s*[\w.-]+\s*:\s*",
         "",
-        text
+        text,
     )
 
-    parts = re.split(r"[;,]", text)
+    parts = re.split(
+        r"[;,]|\s+(?:et|and)\s+|\s+و\s*",
+        text,
+        flags=re.IGNORECASE,
+    )
 
     results = []
 
@@ -445,15 +568,19 @@ def parse_target_articles(value):
             continue
 
         # Preserve structural article numbers.
-        if re.fullmatch(r"\d+-\d+", part):
+        structural_match = re.fullmatch(
+            r"\d+(?:-\d+|bis|ter|quater)",
+            normalize_article(part),
+            re.IGNORECASE,
+        )
 
+        if structural_match:
             results.append(
                 normalize_article(part)
             )
-
             continue
 
-        # Expand explicitly written ranges only.
+        # Expand explicitly written numeric ranges only.
         range_match = re.fullmatch(
             r"(\d+)\s*(?:à|to)\s*(\d+)",
             part,
@@ -464,7 +591,7 @@ def parse_target_articles(value):
 
             start, end = map(
                 int,
-                range_match.groups()
+                range_match.groups(),
             )
 
             if 0 <= end - start <= 100:
@@ -491,9 +618,6 @@ def find_relations_for_article(article, relations):
         source_law/source_article
             ->
         target_law/target_articles
-
-    When the article law is known, relations without a matching
-    target_law are excluded.
     """
 
     if isinstance(article, dict):
@@ -511,6 +635,9 @@ def find_relations_for_article(article, relations):
         number = normalize_article(article)
         law = ""
 
+    if not number or not law:
+        return []
+
     matches = []
 
     for relation in relations:
@@ -522,8 +649,7 @@ def find_relations_for_article(article, relations):
             relation.get("target_law")
         )
 
-        # Do not mix articles belonging to different laws.
-        if law and target_law != law:
+        if target_law != law:
             continue
 
         targets = parse_target_articles(
@@ -540,6 +666,9 @@ def find_incoming_relations_for_law(law, relations):
     """Return recorded relations targeting a given law."""
 
     normalized = normalize_law(law)
+
+    if not normalized:
+        return []
 
     return [
         relation
@@ -560,17 +689,26 @@ def find_incoming_relations_for_law(law, relations):
 def find_structural_children(
     article_number,
     article_versions,
+    law=None,
 ):
     """
     Find structural children.
 
-    Example:
-        73 -> 73-1, 73-2, ..., 73-6
+    Examples:
+        73 -> 73-1, 73-2, 73bis, 73ter, 73quater
 
     Structural association does not prove legal dependency.
     """
 
     parent = normalize_article(article_number)
+
+    if not parent:
+        return []
+
+    pattern = re.compile(
+        rf"^{re.escape(parent)}(?:-\d+|bis|ter|quater)$",
+        re.IGNORECASE,
+    )
 
     children = []
 
@@ -583,11 +721,17 @@ def find_structural_children(
             item.get("article")
         )
 
-        if re.fullmatch(
-            re.escape(parent) + r"-\d+",
-            candidate
+        if not pattern.fullmatch(candidate):
+            continue
+
+        if (
+            law
+            and normalize_law(item.get("law"))
+            != normalize_law(law)
         ):
-            children.append(item)
+            continue
+
+        children.append(item)
 
     return children
 
@@ -595,15 +739,22 @@ def find_structural_children(
 def find_structural_parent(
     article_number,
     article_versions,
+    law=None,
 ):
-    """Find the parent of a structural article."""
+    """Find the numeric parent of N-x, Nbis, Nter or Nquater."""
 
     number = normalize_article(article_number)
 
-    if "-" not in number:
+    match = re.fullmatch(
+        r"(\d+)(?:-\d+|bis|ter|quater)",
+        number,
+        re.IGNORECASE,
+    )
+
+    if not match:
         return None
 
-    parent_number = number.split("-", 1)[0]
+    parent_number = match.group(1)
 
     for item in article_versions:
 
@@ -612,9 +763,18 @@ def find_structural_parent(
 
         if (
             normalize_article(item.get("article"))
-            == parent_number
+            != parent_number
         ):
-            return item
+            continue
+
+        if (
+            law
+            and normalize_law(item.get("law"))
+            != normalize_law(law)
+        ):
+            continue
+
+        return item
 
     return None
 
@@ -630,7 +790,6 @@ def add_result(
     details=None,
     status="applied",
 ):
-
     results.append({
         "rule": rule_id,
         "status": status,
@@ -645,27 +804,109 @@ def add_result(
 
 def apply_r1(article_data, results):
     """
-    R1: Record version history.
+    R1 (lex posterior): the most recent recorded version replaces
+    the previous ones, and the engine says so explicitly.
 
-    Does not automatically declare the latest version
-    legally applicable.
+    A single version produces no R1 note.
+
+    If the most recent version is itself the repeal of a repealed
+    article, R1 stays silent: telling the LLM "use v2" would mean
+    "use the repeal record". R3 gives the decisive instruction.
     """
 
     versions = get_versions(article_data)
 
-    if not versions:
+    if len(versions) <= 1:
         return
+
+    dated_versions = []
+
+    for version in versions:
+
+        parsed, date_type = version_date(version)
+
+        if parsed is not None:
+            dated_versions.append(
+                (parsed, version, date_type)
+            )
+
+    if dated_versions:
+
+        selected_date, selected, date_type = max(
+            dated_versions,
+            key=lambda item: item[0],
+        )
+
+    else:
+
+        selected = versions[-1]
+        selected_date = None
+        date_type = "unknown"
+
+    if (
+        is_repeal_action(selected)
+        and get_article_status(article_data) in REPEALED_STATUSES
+    ):
+        return
+
+    selected_info = {
+        "version": selected.get("version"),
+        "date": selected.get("date"),
+        "effective_date": selected.get("effective_date"),
+        "source": selected.get("source"),
+        "source_article": selected.get("source_article"),
+        "action": selected.get("action"),
+    }
+
+    date_label = (
+        selected_date.isoformat()
+        if selected_date
+        else "inconnue"
+    )
+
+    selected_label = version_label_of(selected)
+
+    source_label = (
+        selected.get("source")
+        or "non précisée"
+    )
+
+    previous = [
+        version
+        for version in versions
+        if version is not selected
+    ]
+
+    previous_label = ", ".join(
+        version_label_of(version)
+        for version in previous
+        if version.get("version") is not None
+    ) or "les versions précédentes"
 
     add_result(
         results,
         "R1",
-        "Historique des versions enregistré. "
-        "La dernière version enregistrée ne prouve pas, "
-        "à elle seule, qu'elle est actuellement applicable.",
+        (
+            f"Article {article_data.get('article')} "
+            f"(loi {article_data.get('law')}) : "
+            f"la version {selected_label} "
+            f"(source : {source_label}, date : {date_label}) "
+            f"remplace {previous_label}. "
+            f"Utiliser uniquement la version {selected_label} "
+            "pour répondre, sauf si la question vise une date antérieure."
+        ),
         {
             "number_of_versions": len(versions),
-            "last_recorded_version": versions[-1],
-            "legal_applicability_confirmed": False,
+            "selected_version": selected_info,
+            "previous_versions": [
+                {
+                    "version": version.get("version"),
+                    "date": version.get("date"),
+                    "source": version.get("source"),
+                }
+                for version in previous
+            ],
+            "selection_basis": date_type,
         },
     )
 
@@ -674,8 +915,9 @@ def apply_r2(article_data, results):
     """
     R2: Lex specialis.
 
-    Not implemented because the available dataset
-    does not provide enough verified conditions.
+    Not implemented because verified legal hierarchy and
+    sufficient relation data are not available.
+    Retained for compatibility; not called in the main pipeline.
     """
 
     add_result(
@@ -692,16 +934,17 @@ def apply_r2(article_data, results):
 
 
 def apply_r3(article_data, question, results):
-    """R3: Check repeal status."""
+    """
+    R3: Repeal status, while preserving historical questions.
+
+    When the repealing source and date are recorded, the message is
+    decisive: do not answer from the repealed text, apply the
+    repealing source's regime.
+    """
 
     status = get_article_status(article_data)
 
-    if status not in (
-        "repealed",
-        "abrogated",
-        "abrogé",
-        "abroge",
-    ):
+    if status not in REPEALED_STATUSES:
         return
 
     versions = get_versions(article_data)
@@ -711,29 +954,65 @@ def apply_r3(article_data, question, results):
     repeal_records = [
         version
         for version in versions
-        if str(
-            version.get("action", "")
-        ).strip().lower() in (
-            "repealed",
-            "repeal",
-            "abrogated",
-            "abrogation",
-            "abrogé",
-        )
+        if is_repeal_action(version)
     ]
+
+    # If the requested year is before the recorded repeal year,
+    # do not issue a current-repeal warning for that historical question.
+    if year and repeal_records:
+
+        repeal_dates = [
+            version_date(record)[0]
+            for record in repeal_records
+        ]
+
+        repeal_dates = [
+            value
+            for value in repeal_dates
+            if value is not None
+        ]
+
+        if repeal_dates:
+
+            first_repeal_date = min(repeal_dates)
+
+            if year < first_repeal_date.year:
+                return
+
+    latest = repeal_records[-1] if repeal_records else None
+
+    if latest:
+
+        src = latest.get("source") or "source non précisée"
+
+        message = (
+            f"Article {article_data.get('article')} "
+            f"(loi {article_data.get('law')}) ABROGÉ par "
+            f"{src} art. {latest.get('source_article')} "
+            f"({latest.get('date')}). "
+            f"Ne pas répondre à partir de son texte ; "
+            f"appliquer le régime de {src}. "
+            f"{latest.get('summary_fr') or ''}"
+        ).strip()
+
+    else:
+
+        message = (
+            "Le dataset indique que cet article est abrogé, mais "
+            "la source de l'abrogation n'est pas enregistrée."
+        )
 
     add_result(
         results,
         "R3",
-        "Le dataset indique que cet article est abrogé. "
-        "La date et la source de l'abrogation doivent être "
-        "vérifiées avant de conclure sur sa situation "
-        "à une date donnée.",
+        message,
         {
             "current_status_in_dataset": status,
             "repeal_records": repeal_records,
             "requested_year": year,
-            "historical_status_confirmed": False,
+            "historical_status_confirmed": bool(
+                latest and parse_date(latest.get("date"))
+            ),
         },
     )
 
@@ -755,19 +1034,9 @@ def apply_r4(
     children = find_structural_children(
         article_number,
         article_versions,
+        law=law,
     )
 
-    # Keep only children belonging to the same law.
-    if law:
-
-        children = [
-            child
-            for child in children
-            if normalize_law(child.get("law"))
-            == normalize_law(law)
-        ]
-
-    # Use the complete article data to filter relations.
     affecting = find_relations_for_article(
         article_data,
         relations,
@@ -790,7 +1059,6 @@ def apply_r4(
                     "article": child.get("article"),
                     "law": child.get("law"),
                     "current_status": child.get("current_status"),
-                    "article_data": child,
                 }
                 for child in children
             ],
@@ -807,9 +1075,10 @@ def apply_r5(
     results,
 ):
     """
-    R5: Record legal relations affecting the article.
+    R5: Record relations affecting an article.
 
-    The relation schema does not prove a dependency cascade.
+    Retained for compatibility. Not called in the main pipeline
+    because R4 already records these relations.
     """
 
     related = find_relations_for_article(
@@ -840,19 +1109,17 @@ def apply_r6(
     article_versions,
     results,
 ):
-    """R6: Find the structural parent article."""
+    """R6: Find the structural parent article (N-x, Nbis, Nter, Nquater)."""
+
+    law = article_data.get("law")
 
     parent = find_structural_parent(
         article_number,
         article_versions,
+        law=law,
     )
 
     if not parent:
-        return
-
-    law = article_data.get("law")
-
-    if law and normalize_law(parent.get("law")) != normalize_law(law):
         return
 
     add_result(
@@ -865,14 +1132,18 @@ def apply_r6(
             "child_article": article_number,
             "parent_article": parent.get("article"),
             "parent_status": parent.get("current_status"),
-            "parent_data": parent,
             "dependency_proven": False,
         },
     )
 
 
 def apply_r7(article_data, results):
-    """R7: Return the recorded version history."""
+    """
+    R7: Return recorded version history.
+
+    Retained for compatibility. Not called in the main pipeline
+    because R1 already summarizes version selection.
+    """
 
     versions = get_versions(article_data)
 
@@ -896,8 +1167,6 @@ def apply_r7(article_data, results):
             "source": version.get("source"),
             "source_article": version.get("source_article"),
             "action": version.get("action"),
-            "summary_fr": version.get("summary_fr"),
-            "summary_ar": version.get("summary_ar"),
         })
 
     add_result(
@@ -951,18 +1220,18 @@ def apply_r8(article_data, relations, results):
 
 def apply_r9(article_data, question, results):
     """
-    R9: Filter recorded versions by requested year.
+    R9 (temporal scope): select the latest recorded version dated
+    on or before the requested year, and name it explicitly.
 
-    A year-only question does not provide an exact date.
-    Publication dates are not automatically effective dates.
+    Returns True when a version was selected, False otherwise.
     """
 
     year = extract_year(question)
 
     if not year or not article_data:
-        return
+        return False
 
-    selected = []
+    eligible = []
     unknown_dates = []
 
     for version in get_versions(article_data):
@@ -971,32 +1240,77 @@ def apply_r9(article_data, question, results):
 
         if parsed is None:
 
-            unknown_dates.append(version)
+            unknown_dates.append({
+                "version": version.get("version"),
+                "source": version.get("source"),
+            })
+
             continue
 
         if parsed.year <= year:
 
-            selected.append({
-                **version,
-                "_date_used": parsed.isoformat(),
-                "_date_type": date_type,
-            })
+            eligible.append(
+                (parsed, version, date_type)
+            )
+
+    if not eligible:
+
+        add_result(
+            results,
+            "R9",
+            (
+                f"Aucune version datée n'a été trouvée "
+                f"pour l'année {year} ou une année antérieure. "
+                "Le moteur ne peut pas sélectionner une version historique."
+            ),
+            {
+                "requested_year": year,
+                "selected_version": None,
+                "versions_with_unknown_dates": unknown_dates,
+            },
+            status="warning",
+        )
+
+        return False
+
+    selected_date, selected, date_type = max(
+        eligible,
+        key=lambda item: item[0],
+    )
+
+    selected_info = {
+        "version": selected.get("version"),
+        "date": selected.get("date"),
+        "effective_date": selected.get("effective_date"),
+        "source": selected.get("source"),
+        "source_article": selected.get("source_article"),
+        "action": selected.get("action"),
+    }
+
+    selected_label = version_label_of(selected)
 
     add_result(
         results,
         "R9",
-        f"Versions enregistrées jusqu'à l'année {year}. "
-        "Ce filtre est historique et approximatif : "
-        "l'année demandée ne fournit pas une date exacte "
-        "d'entrée en vigueur.",
+        (
+            f"Question sur l'année {year} : utiliser uniquement la "
+            f"version {selected_label} de l'article "
+            f"{article_data.get('article')} "
+            f"(source : {selected.get('source') or 'non précisée'}, "
+            f"date : {selected_date.isoformat()}). "
+            "Ignorer les versions postérieures."
+        ),
         {
             "requested_year": year,
-            "versions_up_to_year": selected,
+            "selected_version": selected_info,
+            "selected_publication_date": selected_date.isoformat(),
+            "selection_basis": date_type,
             "versions_with_unknown_dates": unknown_dates,
             "precision": "year_only",
-            "legal_applicability_confirmed": False,
         },
     )
+
+    return True
 
 
 def apply_r10(
@@ -1015,26 +1329,14 @@ def apply_r10(
     children = find_structural_children(
         article_number,
         article_versions,
+        law=law,
     )
-
-    if law:
-
-        children = [
-            child
-            for child in children
-            if normalize_law(child.get("law"))
-            == normalize_law(law)
-        ]
 
     parent = find_structural_parent(
         article_number,
         article_versions,
+        law=law,
     )
-
-    if parent and law:
-
-        if normalize_law(parent.get("law")) != normalize_law(law):
-            parent = None
 
     if not children and not parent:
         return
@@ -1078,15 +1380,95 @@ def chunk_text(chunk):
     return str(chunk)
 
 
+def chunk_label(chunk, repealed=None):
+    """
+    Build a label such as ' — loi 90-11, art. 22 — ABROGÉ : ...'.
+
+    Tags each chunk with its law and article so the LLM never reads
+    chunks from different laws as a single text. Repealed articles
+    and the laws that repeal them are flagged.
+    """
+
+    repealed = repealed or {}
+
+    if not isinstance(chunk, dict):
+        return ""
+
+    found = extract_articles([chunk])
+
+    if not found:
+        return ""
+
+    article = found[0]["article"]
+    law = found[0]["law"]
+    normalized_law = normalize_law(law)
+
+    label = f" — loi {law or 'non identifiée'}, art. {article}"
+
+    repealing_laws = {
+        value for value in repealed.values() if value
+    }
+
+    if (normalized_law, article) in repealed:
+
+        label += " — ABROGÉ : ne pas utiliser pour répondre"
+
+    elif normalized_law and normalized_law in repealing_laws:
+
+        label += (
+            " — loi abrogeante : texte en vigueur à privilégier "
+            "(vérifier le sujet)"
+        )
+
+    return label
+
+
+def compact_details(details):
+    """Keep only useful fields for the LLM context."""
+
+    allowed_keys = (
+        "number_of_versions",
+        "selected_version",
+        "previous_versions",
+        "requested_year",
+        "selected_publication_date",
+        "selection_basis",
+        "versions_with_unknown_dates",
+        "parent_article",
+        "child_article",
+        "children",
+        "law",
+        "target_law",
+        "dependency_proven",
+        "complete_chain_confirmed",
+        "current_status_in_dataset",
+        "repeal_records",
+        "historical_status_confirmed",
+        "structural_children",
+        "affecting_relations",
+        "precision",
+        "reason",
+        "source_file",
+    )
+
+    return {
+        key: details[key]
+        for key in allowed_keys
+        if key in details
+    }
+
+
 def build_enriched_context(
     question,
     top_chunks,
     notes,
+    repealed=None,
 ):
     """
     Build a textual context to append to the LLM prompt.
 
-    Original retrieved chunks are preserved.
+    Original retrieved chunks are preserved; each one is labelled
+    with its law and article (and flagged when repealed).
     """
 
     sections = []
@@ -1106,7 +1488,7 @@ def build_enriched_context(
         if text:
 
             sections.append(
-                f"\n[Chunk {index}]"
+                f"\n[Chunk {index}{chunk_label(chunk, repealed)}]"
             )
 
             sections.append(text)
@@ -1121,6 +1503,34 @@ def build_enriched_context(
             "Aucune note juridique supplémentaire."
         )
 
+    # Identify structural information already reported by R4 and R6.
+    seen_children = set()
+    seen_parent_links = set()
+
+    for existing_note in notes:
+        existing_details = existing_note.get("details", {})
+        law = normalize_law(existing_details.get("law"))
+
+        if existing_note.get("rule") == "R4":
+            for child in existing_details.get("structural_children", []):
+                if isinstance(child, dict) and child.get("article"):
+                    seen_children.add(
+                        (law, normalize_article(child["article"]))
+                    )
+
+        elif existing_note.get("rule") == "R6":
+            child = existing_details.get("child_article")
+            parent = existing_details.get("parent_article")
+
+            if child and parent:
+                seen_parent_links.add(
+                    (
+                        law,
+                        normalize_article(child),
+                        normalize_article(parent),
+                    )
+                )
+
     for note in notes:
 
         sections.append(
@@ -1132,22 +1542,54 @@ def build_enriched_context(
 
         if details:
 
-            sections.append(
-                json.dumps(
-                    details,
-                    ensure_ascii=False,
-                    indent=2,
-                    default=str,
+            compact = compact_details(details)
+
+            if note.get("rule") == "R10":
+                law = normalize_law(details.get("law"))
+                article = normalize_article(details.get("article", ""))
+
+                # Remove only children already reported by R4.
+                children = compact.get("children", [])
+                unique_children = [
+                    child for child in children
+                    if (law, normalize_article(child)) not in seen_children
+                ]
+
+                if children:
+                    if unique_children:
+                        compact["children"] = unique_children
+                    else:
+                        compact.pop("children", None)
+
+                # Remove the parent only if the same link exists in R6.
+                parent = compact.get("parent")
+                if parent and (
+                    law,
+                    article,
+                    normalize_article(parent),
+                ) in seen_parent_links:
+                    compact.pop("parent", None)
+
+            if compact:
+                sections.append(
+                    json.dumps(
+                        compact,
+                        ensure_ascii=False,
+                        default=str,
+                    )
                 )
-            )
 
     sections.append(
         "\nIMPORTANT LEGAL LIMITATIONS:\n"
-        "- Ne pas considérer la dernière version enregistrée "
-        "comme automatiquement applicable.\n"
+        "- Suivre les consignes de version des notes R1/R9 ; elles "
+        "reposent sur les données enregistrées, à vérifier si un "
+        "doute subsiste.\n"
+        "- Ne pas répondre à partir d'un article marqué ABROGÉ ; "
+        "utiliser le texte de la loi abrogeante indiquée par R3.\n"
         "- Ne pas confondre date de publication et date d'entrée en vigueur.\n"
         "- Ne pas déduire une dépendance ou une cascade d'abrogation "
         "sans preuve juridique.\n"
+        "- Ne pas mélanger des articles provenant de lois différentes.\n"
         "- Vérifier les articles liés et les sources officielles."
     )
 
@@ -1215,11 +1657,35 @@ def apply_rules(
 
     results = []
     processed_articles = []
+    processed_laws_for_r8 = set()
+
+    # (normalized law, article) -> normalized repealing law.
+    repealed = {}
 
     for item in extracted:
 
         number = item["article"]
         law = item["law"]
+
+        # Do not guess the law from the article number.
+        if not law:
+
+            add_result(
+                results,
+                "DATA_WARNING",
+                (
+                    f"Impossible d'identifier la loi de l'article {number}. "
+                    "Aucune recherche par numéro seul n'est effectuée."
+                ),
+                {
+                    "article": number,
+                    "source_file": item.get("source_file"),
+                    "reason": "unknown_law",
+                },
+                status="warning",
+            )
+
+            continue
 
         article_data = get_article_data(
             {
@@ -1234,37 +1700,81 @@ def apply_rules(
             add_result(
                 results,
                 "DATA_WARNING",
-                f"Aucune entrée article_versions trouvée "
-                f"pour l'article {number}.",
+                (
+                    f"Aucune entrée article_versions trouvée "
+                    f"pour l'article {number} de la loi {law}."
+                ),
                 {
                     "article": number,
                     "law": law,
+                    "source_file": item.get("source_file"),
                 },
                 status="warning",
             )
 
+            # R8 can work with the known law identifier,
+            # even when the article version record is missing.
+            normalized_law = normalize_law(law)
+
+            if normalized_law not in processed_laws_for_r8:
+
+                apply_r8(
+                    {"article": number, "law": law},
+                    relations,
+                    results,
+                )
+
+                processed_laws_for_r8.add(
+                    normalized_law
+                )
+
             continue
 
-        processed_articles.append(number)
-
-        # R1-R3: Versions and repeal status
-        apply_r1(
-            article_data,
-            results,
+        processed_articles.append(
+            f"{law}:{number}"
         )
 
-        apply_r2(
+        # Record repealed articles so their chunks can be labelled.
+        if get_article_status(article_data) in REPEALED_STATUSES:
+
+            repealing_source = next(
+                (
+                    version.get("source")
+                    for version in reversed(get_versions(article_data))
+                    if is_repeal_action(version)
+                ),
+                None,
+            )
+
+            repealed[(normalize_law(law), number)] = (
+                normalize_law(repealing_source)
+            )
+
+        # R9 has priority when the question targets a specific year;
+        # otherwise R1 designates the most recent version.
+        # This avoids contradictory instructions to the LLM.
+        r9_selected = apply_r9(
             article_data,
+            question,
             results,
         )
+        if not r9_selected:
+            apply_r1(
+                article_data,
+                results,
+            )
 
+        # R2 is retained but not called:
+        # its legal conditions are not sufficiently implemented.
+
+        # R3: repeal status.
         apply_r3(
             article_data,
             question,
             results,
         )
 
-        # R4-R6: Relations and structural articles
+        # R4: relations and structural children.
         apply_r4(
             article_data,
             article_versions,
@@ -1272,13 +1782,10 @@ def apply_rules(
             results,
         )
 
-        apply_r5(
-            number,
-            article_data,
-            relations,
-            results,
-        )
+        # R5 is not called because R4 already records
+        # the relations affecting the exact article.
 
+        # R6: structural parent (N-x, Nbis, Nter, Nquater).
         apply_r6(
             number,
             article_data,
@@ -1286,24 +1793,25 @@ def apply_rules(
             results,
         )
 
-        # R7-R10: History, incoming relations and completeness
-        apply_r7(
-            article_data,
-            results,
-        )
+        # R7 is not called because R1 already summarizes
+        # the version selection.
 
-        apply_r8(
-            article_data,
-            relations,
-            results,
-        )
+        # R8: once per law, not once per article.
+        normalized_law = normalize_law(law)
 
-        apply_r9(
-            article_data,
-            question,
-            results,
-        )
+        if normalized_law not in processed_laws_for_r8:
 
+            apply_r8(
+                article_data,
+                relations,
+                results,
+            )
+
+            processed_laws_for_r8.add(
+                normalized_law
+            )
+
+        # R10: structural completeness.
         apply_r10(
             number,
             article_data,
@@ -1315,6 +1823,7 @@ def apply_rules(
         question,
         top_chunks,
         results,
+        repealed=repealed,
     )
 
     rules_applied = list(dict.fromkeys(
@@ -1340,9 +1849,7 @@ def apply_rules(
 # ============================================================
 
 def apply_rules_to_chunks(question, top_chunks):
-    """
-    Apply legal rules to the chunks retrieved for this question.
-    """
+    """Apply legal rules to chunks retrieved by Hybrid Search."""
 
     return apply_rules(
         question=question,
@@ -1350,65 +1857,60 @@ def apply_rules_to_chunks(question, top_chunks):
     )
 
 
-
 # ============================================================
 # 14. STANDALONE RULES ENGINE
 # ============================================================
 
 def main():
-    """
-    Run the Rules Engine independently.
-
-    The engine receives a question and applies legal rules
-    to the provided test chunks.
-    """
-
-    import sys
+    """Run the Rules Engine independently."""
 
     if len(sys.argv) < 2:
-        print('Usage: python src/search/engine.py "question"')
+
+        print(
+            'Usage: python src/search/engine.py "question"'
+        )
+
         sys.exit(1)
 
     question = " ".join(sys.argv[1:])
 
-    # Temporary input for testing the Rules Engine.
-    # Replace with real Hybrid Search results during integration.
+    # Temporary test input.
+    # Replace with real Hybrid Search chunks during integration.
     test_chunks = [
         {
             "article": "73",
-            "content": "Test chunk for article 73."
+            "law": "90-11",
+            "content": "Test chunk for article 73.",
         }
     ]
 
     try:
-        # STEP 1: Receive question and retrieved chunks.
+
         print("\nQUESTION:")
         print(question)
 
-        # STEP 2: Apply legal rules using article versions
-        # and legal relations.
         result = apply_rules(
             question=question,
-            articles=test_chunks
+            articles=test_chunks,
         )
 
-        # STEP 3: Display processed articles.
         print("\nARTICLES PROCESSED:")
         print(result["articles_processed"])
 
-        # STEP 4: Display applied rules.
         print("\nRULES APPLIED:")
         print(result["rules_applied"])
 
-        # STEP 5: Display number of notes.
         print("\nNUMBER OF NOTES:")
         print(len(result["notes"]))
 
-        # STEP 6: Display enriched context.
+        print("\nRULES CONFIG LOADED:")
+        print(result["rules_config_loaded"])
+
         print("\nENRICHED CONTEXT:")
         print(result["enriched_context"])
 
     except Exception as error:
+
         print(f"\nERROR: {error}")
         sys.exit(1)
 

@@ -284,7 +284,7 @@ def call_llm(messages: list[dict], model: str) -> str:
         model=model,
         messages=messages,
         temperature=0.1,
-        max_tokens=512,
+        max_tokens=3000,
     )
     return response.choices[0].message.content.strip()
 

@@ -63,7 +63,7 @@ def test_lex_posterior_detects_multiple_versions():
 
 
 def test_lex_posterior_single_version():
-    """R1: One recorded version should generate a history note."""
+    """R1: One recorded version should not generate a note."""
 
     single = {
         "article": "1",
@@ -81,10 +81,7 @@ def test_lex_posterior_single_version():
     notes = []
     apply_r1(single, notes)
 
-    assert len(notes) == 1
-    assert notes[0]["rule"] == "R1"
-    assert notes[0]["details"]["number_of_versions"] == 1
-    assert notes[0]["details"]["legal_applicability_confirmed"] is False
+    assert len(notes) == 0
 
 
 def test_repeal_check():
@@ -110,7 +107,7 @@ def test_repeal_check():
 
 
 def test_temporal_scope_1990():
-    """R9: A question about 1990 should filter recorded versions."""
+    """R9: A question about 1990 should select the appropriate version."""
 
     versions_data = load_versions()
 
@@ -136,12 +133,10 @@ def test_temporal_scope_1990():
 
     assert details["requested_year"] == 1990
 
-    selected_versions = details["versions_up_to_year"]
+    selected_version = details["selected_version"]
 
-    assert any(
-        version.get("version") == 1
-        for version in selected_versions
-    )
+    assert selected_version is not None
+    assert selected_version.get("version") == 1
 
 
 def test_apply_rules_returns_structure():
