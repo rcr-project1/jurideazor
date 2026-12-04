@@ -17,6 +17,13 @@ What happens to each chunk (every chunk is written to the report):
     unknown type word                      -> dropped, reason "unknown_type"
     contains "Art." / "Article 1er"        -> kept,    reason "article"
     nomination wording, no article         -> kept,    reason "nomination_no_article"
+    articles before the first heading, in an issue where one text of
+    data/corpus_index.csv was not found    -> kept,    reason "excerpt_no_heading"
+    other text before the first heading    -> dropped, reason "no_heading"
+    a text that is not one of the texts data/corpus_index.csv lists for this
+    issue (the end or the start of a neighbouring text on a wanted page)
+                                           -> dropped, reason "not_in_corpus"
+                                              (kept with --all-texts)
     preamble wording ("Vu ...", "Le Président ...", "Par arrêté ..."), no article
                                            -> kept,    reason "body_no_article"
     anything else                          -> dropped, reason "toc"
@@ -131,6 +138,7 @@ class Found:
     page: int
     numbered: bool = field(default=True)
     short: bool = field(default=False)
+    excerpt: bool = field(default=False)  # pages of a text whose heading page was not read
 
 
 def page_of(text: str, offset: int) -> int:
@@ -186,7 +194,8 @@ def find_texts(text: str, min_chars: int) -> list[Found]:
                 num=m.group("num"),
                 title=title,
                 body=body,
-                page=page_of(text, m.start()),
+                # the heading patterns start with \s*, which can reach back over a page break
+                page=page_of(text, m.start() + len(m.group(0)) - len(m.group(0).lstrip())),
                 numbered=raw_type not in PLURALS and bool(m.group("num")),
                 short=len(body) < min_chars,
             )
@@ -194,8 +203,42 @@ def find_texts(text: str, min_chars: int) -> list[Found]:
     return out
 
 
+# corpus_index.csv "type" -> the type word used in the text ids
+CORPUS_KINDS = {"law": "loi", "ordinance": "ordonnance", "legislative_decree": "decret", "decree": "decret"}
+
+
+def corpus_texts(index_path: Path) -> dict[str, list[tuple[str, str]]]:
+    """{'2015040': [('ordonnance', '15-01')], ...}: the wanted texts of each issue."""
+    by_issue: dict[str, list[tuple[str, str]]] = {}
+    if not index_path.exists():
+        return by_issue
+    with index_path.open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            issue = f"{row['jo_year']}{int(row['jo_issue']):03d}"
+            by_issue.setdefault(issue, []).append((CORPUS_KINDS.get(row["type"], row["type"]), row["number"]))
+    return by_issue
+
+
+def leading_text(text: str, min_chars: int) -> Found | None:
+    """Text before the first heading of the issue (the whole issue when it has none).
+
+    When only some pages of a long text are read (a finance law: only the pages
+    of the labour-law articles), its heading is on a page that was not read, so
+    find_texts() cannot see it."""
+    text = MID_LINE_HEADING.sub("\n", text)
+    marks = all_marks(text)
+    body = text[: marks[0].start()] if marks else text
+    if not body.strip():
+        return None
+    start = len(body) - len(body.lstrip())
+    return Found(kind="unknown", num=None, title="", body=body.strip(), page=page_of(text, start),
+                 numbered=False, short=len(body.strip()) < min_chars)
+
+
 def classify(it: Found) -> tuple[bool, str]:
     """Decide what to do with a chunk. Returns (keep, reason)."""
+    if it.excerpt:
+        return True, "excerpt_no_heading"
     if it.kind == "unknown":
         return False, "unknown_type"
     if it.short:
@@ -239,7 +282,12 @@ def main() -> int:
     ap.add_argument("--out", default="data/processed/texts")
     ap.add_argument("--min-chars", type=int, default=200)
     ap.add_argument("--report", default="data/processed/extract_report.csv")
+    ap.add_argument("--corpus-index", default="data/corpus_index.csv")
+    ap.add_argument("--all-texts", action="store_true",
+                    help="keep every text found, not only the texts of the corpus index")
     args = ap.parse_args()
+    wanted = corpus_texts(Path(args.corpus_index))
+    corpus_only = bool(wanted) and not args.all_texts
 
     src, out = Path(args.src), Path(args.out)
     files = sorted(src.glob("*/*.txt")) or sorted(src.glob("*.txt"))
@@ -274,10 +322,25 @@ def main() -> int:
         seq: dict[int, int] = {}
         kept = 0
 
+        lead = leading_text(text, args.min_chars)
+        if lead and not lead.short and ART.search(lead.body):
+            seen = {(it.kind, it.num) for it in found if it.numbered}
+            missing = [t for t in wanted.get(f.stem[1:], []) if t not in seen]
+            if len(missing) == 1:
+                kind, num = missing[0]
+                lead.kind, lead.num, lead.numbered, lead.excerpt = kind, num, True, True
+                lead.title = f"{kind.capitalize()} n° {num} (extrait)"
+                found.insert(0, lead)
+            else:
+                log(f, "", "dropped", "no_heading", lead)
+
         for it in found:
             keep, reason = classify(it)
             if not keep:
                 log(f, "", "dropped", reason, it)
+                continue
+            if corpus_only and (it.kind, it.num) not in wanted.get(f.stem[1:], []):
+                log(f, f"{it.kind}-{it.num}" if it.numbered and it.num else "", "dropped", "not_in_corpus", it)
                 continue
 
             if it.numbered and it.num:
@@ -336,6 +399,12 @@ def main() -> int:
         )
         w.writeheader()
         w.writerows(report)
+
+    stale = sorted(p for p in out.glob("*/*.txt") if str(p) not in {r["path"] for r in index.values()})
+    if stale:
+        print(f"\nWARNING: {len(stale)} file(s) under {out} are not in the index (left by an earlier run):")
+        for p in stale:
+            print(f"  {p}")
 
     numbered = sum(1 for r in index.values() if r["numbered"])
     print(
