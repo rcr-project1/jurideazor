@@ -133,7 +133,7 @@
         "evidence": "— La commission communale d'apprentissage prévue à l’article 33 de la loi n° 81-07 du 27 juin 1981, modifiée et complétée par la loi n° 90-34 du 25 décembre 1990 susvisée, est présidée par le président de la commission des affaires sociales et culturelles de l’assemblée populaire communale ou par un"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "Le passage décrit la commission et mentionne une modification antérieure par la loi 90-34 ; il ne montre pas clairement une opération de la source 91-519 sur l'article 33."
   },
@@ -432,9 +432,9 @@
         "evidence": "— Les dispositions de l’article 2 de l’ordonnance n° 05-05 du 25 juillet 2005 portant loi de finances complémentaire pour 2005, modifiées et complétées par l’article 63 de la loi de finances complémentaire pour 2009, sont modifiées et rédigées comme suit : « Art."
       }
     ],
-    "verdict": "true_conflict",
-    "correct_relation": "modifies",
-    "notes": "L'action présente est de modifier et rédiger l'article ; le complément mentionné concerne une modification antérieure."
+    "verdict": "no_relation",
+    "correct_relation": "",
+    "notes": "L'action présente est de modifier et rédiger l'article 2 "
   },
   {
     "source_law": "15-01",
@@ -478,7 +478,7 @@
         "evidence": "7) Les actes établis, à titre de régularisation, en application de l’article 86 de la loi n° 90-25 du 18 novembre 1990, modifiée et complétée, portant orientation foncière, des opérations initiées dans le cadre de l’ordonnance n° 74-26 du 20 février 1974 portant constitution de réserve foncière au p"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 86 est cité comme référence pour une opération ; le passage ne montre pas que la loi 17-11 modifie ou complète cet article."
   },
@@ -652,7 +652,7 @@
         "evidence": "Cette taxe est déterminée en référence au montant de base annuel fixé par les dispositions de l’article 117 de la loi n° 91-25 du 18 décembre 1991 portant loi de finances pour 1992, modifiées et complétées, et un coefficient multiplicateur compris entre 1 et 5, en fonction du taux de dépassement des"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 117 est cité pour son montant de base ; le passage ne montre pas que l'article 64 de la loi 17-11 le modifie ou le complète."
   },
@@ -706,7 +706,7 @@
         "evidence": "Cette taxe est déterminée en référence au montant de base annuel fixé par les dispositions de l’article 117 de la loi n° 91-25 du 18 décembre 1991 portant loi de finances pour 1992, modifiées et complétées, et un coefficient multiplicateur compris entre 1 et 5, en fonction du taux de dépassement des"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 117 est cité pour son montant de base ; le passage ne montre pas que l'article 65 de la loi 17-11 le modifie ou le complète."
   },
@@ -938,7 +938,7 @@
         "evidence": "المادة 91 : تعدل أحكام المادة 57 من القانون رقم 07-12المؤرخ في 30ديسمبر سنة 2007والمتضمن قانونالمالية لسنة 2008، المعدلة والمتممة لا سيما بالمادة 81من القانون رقم 16-14المؤرخ في 28ديسمبر سنة 2016والمتضمن قانون المالية لسنة 2017، وتحرر كما يأتي :"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 81 de la loi 16-14 est cité comme modification antérieure ; l'opération présente porte sur l'article 57 de la loi 07-12."
   },
@@ -965,7 +965,7 @@
         "evidence": "المادة 91 : تعدل أحكام المادة 57 من القانون رقم 07-12المؤرخ في 30ديسمبر سنة 2007والمتضمن قانونالمالية لسنة 2008، المعدلة والمتممة لا سيما بالمادة 81من القانون رقم 16-14المؤرخ في 28ديسمبر سنة 2016والمتضمن قانون المالية لسنة 2017، وتحرر كما يأتي :"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "Le passage vise l'article 57 de la loi 07-12 ; il ne montre pas une modification de son article 81."
   },
@@ -1011,7 +1011,7 @@
         "evidence": "— Sans préjudice des dispositions de l’alinéa 2 de l’article 10 de la loi n° 83-14 du 2 juillet 1983, modifiée et complétée, relative aux obligations des assujettis en matière de sécurité sociale, l’immatriculation au registre du commerce des personnes exerçant une activité commerciale pour leur pro"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 10 est cité dans une réserve (« sans préjudice ») ; le passage ne montre pas que la loi 17-11 le modifie ou le complète."
   },
@@ -1328,7 +1328,7 @@
         "evidence": "المادة 132 : تعدل وتتمم أحكام المادة 118من القانون رقم 14-10المؤرخ في 30ديسمبر سنة 2014والمتضمن قانون المالية لسنة 2015، المعدلة والمتممة بموجب أحكام المادة 130من القانون رقم 16-14المؤرخ في 28ديسمبرسنة 2016والمتضمن قانون المالية لسنة 2017، وتحرر كما يأتي : تطوير المؤسسات الصغيرة والمتوسطة ودعم الاست"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 130 de la loi 16-14 décrit une modification antérieure ; l'opération présente vise l'article 118 de la loi 14-10."
   },
@@ -1359,7 +1359,7 @@
         "evidence": "المادة 132 : تعدل وتتمم أحكام المادة 118من القانون رقم 14-10المؤرخ في 30ديسمبر سنة 2014والمتضمن قانون المالية لسنة 2015، المعدلة والمتممة بموجب أحكام المادة 130من القانون رقم 16-14المؤرخ في 28ديسمبرسنة 2016والمتضمن قانون المالية لسنة 2017، وتحرر كما يأتي : تطوير المؤسسات الصغيرة والمتوسطة ودعم الاست"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "Le texte cite l'article 130 de la loi 16-14 comme modification antérieure ; la cible 14-10, article 130, ne correspond pas à ce passage."
   },
@@ -1436,7 +1436,7 @@
         "evidence": "— Lorsque la zone franche est réalisée sur une assiette foncière relevant du domaine privé de l’Etat ou des collectivités locales, l’ensemble des biens immeubles situés dans cette zone franche, sont classés dans les biens nationaux publics artificiels dans les conditions définies à l’article 31 de l"
       }
     ],
-    "verdict": "duplicate",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "L'article 31 est cité comme référence pour les conditions de classement ; le passage ne montre pas une modification ou un complément de cet article."
   },
@@ -1505,7 +1505,7 @@
         "evidence": "المادة 14 : تعدل المادة 48 من القانو رقم 14-0 المؤرخ في 2 يونيى سنة 1990, المذكوز أعلاه, على النحو التالي : ” اللادة 48 : يجب على المستخدم أن يضع تحت تصرف التنظيمات النقابية التمثيلية» المذكورة في المادة 40 موضوعة في أماكن ملائمة المابة 15 : يتمم القانون رقم 90 - 14 المؤرخ في 2 يونيو سنة 1990 المذكو"
       }
     ],
-    "verdict": "",
+    "verdict": "no_relation",
     "correct_relation": "",
     "notes": "À vérifier dans le texte officiel : l'extrait enchaîne l'article 14 (modification de l'article 48) et l'article 15 (complément de la loi). Confirmer si la cible 53 appartient bien à l'article 15 avant de trancher."
   },

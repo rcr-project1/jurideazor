@@ -10,7 +10,7 @@
     "steps": [
       "1. La durée légale hebdomadaire est de 40 heures.",
       "2. Heures supplémentaires = 45 - 40 = 5 heures.",
-      "3. Plafond ordinaire de l’article 31 : 20 % de 40 heures = 8 heures ; les 5 heures respectent ce plafond, sous réserve de l’article 26.",
+      "3. Plafond ordinaire de l’article 31 : 20 % de 40 heures = 8 heures ; les 5 heures respectent ce plafond, sous réserve de l’article 07.",
       "4. Majoration minimale : 50 %. Taux horaire minimal des heures supplémentaires = 600 × 1,5 = 900 DA.",
       "5. Montant minimal = 5 × 900 = 4 500 DA."
     ],
@@ -34,19 +34,20 @@
     "source": "Art. 40 et 41 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf"
   },
   {
-    "id": 3,
-    "question": "Quelle est la durée maximale légale de la période d’essai pour un poste qui n’est pas de haute qualification ?",
-    "type": "rule_application",
-    "articles_needed": [
-      "Art. 18 de la loi 90-11"
-    ],
-    "steps": [
-      "1. La loi fixe un plafond général de 10 mois.",
-      "2. Le plafond peut atteindre 12 mois pour les postes de haute qualification.",
-      "3. La durée effectivement applicable à une catégorie de travailleurs est déterminée par négociation collective."
-    ],
-    "answer": "Pour un poste qui n’est pas de haute qualification, le plafond légal est de 10 mois. La durée effectivement applicable doit aussi être vérifiée dans la convention ou l’accord collectif.",
-    "source": "Art. 18 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf"
+    
+  "id": 3,
+  "question": "Quelle est la durée maximale légale de la période d’essai pour un poste qui n’est pas de haute qualification ?",
+  "type": "rule_application",
+  "articles_needed": [
+    "Art. 18 de la loi 90-11"
+  ],
+  "steps": [
+    "1. La version française de l’article 18 indique un plafond général de dix (10) mois.",
+    "2. La version arabe officielle indique six (06) mois pour un poste qui n’est pas de haute qualification.",
+    "3. Les deux versions officielles divergent ; cet échantillon ne permet donc pas de fixer une réponse juridique unique sans vérification ou interprétation faisant autorité."
+  ],
+  "answer": "La réponse est indéterminée dans cet échantillon en raison d’une divergence entre les versions officielles : dix (10) mois dans le texte français et six (06) mois dans le texte arabe. Il faut signaler cette divergence et demander une vérification juridique faisant autorité.",
+  "source": "Art. 18 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf ; consulter aussi la version arabe officielle du même numéro."
   },
   {
     "id": 4,
