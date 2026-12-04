@@ -1,0 +1,42 @@
+[
+  {
+    "id": "T1",
+    "question": "En 1990, comment la faute grave justifiant le licenciement était-elle définie pour l'article 73 ?",
+    "date": "1990-12-31",
+    "article": "73",
+    "expected": "Il fallait se référer à la version originale : aucune liste légale de fautes graves n'était donnée, et leur qualification relevait du règlement intérieur.",
+    "why": "L'article 73 apparaît dans la loi 90-11 datée du 21 avril 1990 ; sa version modifiée par la loi 91-29 n'est effective qu'à partir du 21 décembre 1991."
+  },
+  {
+    "id": "T2",
+    "question": "En 1993, quelles fautes pouvaient justifier un licenciement disciplinaire en vertu de l'article 73 ?",
+    "date": "1993-06-30",
+    "article": "73",
+    "expected": "La version modifiée par la loi 91-29 s'appliquait et énumérait plusieurs faits pouvant justifier un licenciement sans préavis ni indemnité.",
+    "why": "La loi 91-29, dont l'article 2 modifie l'article 73, est effective au 21 décembre 1991."
+  },
+  {
+    "id": "T3",
+    "question": "En 1990, l'article 73-4 existait-il et pouvait-il être invoqué ?",
+    "date": "1990-12-31",
+    "article": "73-4",
+    "expected": "Non. L'article 73-4 n'existait pas encore à cette date.",
+    "why": "Les versions enregistrées montrent que l'article 73-4 est créé par la loi 91-29 avec effet au 21 décembre 1991."
+  },
+  {
+    "id": "T4",
+    "question": "En 1997, quelles conséquences prévoyait l'article 73-4 en cas de licenciement abusif ou irrégulier ?",
+    "date": "1997-06-30",
+    "article": "73-4",
+    "expected": "La version modifiée de 1996 s'appliquait : le tribunal pouvait annuler la décision, imposer la procédure et accorder une compensation, avec réintégration ou compensation minimale en cas de refus.",
+    "why": "L'article 73-4 est créé le 21 décembre 1991, puis modifié par l'article 9 de l'ordonnance 96-21 effective au 9 juillet 1996."
+  },
+  {
+    "id": "T5",
+    "question": "En 2020, l'article 73 était-il encore applicable et quelle rédaction devait être utilisée ?",
+    "date": "2020-12-31",
+    "article": "73",
+    "expected": "Oui. La version modifiée par la loi 91-29 du 21 décembre 1991 restait applicable en l'absence de modification ultérieure enregistrée.",
+    "why": "Le dernier changement enregistré pour l'article 73 est sa modification effective au 21 décembre 1991 ; aucune version postérieure n'est présente dans les données."
+  }
+]

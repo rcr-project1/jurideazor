@@ -1,0 +1,117 @@
+from __future__ import annotations
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[2]
+VERSIONS_PATH = ROOT / "data" / "processed" / "article_versions.json"
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def load_versions() -> list[dict[str, Any]]:
+    """Load and validate the article version history."""
+    if not VERSIONS_PATH.is_file():
+        raise FileNotFoundError(
+            f"Article version data is missing: {VERSIONS_PATH}"
+        )
+
+    try:
+        data = json.loads(VERSIONS_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Invalid JSON in article version data {VERSIONS_PATH}: "
+            f"{exc.msg} (line {exc.lineno}, column {exc.colno})"
+        ) from exc
+
+    if not isinstance(data, list):
+        raise ValueError(
+            f"Invalid article version data {VERSIONS_PATH}: expected a JSON array"
+        )
+
+    for entry_index, entry in enumerate(data):
+        if not isinstance(entry, dict):
+            raise ValueError(
+                f"Malformed article entry at index {entry_index}: expected a dictionary"
+            )
+
+        article = entry.get("article")
+        if not isinstance(article, str) or not article.strip():
+            raise ValueError(
+                f"Malformed article entry at index {entry_index}: "
+                "missing or invalid 'article'"
+            )
+
+        versions = entry.get("versions")
+        if not isinstance(versions, list):
+            raise ValueError(
+                f"Malformed article entry for article {article}: "
+                "'versions' must be a list"
+            )
+
+        seen_dates: set[str] = set()
+        for version_index, version in enumerate(versions):
+            if not isinstance(version, dict):
+                raise ValueError(
+                    f"Malformed version entry at index {version_index} "
+                    f"for article {article}: expected a dictionary"
+                )
+
+            version_date = version.get("date")
+            if not isinstance(version_date, str) or not ISO_DATE_RE.fullmatch(version_date):
+                raise ValueError(
+                    f"Invalid date in version entry at index {version_index} "
+                    f"for article {article}: {version_date!r}"
+                )
+            try:
+                date.fromisoformat(version_date)
+            except ValueError as exc:
+                raise ValueError(
+                    f"Invalid date in version entry at index {version_index} "
+                    f"for article {article}: {version_date!r}"
+                ) from exc
+
+            if version_date in seen_dates:
+                raise ValueError(
+                    f"Duplicate effective date {version_date} "
+                    f"for article {article}"
+                )
+            seen_dates.add(version_date)
+
+    return data
+
+
+def _parse_iso_date(query_date: str) -> date:
+    if not isinstance(query_date, str) or not ISO_DATE_RE.fullmatch(query_date):
+        raise ValueError("query_date must be an ISO date string (YYYY-MM-DD)")
+    try:
+        return date.fromisoformat(query_date)
+    except ValueError as exc:
+        raise ValueError(f"Invalid ISO date: {query_date}") from exc
+
+
+def get_version(article: str | int, query_date: str) -> dict[str, Any] | None:
+    """Return the latest recorded version effective on query_date."""
+    article_key = str(article).strip()
+    if not article_key:
+        return None
+
+    target_date = _parse_iso_date(query_date)
+    for entry in load_versions():
+        if str(entry.get("article", "")).strip() != article_key:
+            continue
+
+        eligible: list[dict[str, Any]] = []
+        for version in entry.get("versions", []):
+            effective_date = date.fromisoformat(version["date"])
+            if effective_date <= target_date:
+                eligible.append(version)
+
+        if not eligible:
+            return None
+        return max(eligible, key=lambda item: date.fromisoformat(item["date"]))
+
+    return None
