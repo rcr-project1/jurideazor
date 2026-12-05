@@ -41,6 +41,166 @@ def test_alignment_rejects_question_result_mismatch():
         graph.validate_alignment(questions, mismatch)
 
 
+def test_article_and_law_extraction_keeps_identifiers_distinct():
+    text = "Article 73-4 de la loi 90-11"
+
+    assert graph.extract_article_numbers_from_text(text) == ["73-4"]
+    assert graph.extract_law_numbers_from_text(text) == ["90-11"]
+    assert graph.extract_article_numbers_from_text(
+        "articles 24, 27 et 28 de la loi 90-02"
+    ) == ["24", "27", "28"]
+    assert graph.extract_article_numbers_from_text(
+        "\u0627\u0644\u0645\u0627\u062f\u0629 73"
+    ) == ["73"]
+    assert graph.extract_law_number(
+        "texts/2022/arrete-2022-p01-1.txt"
+    ) == "arrete-2022-p01-1"
+    assert graph.extract_law_number(None) is None
+
+
+def test_article_reference_matching_handles_lists_and_ranges_safely():
+    assert graph._article_reference_matches(
+        "23", "22 \u00e0 26"
+    )
+    assert graph._article_reference_matches(
+        "56 bis 5", "56 bis, 56 bis 1, 56 bis 5"
+    )
+    assert graph._article_reference_matches(
+        "56 bis 1", "56 \u0645\u0643\u0631\u0631 1"
+    )
+    assert not graph._article_reference_matches(
+        "5", "56 bis, 56 bis 1, 56 bis 5"
+    )
+    assert not graph._article_reference_matches("143", "143 bis")
+    french_relation = {
+        "source_law": "17-11",
+        "source_article": "99",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "141, 142, 143, 143 bis",
+    }
+    arabic_relation = {
+        **french_relation,
+        "target_articles": (
+            "141\u0648142\u0648143\u0648143\u0645\u0643\u0631\u0631"
+        ),
+    }
+    assert graph._relation_key(french_relation) == graph._relation_key(
+        arabic_relation
+    )
+
+
+def test_hop_two_expands_new_target_articles_and_deduplicates_relations():
+    top_chunks = []
+    relations = [
+        {
+            "source_law": "91-29",
+            "source_article": "3",
+            "relation": "completes",
+            "target_law": "90-11",
+            "target_articles": "73-1, 73-2, 73-3, 73-4",
+            "lang": "fr",
+            "evidence": "Articles 73-1 à 73-4.",
+        },
+        {
+            "source_law": "91-29",
+            "source_article": "3",
+            "relation": "completes",
+            "target_law": "90-11",
+            "target_articles": "73-1, 73-2, 73-3, 73-4",
+            "lang": "ar",
+            "evidence": "دليل مكرر",
+        },
+        {
+            "source_law": "96-21",
+            "source_article": "9",
+            "relation": "modifies",
+            "target_law": "90-11",
+            "target_articles": "73-4",
+            "lang": "fr",
+            "evidence": "Article 73-4 est modifié.",
+        },
+        {
+            "source_law": "96-21",
+            "source_article": "10",
+            "relation": "modifies",
+            "target_law": "90-11",
+            "target_articles": "73-7",
+            "lang": "fr",
+            "evidence": "Article 73-7 sans lien avec les articles découverts.",
+        },
+    ]
+
+    context = graph.build_graph_context(
+        "Article 3 de la loi 91-29",
+        top_chunks,
+        relations,
+        [{"law": "90-11", "article": "73-4", "versions": []}],
+    )
+
+    assert "Hop 1" in context
+    assert "Hop 2" in context
+    assert context.count("-->") == 2
+    assert "96-21 art. 9 --modifies--> loi 90-11 art. 73-4" in context
+    assert "73-7" not in context
+
+
+def test_question_specific_articles_filter_graph_context_and_versions():
+    questions = graph.load_questions()
+    details = graph.load_search_results()["details"]
+    chunk_map = graph.load_chunks()
+    relations = graph.load_relations()
+    versions = graph.load_versions()
+
+    def context_for(index):
+        chunks = [
+            chunk_map[entry["chunk_id"]]
+            for entry in details[index]["hybrid_top_k"]
+            if entry["chunk_id"] in chunk_map
+        ]
+        return graph.build_graph_context(
+            questions[index]["question"], chunks, relations, versions
+        )
+
+    q20_context = context_for(19)
+    assert q20_context.count("-->") == 2
+    assert "Loi 22-16 art. 2" in q20_context
+    assert "Loi 22-16 art. 3" in q20_context
+    assert "Loi 91-29 art. 3" not in q20_context
+    assert "Article 56 bis (loi 90-11)" in q20_context
+
+    q22_context = context_for(21)
+    assert "-->" not in q22_context
+    assert "56 bis" not in q22_context
+
+    q18_context = context_for(17)
+    assert "=== Hop 2" in q18_context
+    assert q18_context.count("-->") == 4
+    assert "Loi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4" in q18_context
+
+    q24_context = context_for(23)
+    assert q24_context.count("-->") == 3
+    assert "Article 23 (loi 90-11): statut = repealed" in q24_context
+    assert "Loi 97-03 art. 8 --repeals--> loi 90-11 art. 23" in q24_context
+    assert not any(
+        line.startswith("Article 141 ") or line.startswith("Article 142 ")
+        for line in q24_context.splitlines()
+    )
+
+
+def test_both_prompts_define_supported_scope_and_insufficient_sources():
+    rag_system = graph.build_rag_messages("Question", [])[0]["content"]
+    graphrag_system = graph.build_graphrag_messages(
+        "Question", [], "(aucun contexte)"
+    )[0]["content"]
+
+    for prompt in (rag_system, graphrag_system):
+        assert "__HORS_CONTEXTE__" in prompt
+        assert "connaissances juridiques externes" in prompt
+        assert "sources disponibles ne" in prompt
+        assert "droit du travail algérien" in prompt
+
+
 def test_dry_run_without_api_key_and_without_call_llm(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.setattr(
@@ -294,7 +454,8 @@ def test_call_llm_returns_finish_reason_and_uses_configured_token_limit(
 
     assert graph.call_llm([], model="diagnostic-model") == ("partial", "length")
     assert observed["model"] == "diagnostic-model"
-    assert observed["max_tokens"] == 2048
+    assert graph.MAX_COMPLETION_TOKENS == 3000
+    assert observed["max_tokens"] == graph.MAX_COMPLETION_TOKENS
 
 
 def test_call_llm_rejects_malformed_response_safely(monkeypatch):
@@ -559,6 +720,77 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     assert graph.API_CALL_COUNT == 60
 
 
+def test_annotated_out_of_scope_questions_return_marker_without_api_calls(
+    monkeypatch, capsys
+):
+    monkeypatch.setattr(
+        graph,
+        "call_llm",
+        lambda *args, **kwargs: pytest.fail(
+            "annotated out-of-scope questions must not call the API"
+        ),
+    )
+
+    results = graph.run_comparison([26, 27, 28, 29], dry_run=False)
+
+    assert len(results) == 4
+    assert all(result["status"] == "out_of_scope" for result in results)
+    assert all(result["rag_status"] == "out_of_scope" for result in results)
+    assert all(result["graphrag_status"] == "out_of_scope" for result in results)
+    assert all(
+        result["rag_answer"] == graph.OUT_OF_SCOPE_SENTINEL
+        and result["graphrag_answer"] == graph.OUT_OF_SCOPE_SENTINEL
+        for result in results
+    )
+    assert all(result["api_calls"] == 0 for result in results)
+    assert all(
+        "contexte juridique ignoré" in result["graph_context"]
+        for result in results
+    )
+    assert graph.API_CALL_COUNT == 0
+    assert "sans appel API" in capsys.readouterr().out
+
+
+def test_main_out_of_scope_selection_skips_key_and_saves_marker(
+    monkeypatch, tmp_path
+):
+    output_path = tmp_path / "out-of-scope.json"
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setattr(
+        graph,
+        "call_llm",
+        lambda *args, **kwargs: pytest.fail(
+            "out-of-scope selection must not call Groq"
+        ),
+    )
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "graph_rag_compare.py",
+            "--questions",
+            "26",
+            "27",
+            "28",
+            "29",
+            "--output",
+            str(output_path),
+        ],
+    )
+
+    graph.main()
+
+    saved_results = json.loads(output_path.read_text(encoding="utf-8"))
+    assert len(saved_results) == 4
+    assert all(result["status"] == "out_of_scope" for result in saved_results)
+    assert all(
+        result["rag_answer"] == graph.OUT_OF_SCOPE_SENTINEL
+        and result["graphrag_answer"] == graph.OUT_OF_SCOPE_SENTINEL
+        for result in saved_results
+    )
+    assert all(result["api_calls"] == 0 for result in saved_results)
+
+
 @pytest.mark.parametrize(
     ("answer", "finish_reason", "expected_status"),
     [
@@ -642,3 +874,25 @@ def test_final_summary_counts_truncated_and_empty_pipeline_answers(
     output = capsys.readouterr().out
     assert "RAG : completed=0, truncated=1, empty=0" in output
     assert "GraphRAG : completed=1, truncated=0, empty=0" in output
+
+
+def test_final_summary_reports_out_of_scope_separately(
+    monkeypatch, capsys, tmp_path
+):
+    graph.print_run_summary(
+        [
+            {
+                "status": "out_of_scope",
+                "rag_status": "out_of_scope",
+                "graphrag_status": "out_of_scope",
+                "rag_answer": graph.OUT_OF_SCOPE_SENTINEL,
+                "graphrag_answer": graph.OUT_OF_SCOPE_SENTINEL,
+            }
+        ],
+        tmp_path / "results.json",
+    )
+
+    output = capsys.readouterr().out
+    assert "RAG et GraphRAG réussis : 0" in output
+    assert "RAG et GraphRAG échoués : 0" in output
+    assert "Refus hors périmètre explicites : 1" in output

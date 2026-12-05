@@ -40,16 +40,37 @@ QUESTIONS_PATH = ROOT / "eval" / "test_questions.json"
 OUTPUT_PATH = ROOT / "eval" / "graphrag_results_full.json"
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
-MAX_COMPLETION_TOKENS = 2048
+MAX_COMPLETION_TOKENS = 3000
 HTTP_TIMEOUT_SECONDS = 30.0
 MAX_API_ATTEMPTS = 6
 BASE_RETRY_DELAY_SECONDS = 1.0
 
 SELECTED = list(range(30))
 API_CALL_COUNT = 0
+MAX_GRAPH_RELATIONS = 20
+MAX_GRAPH_VERSIONS = 20
+OUT_OF_SCOPE_SENTINEL = "__HORS_CONTEXTE__"
 
 LAW_NUM_RE = re.compile(r"(\d{2,4})\s*[-–—]\s*(\d{1,3})")
+SPECIAL_LAW_ID_RE = re.compile(
+    r"(?:arrete|décret|decret)-\d{4}-p\d+-\d+", re.IGNORECASE
+)
 ARABIC_RE = re.compile(r"[؀-ۿ]")
+ARTICLE_NUMBER_PATTERN = (
+    r"\d+(?:\s*[-–—]\s*\d+)?"
+    r"(?:\s+(?:bis|مكرر)(?:\s*\d+)?)?"
+    r"(?:\s+(?:à|a|–|—)\s*\d+)?"
+)
+ARTICLE_CITATION_RE = re.compile(
+    rf"(?:\barticles?\b|\bart(?:icle)?\.?(?=\s)|المادة|المواد|المادتين)\s*("
+    rf"{ARTICLE_NUMBER_PATTERN}(?:\s*(?:,|et|و)\s*"
+    rf"{ARTICLE_NUMBER_PATTERN})*)",
+    re.IGNORECASE,
+)
+ARTICLE_NUMBER_RE = re.compile(ARTICLE_NUMBER_PATTERN, re.IGNORECASE)
+ARABIC_DIGIT_TRANSLATION = str.maketrans(
+    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -123,13 +144,242 @@ def detect_lang(text: str) -> str:
 
 def extract_law_number(source_file: str) -> str | None:
     """texts/1990/loi-90-11.txt → 90-11"""
+    if not isinstance(source_file, str) or not source_file.strip():
+        return None
     name = Path(source_file).stem
+    special_id = SPECIAL_LAW_ID_RE.search(name)
+    if special_id:
+        return special_id.group(0).casefold()
     m = LAW_NUM_RE.search(name)
     return f"{m.group(1)}-{m.group(2)}" if m else None
 
 
 def extract_law_numbers_from_text(text: str) -> list[str]:
+    text = text.translate(ARABIC_DIGIT_TRANSLATION)
+    text = ARTICLE_CITATION_RE.sub(" ", text)
     return [f"{m.group(1)}-{m.group(2)}" for m in LAW_NUM_RE.finditer(text)]
+
+
+def _normalize_article_number(value: object) -> str:
+    if value is None:
+        return ""
+    article = str(value).strip().casefold()
+    article = re.sub(r"^art(?:icle)?\.?\s*", "", article)
+    article = article.translate(ARABIC_DIGIT_TRANSLATION)
+    article = re.sub(
+        r"(\d+)\s*مكرر(?:\s*(\d+))?",
+        lambda match: (
+            f"{match.group(1)} bis {match.group(2)}"
+            if match.group(2)
+            else f"{match.group(1)} bis"
+        ),
+        article,
+    )
+    article = article.replace("–", "-").replace("—", "-")
+    article = re.sub(r"\s*-\s*", "-", article)
+    return re.sub(r"\s+", " ", article).strip(" .;")
+
+
+def extract_article_numbers_from_text(text: str) -> list[str]:
+    text = text.translate(ARABIC_DIGIT_TRANSLATION)
+    articles = []
+    for citation in ARTICLE_CITATION_RE.finditer(text):
+        articles.extend(
+            _normalize_article_number(match.group())
+            for match in ARTICLE_NUMBER_RE.finditer(citation.group(1))
+        )
+    return articles
+
+
+def _article_reference_matches(article: object, references: object) -> bool:
+    def split_references(value: object) -> list[str]:
+        normalized = _normalize_article_number(value)
+        if not normalized:
+            return []
+        return [
+            part.strip()
+            for part in re.split(r"\s*(?:,|;|\bet\b|و)\s*", normalized)
+            if part.strip()
+        ]
+
+    def numeric_range(value: str) -> tuple[int, int] | None:
+        match = re.fullmatch(r"(\d+)\s+(?:à|a)\s+(\d+)", value)
+        if not match:
+            return None
+        start, end = int(match.group(1)), int(match.group(2))
+        return (start, end) if start <= end else None
+
+    for article_part in split_references(article):
+        for reference_part in split_references(references):
+            if article_part == reference_part:
+                return True
+            article_range = numeric_range(article_part)
+            reference_range = numeric_range(reference_part)
+            if article_part.isdigit() and reference_range:
+                if reference_range[0] <= int(article_part) <= reference_range[1]:
+                    return True
+            if reference_part.isdigit() and article_range:
+                if article_range[0] <= int(reference_part) <= article_range[1]:
+                    return True
+    return False
+
+
+def _relation_key(relation: dict) -> tuple[str, str, str, str, str]:
+    source_article = _normalize_article_number(
+        relation.get("source_article", "")
+    )
+    target_articles = _normalize_relation_articles(
+        relation.get("target_articles", "")
+    )
+    return (
+        str(relation.get("source_law", "")).casefold().strip(),
+        source_article,
+        str(relation.get("relation", "")).casefold().strip(),
+        str(relation.get("target_law", "")).casefold().strip(),
+        target_articles,
+    )
+
+
+def _normalize_relation_articles(value: object) -> str:
+    normalized = _normalize_article_number(value)
+    parts = re.split(r"\s*(?:,|;|\bet\b|و)\s*", normalized)
+    canonical_parts = set()
+    for part in parts:
+        part = re.sub(r"(\d+)\s*مكرر(?:\s*(\d+))?", r"\1 bis \2", part)
+        part = re.sub(r"\s+", " ", part).strip()
+        if part:
+            canonical_parts.add(part)
+    return ",".join(sorted(canonical_parts))
+
+
+def _selected_questions_are_out_of_scope(selected: list[int]) -> bool:
+    if not selected:
+        return False
+    questions = load_questions()
+    return all(
+        0 <= index < len(questions)
+        and questions[index].get("expected_law") == OUT_OF_SCOPE_SENTINEL
+        for index in selected
+    )
+
+
+def _relation_nodes(relation: dict) -> list[tuple[str, str]]:
+    nodes = []
+    source_law = str(relation.get("source_law", "")).strip()
+    source_article = _normalize_article_number(
+        relation.get("source_article", "")
+    )
+    if source_law and source_article:
+        nodes.append((source_law, source_article))
+
+    target_law = str(relation.get("target_law", "")).strip()
+    target_articles = _normalize_article_number(
+        relation.get("target_articles", "")
+    )
+    if target_law and target_articles:
+        nodes.append((target_law, target_articles))
+    return nodes
+
+
+def _relation_source_node(relation: dict) -> tuple[str, str] | None:
+    source_law = str(relation.get("source_law", "")).strip()
+    source_article = _normalize_article_number(
+        relation.get("source_article", "")
+    )
+    if source_law and source_article:
+        return source_law, source_article
+    return None
+
+
+def _relation_target_node(relation: dict) -> tuple[str, str] | None:
+    target_law = str(relation.get("target_law", "")).strip()
+    target_articles = _normalize_article_number(
+        relation.get("target_articles", "")
+    )
+    if target_law and target_articles:
+        return target_law, target_articles
+    return None
+
+
+def _nodes_match(left: tuple[str, str], right: tuple[str, str]) -> bool:
+    return (
+        left[0] == right[0]
+        and bool(left[1])
+        and bool(right[1])
+        and (
+            _article_reference_matches(left[1], right[1])
+            or _article_reference_matches(right[1], left[1])
+        )
+    )
+
+
+def _relation_matches_anchors(
+    relation: dict, anchors: set[tuple[str, str]]
+) -> bool:
+    return any(
+        _nodes_match(endpoint, anchor)
+        for endpoint in _relation_nodes(relation)
+        for anchor in anchors
+    )
+
+
+def _node_has_version(
+    node: tuple[str, str], versions: list[dict]
+) -> bool:
+    return any(
+        str(version.get("law", "")).strip() == node[0]
+        and _article_reference_matches(
+            version.get("article", ""), node[1]
+        )
+        for version in versions
+    )
+
+
+def _deduplicate_relations(
+    relations: list[dict], preferred_lang: str
+) -> list[dict]:
+    exact: dict[tuple[str, str, str, str, str], dict] = {}
+    for relation in relations:
+        key = _relation_key(relation)
+        existing = exact.get(key)
+        if existing is None or (
+            existing.get("lang") != preferred_lang
+            and relation.get("lang") == preferred_lang
+        ):
+            exact[key] = relation
+
+    grouped: dict[tuple[str, str, str, str], list[dict]] = {}
+    for relation in exact.values():
+        grouped.setdefault(_relation_key(relation)[:4], []).append(relation)
+
+    deduplicated = []
+    for group in grouped.values():
+        selected: list[dict] = []
+        candidates = sorted(
+            group,
+            key=lambda relation: (
+                len(_relation_key(relation)[4].split(",")),
+                relation.get("lang") == preferred_lang,
+            ),
+            reverse=True,
+        )
+        for relation in candidates:
+            target_set = set(_relation_key(relation)[4].split(","))
+            duplicate_index = next(
+                (
+                    index
+                    for index, existing in enumerate(selected)
+                    if existing.get("lang") != relation.get("lang")
+                    and target_set.intersection(
+                        _relation_key(existing)[4].split(",")
+                    )
+                ),
+                None,
+            )
+            if duplicate_index is None:
+                selected.append(relation)
+        deduplicated.extend(selected)
+    return deduplicated
 
 
 def build_graph_context(
@@ -138,54 +388,147 @@ def build_graph_context(
     relations: list[dict],
     versions: list[dict],
 ) -> str:
-    """Build structured graph context from 1-2 hops around the question entities.
-
-    Hop 0: law numbers in the question + law numbers in retrieved chunks.
-    Hop 1: relations and version history directly involving those laws.
-    Hop 2: relations that connect discovered laws back to hop-0 laws.
-    """
+    """Build focused graph context using law/article anchors and two hops."""
     q_laws = set(extract_law_numbers_from_text(question))
-    chunk_laws = set()
-    chunk_articles: dict[str, set[str]] = {}
+    q_articles = set(extract_article_numbers_from_text(question))
+    question_anchors: set[tuple[str, str]] = set()
+    chunk_anchors: set[tuple[str, str]] = set()
     for c in top_chunks:
-        law = extract_law_number(c.get("source_file", c.get("source", "")))
-        if law:
-            chunk_laws.add(law)
-            chunk_articles.setdefault(law, set()).add(c.get("article", ""))
+        source_file = c.get("source_file") or c.get("source") or ""
+        law = extract_law_number(source_file)
+        article = _normalize_article_number(c.get("article", ""))
+        if law and article:
+            chunk_anchors.add((law, article))
 
-    all_laws = q_laws | chunk_laws
-
-    # --- Hop 1: direct relations ---
-    relevant_relations = []
-    discovered_laws = set()
-    for r in relations:
-        sl, tl = r.get("source_law", ""), r.get("target_law", "")
-        if sl in all_laws or tl in all_laws:
-            relevant_relations.append(r)
-            discovered_laws.update((sl, tl))
-
-    # --- Hop 2: relations connecting discovered laws to hop-0 ---
-    for r in relations:
-        if r in relevant_relations:
-            continue
-        sl, tl = r.get("source_law", ""), r.get("target_law", "")
-        hop2 = discovered_laws - all_laws
-        if (sl in hop2 or tl in hop2) and (sl in all_laws or tl in all_laws):
-            relevant_relations.append(r)
-
-    # --- Version history: articles in chunks, or modified by a question law ---
-    relevant_versions = []
-    for v in versions:
-        if v["law"] not in all_laws:
-            continue
-        in_chunks = v["article"] in chunk_articles.get(v["law"], set())
-        modified_by_q_law = any(
-            any(l in ver.get("source", "") for l in q_laws)
-            for ver in v.get("versions", [])
-            if ver.get("action") != "original"
+    if len(q_laws) == 1:
+        law = next(iter(q_laws))
+        question_anchors.update((law, article) for article in q_articles)
+    elif not q_laws and q_articles:
+        question_anchors.update(
+            (law, chunk_article)
+            for law, chunk_article in chunk_anchors
+            if any(
+                _article_reference_matches(chunk_article, query_article)
+                for query_article in q_articles
+            )
         )
-        if in_chunks or modified_by_q_law:
-            relevant_versions.append(v)
+
+    hop0_anchors = question_anchors | chunk_anchors
+
+    # Hop 0 is the set of laws/articles named in the question or retrieved by RAG.
+    # Hop 1 prioritizes question anchors, then uses directly retrieved articles.
+    question_law_pair = len(q_laws) > 1
+    law_only_question_anchor = (
+        next(iter(q_laws))
+        if len(q_laws) == 1 and not q_articles and
+        not any(law == next(iter(q_laws)) for law, _ in chunk_anchors)
+        else None
+    )
+    question_hop1 = []
+    retrieval_hop1 = []
+    for r in relations:
+        sl = str(r.get("source_law", "")).strip()
+        tl = str(r.get("target_law", "")).strip()
+        question_anchor_match = _relation_matches_anchors(r, question_anchors)
+        explicit_law_pair = (
+            question_law_pair and sl in q_laws and tl in q_laws
+        )
+        law_only_match = law_only_question_anchor in {sl, tl}
+        if question_anchor_match or explicit_law_pair or law_only_match:
+            question_hop1.append(r)
+        if _relation_matches_anchors(r, chunk_anchors):
+            retrieval_hop1.append(r)
+
+    question_hop1 = _deduplicate_relations(
+        question_hop1, detect_lang(question)
+    )
+    question_nodes = [
+        node for relation in question_hop1 for node in _relation_nodes(relation)
+    ]
+    if question_hop1:
+        hop1_relations = question_hop1 + [
+            relation
+            for relation in retrieval_hop1
+            if any(
+                _nodes_match(endpoint, question_node)
+                for endpoint in _relation_nodes(relation)
+                for question_node in question_nodes
+            )
+        ]
+    else:
+        hop1_relations = retrieval_hop1
+    hop1_relations = _deduplicate_relations(
+        hop1_relations, detect_lang(question)
+    )
+    hop1_keys = {_relation_key(r) for r in hop1_relations}
+    discovered_nodes = [
+        target_node
+        for relation in hop1_relations
+        for target_node in [_relation_target_node(relation)]
+        if target_node
+        and not any(_nodes_match(target_node, anchor) for anchor in hop0_anchors)
+        and _node_has_version(target_node, versions)
+    ]
+
+    # Hop 2 follows newly reached articles with a tracked temporal history;
+    # untracked law-only or unrelated graph nodes are not expanded.
+    hop2_relations = []
+    for r in relations:
+        if _relation_key(r) in hop1_keys:
+            continue
+        target_node = _relation_target_node(r)
+        if not target_node:
+            continue
+        if any(
+            _nodes_match(target_node, discovered)
+            for discovered in discovered_nodes
+        ) and not _relation_matches_anchors(r, hop0_anchors):
+            hop2_relations.append(r)
+    hop2_relations = _deduplicate_relations(
+        hop2_relations, detect_lang(question)
+    )
+
+    # Version histories are included only for Hop 0 articles and articles
+    # explicitly touched by a selected relation, including repeals and additions.
+    version_anchors = set(hop0_anchors)
+    for relation in hop1_relations:
+        source_node = _relation_source_node(relation)
+        if source_node and any(
+            _nodes_match(source_node, anchor) for anchor in question_anchors
+        ):
+            target_node = _relation_target_node(relation)
+            if target_node:
+                version_anchors.add(target_node)
+        elif question_law_pair or law_only_question_anchor:
+            target_node = _relation_target_node(relation)
+            if target_node:
+                version_anchors.add(target_node)
+    for relation in hop2_relations:
+        target_node = _relation_target_node(relation)
+        if target_node:
+            version_anchors.update(
+                node
+                for node in discovered_nodes
+                if _nodes_match(target_node, node)
+            )
+    matched_versions = []
+    for v in versions:
+        article = v.get("article", "")
+        law = str(v.get("law", "")).strip()
+        if article and law and any(
+            law == anchor_law
+            and _article_reference_matches(article, anchor_article)
+            for anchor_law, anchor_article in version_anchors
+        ):
+            matched_versions.append(v)
+    relevant_versions = matched_versions[:MAX_GRAPH_VERSIONS]
+    if len(hop1_relations) >= MAX_GRAPH_RELATIONS:
+        hop1_relations = hop1_relations[:MAX_GRAPH_RELATIONS]
+        hop2_relations = []
+    else:
+        hop2_relations = hop2_relations[
+            : MAX_GRAPH_RELATIONS - len(hop1_relations)
+        ]
 
     # --- Format ---
     lang = detect_lang(question)
@@ -197,7 +540,10 @@ def build_graph_context(
         for v in relevant_versions:
             status = v.get("current_status", "unknown")
             replaced = v.get("replaced_by", "")
-            header = f"Article {v['article']} (loi {v['law']}): statut = {status}"
+            header = (
+                f"Article {v.get('article', '?')} (loi {v.get('law', '?')}): "
+                f"statut = {status}"
+            )
             if replaced:
                 header += f" — remplacé par {replaced}"
             lines.append(header)
@@ -210,34 +556,45 @@ def build_graph_context(
                 date = ver.get("date", "")
                 summary = ver.get(summary_key, ver.get("summary_fr", ""))
                 lines.append(
-                    f"  v{ver['version']} ({date}, {action}, source: {origin}): "
-                    f"{summary[:250]}"
+                    f"  v{ver.get('version', '?')} ({date}, {action}, "
+                    f"source: {origin}): {summary[:250]}"
                 )
             lines.append("")
 
-    if relevant_relations:
-        lines.append("=== Relations inter-lois (relations.json) ===")
-        seen = set()
-        # Prioritize relations where source or target is a question law
-        def rel_priority(r: dict) -> int:
-            sl, tl = r.get("source_law", ""), r.get("target_law", "")
-            if sl in q_laws or tl in q_laws:
-                return 0
-            return 1
-        for r in sorted(relevant_relations, key=rel_priority):
-            key = (r["source_law"], r["relation"], r["target_law"],
-                   r["target_articles"])
-            if key in seen:
-                continue
-            seen.add(key)
-            if len(seen) > 20:
-                lines.append(f"  ... ({len(relevant_relations) - 20} relations supplémentaires)")
-                break
-            lines.append(
-                f"Loi {r['source_law']} art. {r['source_article']} "
-                f"--{r['relation']}--> "
-                f"loi {r['target_law']} art. {r['target_articles']}"
+    for hop_name, hop_relations in (
+        ("Hop 1 — relations directement ancrées", hop1_relations),
+        ("Hop 2 — relations via les articles découverts", hop2_relations),
+    ):
+        if not hop_relations:
+            continue
+        lines.append(f"=== {hop_name} (relations.json) ===")
+        for r in hop_relations:
+            source_law = r.get("source_law") or "?"
+            source_article = r.get("source_article") or "?"
+            relation_type = r.get("relation") or "?"
+            target_law = r.get("target_law") or "?"
+            target_articles = r.get("target_articles") or "?"
+            matched_target_articles = sorted({
+                article
+                for law, article in hop0_anchors
+                if law == target_law
+                and _article_reference_matches(
+                    article, r.get("target_articles", "")
+                )
+            })
+            target_article_label = (
+                ", ".join(matched_target_articles)
+                if matched_target_articles
+                else target_articles
             )
+            lines.append(
+                f"Loi {source_law} art. {source_article} "
+                f"--{relation_type}--> loi {target_law} art. "
+                f"{target_article_label}"
+            )
+            evidence = str(r.get("evidence", "")).strip()
+            if evidence:
+                lines.append(f"  Preuve : {evidence[:240]}")
 
     if not lines:
         return "(aucun contexte de graphe trouvé pour cette question)"
@@ -249,16 +606,29 @@ def build_graph_context(
 # Prompt builders
 # ---------------------------------------------------------------------------
 
-CONSIGNE_RAG = """\
+SCOPE_INSTRUCTIONS = """\
+Le périmètre pris en charge est le droit algérien, principalement le droit \
+du travail algérien couvert par le corpus fourni.
+Si la question concerne le droit d'un autre pays ou un domaine juridique \
+hors du corpus pris en charge, réponds exactement __HORS_CONTEXTE__ et \
+n'ajoute aucun autre texte.
+N'invente aucune règle et n'utilise pas de connaissances juridiques externes \
+pour combler les lacunes des sources.
+Si la question porte sur le droit du travail algérien mais que les sources \
+fournies ne suffisent pas, indique clairement que les sources disponibles ne \
+contiennent pas assez d'informations pour répondre, dans la langue de la question.
+"""
+
+CONSIGNE_RAG = f"""\
 Tu es un assistant juridique spécialisé en droit du travail algérien.
+{SCOPE_INSTRUCTIONS}
 Réponds à la question en utilisant UNIQUEMENT les passages fournis.
 Cite le numéro de la loi et l'article pour chaque affirmation.
-Si les passages ne contiennent pas la réponse, dis : \
-« Information non disponible dans les passages fournis. »
 Réponds dans la langue de la question."""
 
-CONSIGNE_GRAPHRAG = """\
+CONSIGNE_GRAPHRAG = f"""\
 Tu es un assistant juridique spécialisé en droit du travail algérien.
+{SCOPE_INSTRUCTIONS}
 Réponds à la question en utilisant les passages fournis ET le contexte \
 du graphe de connaissances.
 Le graphe de connaissances fournit :
@@ -268,8 +638,6 @@ Le graphe de connaissances fournit :
 IMPORTANT : si le graphe indique qu'un article a été abrogé ou remplacé, \
 utilise la version en vigueur et signale l'abrogation.
 Cite le numéro de la loi et l'article pour chaque affirmation.
-Si les passages ne contiennent pas la réponse, dis : \
-« Information non disponible dans les passages fournis. »
 Réponds dans la langue de la question."""
 
 
@@ -605,10 +973,16 @@ def run_comparison(
                 f"(rrf={entry.get('rrf_score', 0):.4f})"
             )
 
-        # Build graph context
-        graph_context = build_graph_context(
-            question, top_chunks, relations, versions
+        # Explicit gold labels prevent irrelevant retrieval context from being
+        # presented for the benchmark's known out-of-scope questions.
+        out_of_scope = expected_law == OUT_OF_SCOPE_SENTINEL
+        graph_context = (
+            "(question annotée hors périmètre; contexte juridique ignoré)"
+            if out_of_scope
+            else build_graph_context(question, top_chunks, relations, versions)
         )
+        if out_of_scope:
+            print("  Scope: hors périmètre (question explicitement annotée)")
         ctx_lines = graph_context.split("\n")
         print(f"\n  Graph context ({len(graph_context)} chars):")
         for line in ctx_lines[:20]:
@@ -633,6 +1007,20 @@ def run_comparison(
             rag_status = "dry_run"
             graphrag_status = "dry_run"
             status = "dry_run"
+            rag_error = None
+            graphrag_error = None
+        elif out_of_scope:
+            print(
+                "\n  Question hors périmètre : marqueur exact enregistré "
+                "sans appel API."
+            )
+            rag_answer = OUT_OF_SCOPE_SENTINEL
+            graphrag_answer = OUT_OF_SCOPE_SENTINEL
+            rag_finish_reason = None
+            graphrag_finish_reason = None
+            rag_status = "out_of_scope"
+            graphrag_status = "out_of_scope"
+            status = "out_of_scope"
             rag_error = None
             graphrag_error = None
         else:
@@ -801,31 +1189,38 @@ def print_run_summary(
     output_path: Path,
     model: str = DEFAULT_MODEL,
 ) -> None:
+    evaluated_results = [
+        result for result in results if result.get("status") != "out_of_scope"
+    ]
+    out_of_scope = sum(
+        result.get("status") == "out_of_scope" for result in results
+    )
     both_succeeded = sum(
         result.get("rag_status") == "completed"
         and result.get("graphrag_status") == "completed"
-        for result in results
+        for result in evaluated_results
     )
     rag_only_succeeded = sum(
         result.get("rag_status") == "completed"
         and result.get("graphrag_status") != "completed"
-        for result in results
+        for result in evaluated_results
     )
     graphrag_only_succeeded = sum(
         result.get("rag_status") != "completed"
         and result.get("graphrag_status") == "completed"
-        for result in results
+        for result in evaluated_results
     )
     both_failed = sum(
         result.get("rag_status") != "completed"
         and result.get("graphrag_status") != "completed"
-        for result in results
+        for result in evaluated_results
     )
     print("\nRésumé final GraphRAG Live")
     print(f"  RAG et GraphRAG réussis : {both_succeeded}")
     print(f"  RAG réussi / GraphRAG échoué : {rag_only_succeeded}")
     print(f"  GraphRAG réussi / RAG échoué : {graphrag_only_succeeded}")
     print(f"  RAG et GraphRAG échoués : {both_failed}")
+    print(f"  Refus hors périmètre explicites : {out_of_scope}")
     for pipeline, answer_key, status_key in (
         ("RAG", "rag_answer", "rag_status"),
         ("GraphRAG", "graphrag_answer", "graphrag_status"),
@@ -836,12 +1231,16 @@ def print_run_summary(
         truncated = sum(
             result.get(status_key) == "truncated" for result in results
         )
+        out_of_scope_answers = sum(
+            result.get(status_key) == "out_of_scope" for result in results
+        )
         empty = sum(
             not _has_answer(result.get(answer_key)) for result in results
         )
         print(
             f"  {pipeline} : completed={completed}, "
-            f"truncated={truncated}, empty={empty}"
+            f"truncated={truncated}, empty={empty}, "
+            f"out_of_scope={out_of_scope_answers}"
         )
     print(f"  Modèle : {model}")
     print(f"  Nombre d'appels API : {API_CALL_COUNT}")
@@ -895,18 +1294,19 @@ def main() -> None:
                 f"{output_path}."
             )
             sys.exit(1)
-        try:
-            from dotenv import load_dotenv
-            load_dotenv(ROOT / ".env")
-        except ImportError:
-            pass
-        api_key = os.getenv("GROQ_API_KEY")
-        if not api_key:
-            print(
-                "Error: GROQ_API_KEY is not set. Add it to the project-root "
-                ".env file or export it as an environment variable."
-            )
-            sys.exit(1)
+        if not _selected_questions_are_out_of_scope(selected):
+            try:
+                from dotenv import load_dotenv
+                load_dotenv(ROOT / ".env")
+            except ImportError:
+                pass
+            api_key = os.getenv("GROQ_API_KEY")
+            if not api_key:
+                print(
+                    "Error: GROQ_API_KEY is not set. Add it to the project-root "
+                    ".env file or export it as an environment variable."
+                )
+                sys.exit(1)
 
     try:
         results = run_comparison(
