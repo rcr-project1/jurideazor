@@ -1,0 +1,1562 @@
+[
+  {
+    "question_index": 0,
+    "question_number": 1,
+    "question": "Quelle est la durée légale normale du travail en Algérie ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 2,
+    "lang": "fr",
+    "expected_law": "ordonnance-97-03",
+    "expected_article": "Art. 2",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_ordonnance-97-03_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_22",
+        "article": "22"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_24",
+        "article": "24"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_ordonnance-97-03_2",
+        "source": "texts/1997/ordonnance-97-03.txt",
+        "article": "2",
+        "rrf_score": 0.016129
+      },
+      {
+        "chunk_id": "fr_loi-90-11_22",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "22",
+        "rrf_score": 0.016029
+      },
+      {
+        "chunk_id": "fr_loi-90-11_24",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "24",
+        "rrf_score": 0.014769
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 22 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 2\n  v1 (1990-04-21, original, source: loi-90-11): La durée légale du travail est fixée à 44 heures par semaine dans les conditions normales et répartie sur au moins cinq jours ouvrables.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): Abrogé par l'article 8. Le nouveau régime fixe la durée légale hebdomadaire à 40 heures dans les conditions normales, conformément à l'article 2 de l'ordonnance. L'entrée en vigueur de l'ordonnance est différée de deux mois après sa publication.\n\nArticle 24 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 5\n  v1 (1990-04-21, original, source: loi-90-11): Dans les exploitations agricoles, la durée légale de travail de référence est fixée à 2.000 heures par année, réparties par périodes selon les nécessités de la région ou de l'activité.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): Abrogé par l'article 8. Le nouvel article 5 de l'ordonnance 97-03 fixe la durée légale de référence dans les exploitations agricoles à 1.800 heures par année.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "- Selon la **loi 97‑03**, article 2, « la durée légale hebdomadaire du travail est fixée à quarante (40) heures » ; elle doit être répartie sur au moins cinq jours ouvrables【Passage 1】.  \n\n- Selon la **loi 90‑11**, article 22, « la durée légale de travail est fixée à quarante‑quatre (44) heures par semaine » ; elle doit également être répartie sur au moins cinq jours ouvrables【Passage 2】.",
+    "graphrag_answer": "La durée légale normale du travail en Algérie est **de quarante (40) heures par semaine**, réparties au minimum sur cinq (5) jours ouvrables.\n\n- **Ordonnance n° 97‑03, article 2** : « La durée légale hebdomadaire du travail est fixée à quarante (40) heures dans les conditions normales de travail. Elle est répartie au minimum sur cinq (5) jours ouvrables. »  \n- Le **article 22 de la loi 90‑11**, qui prévoyait 44 heures, a été **abrogé** et remplacé par l’article 2 de l’ordonnance 97‑03 (voir le graphe : *Article 22 (loi 90‑11) – statut = repealed – remplacé par ordonnance‑97‑03, article 2*).\n\nAinsi, la règle en vigueur aujourd’hui est celle de l’ordonnance 97‑03, article 2, fixant la durée légale normale du travail à 40 heures hebdomadaires."
+  },
+  {
+    "question_index": 1,
+    "question_number": 2,
+    "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 2,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 31, Art. 32",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_36",
+        "article": "36"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_32",
+        "article": "32"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_31",
+        "article": "31"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_36",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "36",
+        "rrf_score": 0.016237
+      },
+      {
+        "chunk_id": "fr_loi-90-11_32",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "32",
+        "rrf_score": 0.016129
+      },
+      {
+        "chunk_id": "fr_loi-90-11_31",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "31",
+        "rrf_score": 0.016029
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 31 (loi 90-11): statut = completed\n  v1 (1990-04-21, original, source: loi-90-11): Encadrement de la durée du travail et des limites applicables au travail supplémentaire.\n  v2 (1996-07-09, completed, source: ordonnance-96-21 art. 5): Des dérogations aux limites de l'alinéa 2 sont admises, dans les conditions prévues par les conventions et accords collectifs, pour prévenir des accidents imminents, réparer les dommages résultant d'accidents ou achever des travaux dont l'interruptio\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**Conditions de recours aux heures supplémentaires**  \n- Selon la **loi 90‑11, article 31**, l’employeur ne peut recourir aux heures supplémentaires que lorsqu’il existe une **nécessité absolue de service** et que le travail supplémentaire revêt un **caractère exceptionnel**. Dans ce cadre, le nombre d’heures supplémentaires ne doit pas dépasser **20 % de la durée légale de travail**.  \n- Des dérogations sont toutefois prévues « dans les cas expressément prévus », à savoir : prévention d’accidents imminents ou réparation de dommages résultant d’accidents, achèvement de travaux dont l’interruption risque d’engendrer des dommages, etc., selon les conditions fixées par les conventions et accords collectifs.\n\n**Taux minimal de majoration**  \n- Conformément à la **loi 90‑11, article 32**, la majoration appliquée aux heures supplémentaires ne peut en aucun cas être inférieure à **50 % du salaire horaire normal**.",
+    "graphrag_answer": "**Conditions de recours aux heures supplémentaires**  \n- **Article 31 de la loi n° 90‑11** : l’employeur ne peut recourir aux heures supplémentaires que lorsqu’une **nécessité absolue de service** l’exige et que le travail supplémentaire revêt un **caractère exceptionnel**. Dans ce cadre, le nombre d’heures supplémentaires ne doit pas dépasser **20 % de la durée légale de travail**.  \n- Des **dérogations** à cette limite sont possibles uniquement dans les cas prévus par les conventions ou accords collectifs, à savoir :  \n  1. Prévenir des"
+  },
+  {
+    "question_index": 2,
+    "question_number": 3,
+    "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 2,
+    "lang": "fr",
+    "expected_law": "loi-88-07",
+    "expected_article": "Art. 4, Art. 6",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-88-07_4",
+        "article": "4"
+      },
+      {
+        "chunk_id": "fr_loi-88-07_10",
+        "article": "10"
+      },
+      {
+        "chunk_id": "fr_loi-88-07_8",
+        "article": "8"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-88-07_4",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "4",
+        "rrf_score": 0.015836
+      },
+      {
+        "chunk_id": "fr_loi-88-07_10",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "10",
+        "rrf_score": 0.015385
+      },
+      {
+        "chunk_id": "fr_loi-88-07_8",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "8",
+        "rrf_score": 0.01509
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 88-07 art. 1 --completes--> loi 85-277 art. 8\nLoi 17-11 art. 98 --modifies--> loi 88-07 art. 37, 38 et 39\nLoi 17-11 art. 98 --completes--> loi 88-07 art. 37, 38 et 39\nLoi 17-11 art. 98 --modifies--> loi 88-07 art. 37,38,39\nLoi 17-11 art. 98 --completes--> loi 88-07 art. 37,38,39",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**Obligations de l’employeur :**\n\n1. **Hygiène des locaux et des conditions de travail**  \n   - *Loi 88‑07, article 4* : l’employeur doit tenir les locaux, les emplacements de travail, leurs dépendances et annexes dans un état constant de propreté et garantir les conditions d’hygiène et de salubrité nécessaires à la santé des",
+    "graphrag_answer": "**Obligations de l’employeur :**\n\n| Domaine | Obligation | Référence légale |\n|---------|------------|------------------|\n| **Hygiène et salubrité des locaux** | • Maintenir les locaux de travail, leurs dépendances et annexes dans un état constant de propreté.<br>• Garantir les conditions d’hygiène et de salubrité nécessaires à la santé des travailleurs (aération, ventilation, éclairage, ensoleillement, chauffage, protection contre les poussières, évacuation des eaux usées et des déchets).<br>• Mettre à disposition des travailleurs des espaces et du matériel permettant la « gymnastique de pause » ainsi que les moyens d’assurer leur hygiène individuelle. | **Loi 88‑07, art. 4** |\n| **Gestion des substances dangereuses** | • Avant toute introduction sur le marché de substances, produits ou préparations présentant un danger pour la santé des travailleurs, fournir aux institutions et organismes"
+  },
+  {
+    "question_index": 3,
+    "question_number": 4,
+    "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 3,
+    "lang": "fr",
+    "expected_law": "loi-90-03, loi-90-11",
+    "expected_article": "Art. 2 / Art. 138",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-88-07_31",
+        "article": "31"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_138",
+        "article": "138"
+      },
+      {
+        "chunk_id": "fr_loi-90-03_1",
+        "article": "1"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 2,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-88-07_31",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "31",
+        "rrf_score": 0.016163
+      },
+      {
+        "chunk_id": "fr_loi-90-11_138",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "138",
+        "rrf_score": 0.015726
+      },
+      {
+        "chunk_id": "fr_loi-90-03_1",
+        "source": "texts/1990/loi-90-03.txt",
+        "article": "1",
+        "rrf_score": 0.015368
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 88-07 art. 1 --completes--> loi 85-277 art. 8\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\n  ... (18 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "- **Détermination des missions et compétences de l’inspection du travail**  \n  - *Loi 90‑03, article 1* : « La présente loi a pour objet de déterminer les missions et compétences de l’inspection du travail ainsi que les attributions des inspecteurs du travail. »  \n\n- **Contrôle de l’application de la législation (hygiène, sécurité, médecine du travail)**  \n  - *Loi 88‑07, article 31* : « Le contrôle de l'application de la législation en matière d'hygiène, de sécurité et de médecine du travail est dévolu à l'inspection du travail… »  \n\n- **Constatation",
+    "graphrag_answer": "**Missions de l’inspection du travail**\n\n- **Détermination des missions et compétences** : la loi n° 90‑03, art. 1 dispose que la présente loi a pour objet de *déterminer les missions et compétences de l’inspection du travail ainsi que les attributions des inspecteurs du travail*【Passage 3】.  \n\n**Pouvoirs de l’inspection du travail lorsqu’un salarié signale des infractions**\n\n- **Contrôle de l’application de la législation** : la loi n° 88‑07, art. 31 confie à l’inspection du travail le contrôle de l’application de la législation en matière d’hygiène, de sécurité et de médecine du travail. Ainsi, dès qu’une infraction est constatée, l’inspecteur"
+  },
+  {
+    "question_index": 4,
+    "question_number": 5,
+    "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 73, Art. 73-1, Art. 73-2",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-91-29_3",
+        "article": "3"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_73-5",
+        "article": "73-5"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_73-1",
+        "article": "73-1"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 2,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-91-29_3",
+        "source": "texts/1991/loi-91-29.txt",
+        "article": "3",
+        "rrf_score": 0.016314
+      },
+      {
+        "chunk_id": "fr_loi-90-11_73-5",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "73-5",
+        "rrf_score": 0.015978
+      },
+      {
+        "chunk_id": "fr_loi-90-11_73-1",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "73-1",
+        "rrf_score": 0.015856
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 73-1 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): La qualification de la faute grave tient notamment compte des circonstances de sa survenance, de son étendue et de sa gravité, du préjudice causé et de la conduite antérieure du travailleur envers le patrimoine de l'organisme employeur.\n\nArticle 73-5 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): Le travailleur licencié qui n'a pas commis de faute grave bénéficie d'un délai-congé dont la durée minimale est fixée par les conventions ou accords collectifs.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**Conditions pour licencier pour faute grave**\n\n- **Qualification de la faute grave** :  \n  L’employeur doit apprécier la faute en tenant compte :  \n  - des circonstances dans lesquelles elle s’est produite,  \n  - de son étendue et de son degré de gravité,  \n  - du préjudice causé,  \n  - de la conduite du",
+    "graphrag_answer": "**Conditions pour licencier un salarié pour faute grave**\n\n1. **Qualification de la faute grave**  \n   - L’employeur doit d’abord établir que la faute du salarié est « grave ».  \n   - Selon **loi n° 90‑11, art. 73‑1** (en vigueur ; complété par la loi n° 91‑29 art. 3 du 21 décembre 1991), la qualification de la faute grave doit tenir compte :  \n     * des circonstances dans lesquelles la faute s’est produite,  \n     * de son étendue et de son degré de gravité,  \n     * du préjudice causé à l’organisme employeur,  \n     * de la conduite antérieure du travailleur envers le patrimoine de l’employeur.  \n\n2."
+  },
+  {
+    "question_index": 5,
+    "question_number": 6,
+    "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-04",
+    "expected_article": "Art. 4, Art. 5",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-04_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "fr_loi-91-29_3",
+        "article": "3"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_73-3",
+        "article": "73-3"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-04_2",
+        "source": "texts/1990/loi-90-04.txt",
+        "article": "2",
+        "rrf_score": 0.016393
+      },
+      {
+        "chunk_id": "fr_loi-91-29_3",
+        "source": "texts/1991/loi-91-29.txt",
+        "article": "3",
+        "rrf_score": 0.015221
+      },
+      {
+        "chunk_id": "fr_loi-90-11_73-3",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "73-3",
+        "rrf_score": 0.015104
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 73-3 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): Tout licenciement individuel intervenu en violation des dispositions de la loi est présumé abusif, à charge pour l'employeur d'apporter la preuve du contraire.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-28 art. preambule --modifies--> loi 90-04 art. 40\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\n  ... (14 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Selon les textes fournis, le salarié doit :\n\n1. **Recourir d’abord aux procédures internes de l’organisme employeur** – tout différend qui n’est pas réglé « dans le cadre des procédures de règlement au sein des organismes employeurs » constitue un conflit individuel de travail (loi 90‑04, art. 2).\n\n2. **Respecter les exigences du règlement intérieur lors du licenciement** : l’employeur doit notifier par écrit la décision de licenciement et procéder à l’audition du salarié (loi 91‑29, art. 3, article 73‑2).\n\n3. **Contester le licenciement devant les instances compétentes** : si le licenciement a été prononcé en violation des dispositions légales, il est présumé abusif et il incombe à l’employeur de prouver le contraire (loi 90‑11, art. 73‑3).\n\nAinsi, la procédure consiste à suivre les voies de règlement interne prévues par le règlement intérieur (notification écrite et audition), puis, en cas de non‑respect ou de doute sur la",
+    "graphrag_answer": ""
+  },
+  {
+    "question_index": 6,
+    "question_number": 7,
+    "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 8, Art. 11",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_11",
+        "article": "11"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_8",
+        "article": "8"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_9",
+        "article": "9"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_11",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "11",
+        "rrf_score": 0.016314
+      },
+      {
+        "chunk_id": "fr_loi-90-11_8",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "8",
+        "rrf_score": 0.016208
+      },
+      {
+        "chunk_id": "fr_loi-90-11_9",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "9",
+        "rrf_score": 0.015553
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Oui.  \n\n- **Loi 90‑11, article 8** : « La relation de travail prend naissance par le contrat écrit ou non écrit. » Cet article indique clairement que le contrat de travail peut être conclu oralement et reste valable.  \n\n- **Loi 90‑11, article 11** : « Lorsqu’il n’existe pas un contrat de travail écrit, la relation de travail est présumée établie pour une durée indéterminée. » Cette disposition confirme que, même en l’absence d’un écrit, le contrat est reconnu et produit ses effets.  \n\nAinsi, un contrat de travail est valable même s’il n’est pas établi par écrit, dès lors qu’il existe une volonté réelle de travailler pour le compte d’un employeur.",
+    "graphrag_answer": "Oui. Selon la **loi n° 90‑11, article 8**, la relation de travail naît « par le contrat écrit ou non écrit » et « elle existe en tout état de cause du seul fait de travailler pour le compte d’un employeur ». Aucun élément du graphe de connaissances n’indique que cet article a été abrogé ou modifié ; il demeure donc en vigueur. Ainsi, un contrat de travail peut être valable même s’il n’est pas établi par écrit, bien que la rédaction d’un contrat écrit soit généralement recommandée pour préciser les droits et obligations des parties.  \n\n**Référence** : loi 90‑11, art. 8 (en vigueur)."
+  },
+  {
+    "question_index": 7,
+    "question_number": 8,
+    "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 5,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 12",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_12_bis",
+        "article": "12 bis"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_13",
+        "article": "13"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_12",
+        "article": "12"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_12_bis",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "12 bis",
+        "rrf_score": 0.015823
+      },
+      {
+        "chunk_id": "fr_loi-90-11_13",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "13",
+        "rrf_score": 0.015553
+      },
+      {
+        "chunk_id": "fr_loi-90-11_12",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "12",
+        "rrf_score": 0.015524
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 12 (loi 90-11): statut = completed\n  v1 (1990-04-21, original, source: loi-90-11): Le contrat de travail à durée déterminée est autorisé dans les cas limitativement prévus par la loi, notamment pour certains travaux non renouvelables, le remplacement temporaire, les travaux périodiques discontinus et le surcroît de travail ou les m\n  v2 (1996-07-09, completed, source: ordonnance-96-21 art. 2): Ajout d'un cinquième cas autorisant le contrat à durée déterminée pour les activités ou emplois à durée limitée ou qui sont par nature temporaires.\n\nArticle 12 bis (loi 90-11): statut = in_force\n  v1 (1996-07-09, added, source: ordonnance-96-21 art. 3): L'inspecteur du travail territorialement compétent vérifie que le contrat à durée déterminée correspond à l'un des cas prévus par l'article 12 et que sa durée correspond à l'activité pour laquelle le travailleur a été recruté.\n\nArticle 13 (loi 90-11): statut = completed\n  v1 (1990-04-21, original, source: loi-90-11): Le contrat de travail à durée indéterminée peut être conclu à temps partiel lorsque le volume de travail disponible ne justifie pas un emploi à plein temps ou lorsque le travailleur en fait la demande pour des raisons familiales ou personnelles accep\n  v2 (1996-07-09, completed, source: ordonnance-96-21 art. 4): Ajout d'un alinéa prévoyant que les modalités d'application de l'article 13 sont fixées par voie réglementaire.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Non, l’employeur ne peut pas recourir librement au contrat de travail à durée déterminée.  \n\n- **Article 12 de la loi 90‑11** précise que le contrat à durée déterminée ne peut être conclu que dans les cas expressément prévus, à savoir :  \n  1. Lorsque le travailleur est recruté pour l’exécution d’un travail lié à des contrats de travaux ou de prestations non renouvelables ;  \n  2. Lorsqu’il s’agit de remplacer le titulaire d’un poste qui s’absente temporairement, l’employeur devant conserver le poste de travail ;  \n  3. Lorsqu’il s’agit pour l’organisme employeur d’effectuer des travaux périodiques à caractère discontinu ;  \n  4. Lorsqu’un surcroît de travail ou des motifs saisonniers le justifient ;  \n  5. Lorsqu’il s’agit d’activités ou d’emplois à durée limitée ou qui sont par nature temporaires.  \n\n- **Article 12 bis de la même loi** confie à l’inspecteur du travail de veiller à ce que le contrat à durée déterminée soit conclu uniquement pour l’un des cas énumérés à l’article 12 et que la durée prévue corresponde à l’activité pour laquelle le travailleur a été recruté.  \n\nAinsi, le recours au contrat à durée déterminée est strictement limité aux situations listées à l’article 12 de la loi 90‑11.  \n\n*Sources : loi 90‑11, article 12 ; loi 90‑11, article 12 bis.*",
+    "graphrag_answer": ""
+  },
+  {
+    "question_index": 8,
+    "question_number": 9,
+    "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 39, Art. 40, Art. 41",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_44",
+        "article": "44"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_39",
+        "article": "39"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_41",
+        "article": "41"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_44",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "44",
+        "rrf_score": 0.015589
+      },
+      {
+        "chunk_id": "fr_loi-90-11_39",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "39",
+        "rrf_score": 0.015445
+      },
+      {
+        "chunk_id": "fr_loi-90-11_41",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "41",
+        "rrf_score": 0.015366
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 44 (loi 90-11): statut = modified\n  v1 (1990-04-21, original, source: loi-90-11): Règles de calcul du congé annuel rémunéré en fonction de la période de travail accomplie.\n  v2 (1996-07-09, modified, source: ordonnance-96-21 art. 7): La période supérieure à quinze jours ouvrables du premier mois de recrutement est assimilée à un mois de travail pour le calcul du congé annuel rémunéré.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Oui, un salarié a droit à un congé annuel rémunéré : « Tout travailleur a droit à un congé annuel rémunéré par l’employeur. Toute renonciation par le travailleur à tout ou partie de son congé est nulle et de nul effet » (loi 90‑11, article 39).\n\nLa durée du congé est déterminée ainsi :\n\n* Elle est calculée à raison de deux jours et demi par mois de travail, sans que la durée globale ne puisse excéder trente jours calendaires par année de travail (loi 90‑11, article 41).  \n* De plus, la période supérieure à quinze jours ouvrables du premier mois de recrutement du travailleur est considérée comme un (1) mois complet de travail pour le calcul du congé annuel rémunéré (loi 90‑11, article 44).  \n\nAinsi, le salarié cumule 2,5 jours de congé payé chaque mois travaillé (le premier mois étant compté comme complet dès qu’il dépasse quinze jours ouvrables), avec un plafond de 30 jours calendaires par an.",
+    "graphrag_answer": "Oui, tout salarié en Algérie a droit à un congé annuel rémunéré.\n\n**1. Droit au congé annuel rémunéré**  \n- **Loi n° 90‑11, art. 39** : « Tout travailleur a droit à un congé annuel rémunéré par l’employeur. Toute renonciation par le travailleur à tout ou partie de son congé est nulle et de nul effet. »  \n  → Le droit au congé est donc garanti et ne peut être abandonné par le salarié.\n\n**2. Calcul de la durée du congé**  \n\n- **Loi n° 90‑11, art. 41** : « Le congé rémunéré est calculé à raison de deux jours et demi par mois de travail sans que la durée globale ne puisse excéder trente jours calendaires par année de travail. »  \n  → Chaque mois complet de travail donne droit à 2,5 jours de congé, avec un plafond de 30 jours calendaires par an.\n\n- **Loi n° 90‑11, art. 44** (article **modifié** par l’ordonnance n° 96‑21 art. 7) : « La période supérieure à quinze jours ouvrables du premier"
+  },
+  {
+    "question_index": 9,
+    "question_number": 10,
+    "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 63",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_63",
+        "article": "63"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_78",
+        "article": "78"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_74",
+        "article": "74"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_63",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "63",
+        "rrf_score": 0.016393
+      },
+      {
+        "chunk_id": "fr_loi-90-11_78",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "78",
+        "rrf_score": 0.015702
+      },
+      {
+        "chunk_id": "fr_loi-90-11_74",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "74",
+        "rrf_score": 0.014561
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "L’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.  \n\n- **Article 63 de la loi 90‑11** précise que « les clauses et la mesure du contrat de travail peuvent être modifiées **par la volonté commune du travailleur et de l’employeur** ». Ainsi, toute modification doit résulter d’un accord entre les deux parties ; elle ne peut pas être imposée de façon unilatérale par l’employeur.  \n\n- **Article 78 de la loi 90‑11** impose une limite supplémentaire : les clauses du règlement intérieur qui « supprimeraient ou limiteraient les droits des travailleurs tels qu’ils résultent des lois, des règlements et des conventions ou accords collectifs en vigueur » sont nulles. Donc, même avec l’accord du salarié, aucune modification ne peut porter atteinte aux droits garantis par la législation ou les conventions collectives.  \n\n- **Article 74 de la loi 90‑11** indique que, en cas de changement de la situation juridique de l’employeur, les relations de travail existantes subsistent avec le nouvel employeur et que « toute modification éventuelle dans les relations de travail ne peut intervenir que **dans les formes et aux conditions prévues par la présente loi par voie de négociation collective** ». Cette disposition confirme que les changements doivent respecter les procédures de négociation collective prévues par la loi.  \n\n**En résumé** :  \n- L’employeur ne peut pas modifier seul",
+    "graphrag_answer": "**Oui, l’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.**  \n\n### 1. Principe général – consentement mutuel  \n- **Loi 90‑11, art. 63** : « Sous réserve des dispositions de la présente loi, les clauses et la mesure du contrat de travail peuvent être modifiées **par la volonté commune du travailleur et de l’employeur**. »  \n  - Cette disposition est toujours en vigueur ; aucune loi ultérieure ne la modifie ni ne l’abroge dans le graphe de connaissances (aucune relation de type *modifies* ou *repeals* ne porte sur l’art. 63).  \n  - Dès lors, toute modification doit résulter d’un accord entre les deux parties ; l’employeur ne peut pas imposer seul une modification, même si elle porte sur des clauses « essentielles » (rémunération, durée du travail, fonctions, etc.).\n\n### 2. Limites juridiques du pouvoir de modification  \n\n| Limite | Référence légale | Explication |"
+  },
+  {
+    "question_index": 10,
+    "question_number": 11,
+    "question": "Dans quelles conditions les travailleurs peuvent-ils déclencher une grève ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-02",
+    "expected_article": "Art. 24, Art. 27, Art. 28",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-02_33",
+        "article": "33"
+      },
+      {
+        "chunk_id": "fr_loi-90-02_31",
+        "article": "31"
+      },
+      {
+        "chunk_id": "fr_loi-90-02_35",
+        "article": "35"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-02_33",
+        "source": "texts/1990/loi-90-02.txt",
+        "article": "33",
+        "rrf_score": 0.016163
+      },
+      {
+        "chunk_id": "fr_loi-90-02_31",
+        "source": "texts/1990/loi-90-02.txt",
+        "article": "31",
+        "rrf_score": 0.016052
+      },
+      {
+        "chunk_id": "fr_loi-90-02_35",
+        "source": "texts/1990/loi-90-02.txt",
+        "article": "35",
+        "rrf_score": 0.015366
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi arrete-1991-p05-1 art. 1 --modifies--> loi 90-02 art. 4, 6, 8, 26, 27, 28 et 38\nLoi arrete-1991-p05-1 art. 1 --completes--> loi 90-02 art. 4, 6, 8, 26, 27, 28 et 38\nLoi arrete-1991-p05-1 art. 2 --modifies--> loi 90-02 art. 4\nLoi arrete-1991-p05-1 art. 3 --modifies--> loi 90-02 art. 6\nLoi arrete-1991-p05-1 art. 5 --modifies--> loi 90-02 art. 27\nLoi arrete-1991-p05-1 art. 6 --repeals--> loi 90-02 art. 26\nLoi arrete-1991-p05-1 art. 6 --repeals--> loi 90-02 art. 33 bis\nLoi arrete-1991-p05-1 art. 7 --completes--> loi 90-02 art. 38\nLoi 91-27 art. 3 --modifies--> loi 90-02 art. 6\nLoi 91-27 art. 4 --modifies--> loi 90-02 art. 8\nLoi 91-27 art. 5 --modifies--> loi 90-02 art. 27\nLoi 91-27 art. 6 --repeals--> loi 90-02 art. 26\nLoi 91-27 art. 7 --completes--> loi 90-02 art. 38",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Les travailleurs ne peuvent déclencher une grève que **après le dépôt d’un préavis de grève** et **dans le respect des dispositions prévues par la loi** :\n\n- **Article 31 de la loi 90‑02** : « Dès le dépôt du préavis de grève, l’employeur et les représentants des travailleurs s’obligent à prendre les mesures nécessaires… ».  \n  → Le dépôt du préavis constitue la première condition pour que la grève puisse être légitimement engagée.\n\n- **Article 32 de la loi 90‑02** (mentionné dans le passage 2) : « Le droit de grève exercé dans le respect des dispositions de la présente loi est protégé par la loi. »  \n  → La grève doit être exercée conformément aux règles fixées par la loi (notamment le respect du service minimum prévu aux articles 39 et 40) pour être valable et protégée.\n\nAinsi, les travailleurs peuvent",
+    "graphrag_answer": "**Conditions pour déclencher une grève selon la loi 90‑02 (en vigueur)**  \n\n1. **Déclaration préalable (préavis) de grève**  \n   - Dès le dépôt du préavis, l’employeur et les représentants des travailleurs doivent prendre les mesures nécessaires pour assurer la préservation et la sécurité des installations et des biens, et désigner les travailleurs chargés de ces tâches.  \n   - *Loi 90‑02, art. 31*  \n\n2. **Respect des dispositions légales**  \n   - Le droit de grève n’est valable que s’il est exercé « dans le respect des dispositions de la présente loi ».  \n   - La grève ainsi déclenchée ne rompt pas la relation de travail ; elle suspend simplement ses effets pendant la durée de l’arrêt, sauf accord contraire entre les parties.  \n   - *Loi 90‑02, art. 32*  \n\n3. **Absence de cas d’exception**  \n   - La grève ne peut être déclenchée dans les cas de réquisitions ordonnées par les autorités administratives ou de refus"
+  },
+  {
+    "question_index": 11,
+    "question_number": 12,
+    "question": "Quels services doivent être maintenus pendant une grève dans les services publics essentiels ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-02",
+    "expected_article": "Art. 37, Art. 38",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-02_41",
+        "article": "41"
+      },
+      {
+        "chunk_id": "fr_loi-90-02_37",
+        "article": "37"
+      },
+      {
+        "chunk_id": "fr_loi-90-02_43",
+        "article": "43"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-02_41",
+        "source": "texts/1990/loi-90-02.txt",
+        "article": "41",
+        "rrf_score": 0.016314
+      },
+      {
+        "chunk_id": "fr_loi-90-02_37",
+        "source": "texts/1990/loi-90-02.txt",
+        "article": "37",
+        "rrf_score": 0.016029
+      },
+      {
+        "chunk_id": "fr_loi-90-02_43",
+        "source": "texts/1990/loi-90-02.txt",
+        "article": "43",
+        "rrf_score": 0.015978
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi arrete-1991-p05-1 art. 1 --modifies--> loi 90-02 art. 4, 6, 8, 26, 27, 28 et 38\nLoi arrete-1991-p05-1 art. 1 --completes--> loi 90-02 art. 4, 6, 8, 26, 27, 28 et 38\nLoi arrete-1991-p05-1 art. 2 --modifies--> loi 90-02 art. 4\nLoi arrete-1991-p05-1 art. 3 --modifies--> loi 90-02 art. 6\nLoi arrete-1991-p05-1 art. 5 --modifies--> loi 90-02 art. 27\nLoi arrete-1991-p05-1 art. 6 --repeals--> loi 90-02 art. 26\nLoi arrete-1991-p05-1 art. 6 --repeals--> loi 90-02 art. 33 bis\nLoi arrete-1991-p05-1 art. 7 --completes--> loi 90-02 art. 38\nLoi 91-27 art. 3 --modifies--> loi 90-02 art. 6\nLoi 91-27 art. 4 --modifies--> loi 90-02 art. 8\nLoi 91-27 art. 5 --modifies--> loi 90-02 art. 27\nLoi 91-27 art. 6 --repeals--> loi 90-02 art. 26\nLoi 91-27 art. 7 --completes--> loi 90-02 art. 38",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Selon la loi 90‑02 :\n\n- **Article 37** : « Lorsque la grève concerne des activités dont l’interruption complète est de nature à porter atteinte à la continuité des services publics essentiels, à des activités économiques vitales, à l’approvisionnement de la population ou à la sauvegarde des installations et biens existants, la poursuite des activités indispensables est organisée sous la forme d’un **service minimum obligatoire** ou résultant de négociations, de conventions ou d’accords » (loi 90‑02, art. 37).\n\n- **Article 41**  précise que, afin d’assurer la continuité des services publics essentiels, il peut être ordonné la réquisition de travailleurs en grève pour occuper les **postes de travail indispensables à la sécurité des personnes, des installations et des biens, ainsi qu’à la continuité des services publics essentiels** (loi 90‑02, art. 41).\n\n**En résumé**, pendant une grève, les services ou activités indispensables à la continuité des services publics essentiels (sécurité des personnes, protection des installations et des biens, approvisionnement de la population, activités économiques vitales) doivent être maintenus, généralement sous la forme d’un **service minimum obligatoire**.",
+    "graphrag_answer": "Les dispositions de la loi 90‑02 précisent que, lorsqu’une grève porte sur des activités dont l’interruption complète menace la continuité des services publics essentiels, il faut garantir la poursuite des activités indispensables :\n\n- **Article 37** : « Lorsque la grève concerne des activités dont l’interruption complète est de nature à porter atteinte à la continuité de services publics essentiels, à des activités économiques vitales, à l’approvisionnement de la population ou à la sauvegarde des installations et biens existants, la poursuite des activités indispensables est organisée en la forme d’un service minimum obligatoire ou résultant de négociations, de conventions ou d’accords » (art. 37).  \n\n- **Article 41** : il peut être ordonné la réquisition des travailleurs en grève pour occuper « les postes de travail indispensables à la sécurité des personnes, des installations et des biens, ainsi qu’à la continuité des services publics essentiels à la satisfaction des besoins vitaux du"
+  },
+  {
+    "question_index": 12,
+    "question_number": 13,
+    "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-88-07",
+    "expected_article": "Art. 13, Art. 14",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-88-07_14",
+        "article": "14"
+      },
+      {
+        "chunk_id": "fr_loi-88-07_16",
+        "article": "16"
+      },
+      {
+        "chunk_id": "fr_loi-90-03_9",
+        "article": "9"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-88-07_14",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "14",
+        "rrf_score": 0.016237
+      },
+      {
+        "chunk_id": "fr_loi-88-07_16",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "16",
+        "rrf_score": 0.01595
+      },
+      {
+        "chunk_id": "fr_loi-90-03_9",
+        "source": "texts/1990/loi-90-03.txt",
+        "article": "9",
+        "rrf_score": 0.015702
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 88-07 art. 1 --completes--> loi 85-277 art. 8\nLoi 17-11 art. 98 --modifies--> loi 88-07 art. 37, 38 et 39\nLoi 17-11 art. 98 --completes--> loi 88-07 art. 37, 38 et 39\nLoi 17-11 art. 98 --modifies--> loi 88-07 art. 37,38,39\nLoi 17-11 art. 98 --completes--> loi 88-07 art. 37,38,39",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**Obligations de l’employeur en matière de médecine du travail :**\n\n- **Mettre en place un service de médecine du travail** conformément aux normes fixées par voie réglementaire ; c’est l’obligation principale qui découle de la loi **88‑07, article 14**.  \n- **Si les normes ne l’obligent pas à créer son propre service**, l’employeur doit :\n  1. **Créer ou participer à la création**, sur une base territoriale, d’un **service inter‑organismes de médecine du travail**, **ou**  \n  2. **Établir, selon une convention type, une convention avec le secteur sanitaire**.  \n  (loi 88‑07, article 14)\n\n- **En cas d’impossibilité du secteur sanitaire à répondre à la demande** ou s’il ne s’acquitte pas de ses obligations, **l’employeur est tenu d’établir** les dispositions nécessaires pour assurer la médecine du travail (suite de l’article 14).  \n\nCes dispositions constituent les obligations légales de l’employeur en matière de médecine du travail selon les passages fournis.",
+    "graphrag_answer": "**Obligations de l’employeur en matière de médecine du travail (loi n° 88‑07)**  \n\n1. **Mise en place d’un service de médecine du travail**  \n   - **Article 14** de la loi n° 88‑07 impose à l’employeur d’établir un service de médecine du travail « conformément à des normes fixées par voie réglementaire ».  \n   - Si les normes ne l’obligent pas à créer son propre service, l’employeur doit :  \n     - **Créer ou participer à la création**, sur une base territoriale, d’un **service inter‑organismes de médecine du travail** ; **ou**  \n     - **Conclure, selon une convention type, une convention avec le secteur sanitaire**.  \n   - Lorsque le secteur sanitaire ne peut répondre à la demande ou ne s’acquitte pas de ses obligations, l’employeur est tenu d’établir les mesures prévues (texte tronqué dans le passage, mais l’obligation de trouver une solution alternative reste en vigueur).  \n\n2. **Respect du cadre législatif et réglementaire**  \n   - **"
+  },
+  {
+    "question_index": 13,
+    "question_number": 14,
+    "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 66",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_67",
+        "article": "67"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_66",
+        "article": "66"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_135",
+        "article": "135"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_67",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "67",
+        "rrf_score": 0.016237
+      },
+      {
+        "chunk_id": "fr_loi-90-11_66",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "66",
+        "rrf_score": 0.016029
+      },
+      {
+        "chunk_id": "fr_loi-90-11_135",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "135",
+        "rrf_score": 0.015294
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Les motifs légaux de cessation de la relation de travail sont énoncés à la **loi 90‑11, article 66** :\n\n- la nullité ou l’abrogation légale du contrat de travail ;\n- l’arrivée à terme du contrat de travail à durée déterminée ;\n- la démission ;\n- le licenciement ;\n- l’incapacité totale de travail, telle que définie par la législation ;\n- le licenciement pour compression d’effectifs ;\n- la cessation d’activité légale de l’organisme employeur ;\n- la retraite ;\n- le décès. 【loi 90‑11, article 66】",
+    "graphrag_answer": "Selon la **loi 90‑11, article 66**, la relation de travail prend fin pour les motifs suivants :\n\n- **Nullité ou abrogation légale du contrat de travail** ;  \n- **Arrivée à terme du contrat de travail à durée déterminée** ;  \n- **Démission** du salarié ;  \n- **Licenciement** (pour motif personnel ou économique) ;  \n- **Incapacité totale de travail**, telle que définie par la législation en vigueur ;  \n- **Licenciement pour compression d’effectifs** ;  \n- **Cessation d’activité légale de l’organisme employeur** ;  \n- **Retraite** du salarié ;  \n- **Décès** du salarié.\n\nAucune modification, abrogation ou remplacement de cet article n’est indiquée dans le graphe de connaissances ; l’article 66 demeure donc en vigueur."
+  },
+  {
+    "question_index": 14,
+    "question_number": 15,
+    "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-90-11",
+    "expected_article": "Art. 114",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_114",
+        "article": "114"
+      },
+      {
+        "chunk_id": "fr_ordonnance-96-21_17",
+        "article": "17"
+      },
+      {
+        "chunk_id": "fr_loi-90-11_134",
+        "article": "134"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_114",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "114",
+        "rrf_score": 0.016029
+      },
+      {
+        "chunk_id": "fr_ordonnance-96-21_17",
+        "source": "texts/1996/ordonnance-96-21.txt",
+        "article": "17",
+        "rrf_score": 0.015699
+      },
+      {
+        "chunk_id": "fr_loi-90-11_134",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "134",
+        "rrf_score": 0.015516
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 114 (loi 90-11): statut = modified\n  v1 (1990-04-21, original, source: loi-90-11): Définition de la convention collective dans le cadre des relations collectives de travail.\n  v2 (1996-07-09, modified, source: ordonnance-96-21 art. 17): Révision des définitions de la convention collective et de l'accord collectif, ainsi que de leurs parties et de leur champ d'application.\n\nArticle 134 (loi 90-11): statut = modified\n  v1 (1990-04-21, original, source: loi-90-11): Dispositions relatives au contrôle de la conformité des conventions collectives à la législation.\n  v2 (1996-07-09, modified, source: ordonnance-96-21 art. 19): L'inspecteur du travail saisit d'office le tribunal compétent lorsqu'une convention collective ou un accord collectif contient des dispositions contraires à la législation et à la réglementation en vigueur.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**Définition**  \n- Selon la **loi n° 90‑11, article 114**, « la convention collective est un accord écrit sur l’ensemble des conditions d’emploi et de travail pour une ou plusieurs catégories professionnelles ».  \n- Cette définition est confirmée et précisée par la **loi n° 96‑21, article 17**, qui reprend intégralement le texte de l’article 114 de la loi 90‑11 en le modifiant, le complétant et le rédigeant de la même façon.\n\n**Rôle dans la réglementation des conditions de travail**  \n- La convention collective, en tant qu’accord écrit, fixe les conditions d’emploi et de travail applicables aux catégories professionnelles concernées, constituant ainsi un cadre normatif complémentaire à la législation générale.  \n- Lorsque, toutefois, une convention collective (ou un accord collectif) est contraire à la législation et à la réglementation en vigueur, **l’article 134 de la loi n° 90‑11** prévoit que l’inspecteur du travail doit la soumettre d’office à la juridiction compétente, assurant ainsi le respect du cadre légal.  \n\n**Sources**  \n- Loi 90‑11, article 114.  \n- Loi 96‑21, article 17 (modification de l’article 114 de la loi 90‑11).  \n- Loi 90‑11, article 134.",
+    "graphrag_answer": "**Définition (article 114 – version en vigueur)**  \n\nL’article 114 de la loi n° 90‑11 du 21 avril 1990 a été **modifié et complété** par l’ordonnance n° 96‑21, art. 17.  \nDans sa version actuelle (v2, 9 juillet 1996) :\n\n> « La convention collective est un **accord écrit** portant sur l’ensemble des **conditions d’emploi et de travail** pour une ou plusieurs catégories professionnelles.  \n> L’accord collectif est un **accord écrit** dont l’objet traite d’un ou de plusieurs aspects déterminés des conditions d’emploi et de travail pour une ou plusieurs catégories socioprofessionnelles de cet ensemble. Il peut constituer un **avenant** à la convention collective.  \n> Les conventions et accords collectifs sont conclus **au sein d’un même organisme employeur** entre l’employeur et les représentants syndicaux des travailleurs, ou entre un groupe d’employeurs (ou leurs organisations syndicales) d’une part et les organisations syndicales représentatives des travailleurs d’autre part"
+  },
+  {
+    "question_index": 15,
+    "question_number": 16,
+    "question": "Quelles sont les règles régissant les zones franches en Algérie ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "loi-22-15",
+    "expected_article": "Art. 2",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-22-15_1",
+        "article": "1"
+      },
+      {
+        "chunk_id": "fr_loi-22-15_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "fr_loi-22-15_8",
+        "article": "8"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-22-15_1",
+        "source": "texts/2022/loi-22-15.txt",
+        "article": "1",
+        "rrf_score": 0.016393
+      },
+      {
+        "chunk_id": "fr_loi-22-15_2",
+        "source": "texts/2022/loi-22-15.txt",
+        "article": "2",
+        "rrf_score": 0.015836
+      },
+      {
+        "chunk_id": "fr_loi-22-15_8",
+        "source": "texts/2022/loi-22-15.txt",
+        "article": "8",
+        "rrf_score": 0.015459
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 22-15 art. 5 --modifies--> loi 90-30 art. 31\nLoi 22-15 art. 5 --completes--> loi 90-30 art. 31",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Les règles qui régissent les zones franches en Algérie sont fixées par la **loi n° 22‑15** :\n\n- **Article 1** : « La présente loi a pour objet de fixer les règles régissant les zones franches. »【Passage 1】  \n- **Article 2** : « Les zones franches sont des espaces délimités sur le territoire douanier où s’exercent des activités industrielles et/ou commerciales et/ou de prestations de services et qui sont régies par les dispositions de la présente loi. »【Passage 2】\n\nAinsi, les zones franches sont soumises aux dispositions prévues dans la loi 22‑15, qui constitue le cadre juridique applicable.",
+    "graphrag_answer": "Les règles qui encadrent les zones franches en Algérie sont principalement fixées par la **loi n° 22‑15 du 20 juillet 2022** :\n\n| Article | Contenu de la règle | Référence |\n|---------|---------------------|-----------|\n| **Article 1** | La loi a pour objet de fixer les règles régissant les zones franches. | loi 22‑15, art. 1 |\n| **Article 2** | Les zones franches sont des espaces délimités sur le territoire douanier où s’exercent des activités industrielles, commerciales et/ou de prestations de services, et elles sont régies par les dispositions de la présente loi. | loi 22‑15, art. 2 |\n| **Article 8** | Les activités exercées dans la zone franche sont exonérées de tous les droits, impôts, taxes et prélèvements à caractère fiscal, parafiscal et douanier, à l’exception : <br>‑ des droits et taxes relatifs aux véhicules automobiles de tourisme (sauf ceux liés à l’exploitation) ; <br>‑ de la contribution et cotisation au régime de la sécurité sociale algérien. | loi 22‑15, art. 8 |\n| **Article 5** (non reproduit dans les passages) | Modifie et complète l’article 31 de la"
+  },
+  {
+    "question_index": 16,
+    "question_number": 17,
+    "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-90-11",
+    "expected_article": "المادة 1",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-90-11_157",
+        "article": "157"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_7",
+        "article": "7"
+      },
+      {
+        "chunk_id": "ar_loi-90-02_22",
+        "article": "22"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-90-11_157",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "157",
+        "rrf_score": 0.016192
+      },
+      {
+        "chunk_id": "ar_loi-90-11_7",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "7",
+        "rrf_score": 0.014101
+      },
+      {
+        "chunk_id": "ar_loi-90-02_22",
+        "source": "texts_ar/1990/loi-90-02.txt",
+        "article": "22",
+        "rrf_score": 0.01409
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi arrete-1991-p05-1 art. 1 --modifies--> loi 90-02 art. 4, 6, 8, 26, 27, 28 et 38\nLoi arrete-1991-p05-1 art. 1 --completes--> loi 90-02 art. 4, 6, 8, 26, 27, 28 et 38\nLoi arrete-1991-p05-1 art. 2 --modifies--> loi 90-02 art. 4\nLoi arrete-1991-p05-1 art. 3 --modifies--> loi 90-02 art. 6\nLoi arrete-1991-p05-1 art. 5 --modifies--> loi 90-02 art. 27\nLoi arrete-1991-p05-1 art. 6 --repeals--> loi 90-02 art. 26\nLoi arrete-1991-p05-1 art. 6 --repeals--> loi 90-02 art. 33 bis\nLoi arrete-1991-p05-1 art. 7 --completes--> loi 90-02 art. 38\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\n  ... (26 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**القانون الأساسي الذي ينظم علاقات العمل في الجزائر هو «القانون الأساسي العام للعامل».**  \n- **رقم القانون:** 78‑12  \n- **تاريخ الصدور:** 5 أغسطس 1990 (المشار إليه في النص بـ «5 غشت … سنة 1990»).  \n\n*المصدر:* Passage 1, où il est indiqué : «… من القانون رقم 78‑12 المؤرخ في 5 غشت … سنة 1990 … المتعلق بالقانون الأساسي العام للعامل».",
+    "graphrag_answer": ""
+  },
+  {
+    "question_index": 17,
+    "question_number": 18,
+    "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-91-29",
+    "expected_article": "المادة 2, المادة 3",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_ordonnance-96-21_21",
+        "article": "21"
+      },
+      {
+        "chunk_id": "ar_loi-91-29_3",
+        "article": "3"
+      },
+      {
+        "chunk_id": "ar_arrete-96-21_12_dup_2",
+        "article": "12"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 2,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_ordonnance-96-21_21",
+        "source": "texts_ar/1996/ordonnance-96-21.txt",
+        "article": "21",
+        "rrf_score": 0.017323
+      },
+      {
+        "chunk_id": "ar_loi-91-29_3",
+        "source": "texts_ar/1991/loi-91-29.txt",
+        "article": "3",
+        "rrf_score": 0.017055
+      },
+      {
+        "chunk_id": "ar_arrete-96-21_12_dup_2",
+        "source": "texts_ar/1996/arrete-96-21.txt",
+        "article": "12",
+        "rrf_score": 0.017011
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 73 (loi 90-11): statut = modified\n  v1 (1990-04-21, original, source: loi-90-11): تنظيم التسريح التأديبي في حالة ارتكاب خطأ جسيم وفق الشروط المحددة في القانون والنظام الداخلي.\n  v2 (1991-12-21, modified, source: loi-91-29 art. 2): إعادة صياغة المادة: تحديد التسريح التأديبي بسبب الخطأ الجسيم وذكر أفعال يمكن أن تبرر التسريح دون مهلة إخطار أو تعويض، مثل رفض تنفيذ التعليمات المهنية دون مبرر، وإفشاء المعلومات المهنية، والمشاركة في توقف جماعي غير قانوني، والعنف، والإضرار المتعمد بال\n\nArticle 73-1 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): عند تحديد الخطأ الجسيم وتكييفه، تؤخذ بعين الاعتبار ظروف وقوعه ومداه وخطورته والضرر الناتج عنه وسلوك العامل السابق تجاه ممتلكات المؤسسة المستخدمة.\n\nArticle 73-2 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): يجب أن يحترم التسريح التأديبي إجراءات النظام الداخلي، ولا سيما التبليغ الكتابي بقرار التسريح والاستماع إلى العامل، مع حقه في الاستعانة بعامل آخر يختاره من المؤسسة المستخدمة.\n\nArticle 73-3 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): يُفترض أن كل تسريح فردي يتم بالمخالفة لأحكام القانون تعسفي، ويقع على عاتق صاحب العمل إثبات العكس.\n\nArticle 73-4 (loi 90-11): statut = modified\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): في حالة التسريح المفترض تعسفياً أو المنفذ بالمخالفة للإجراءات القانونية أو الاتفاقية الإلزامية، يمكن للعامل طلب إلغاء قرار التسريح و/أو الحصول على تعويض عن الضرر أمام الجهة القضائية المختصة.\n  v2 (1996-07-09, modified, source: ordonnance-96-21 art. 9): عند مخالفة الإجراءات الإلزامية، تلغي المحكمة قرار التسريح وتلزم صاحب العمل باستكمال الإجراءات، مع تعويض لا يقل عن الأجر الذي كان العامل سيتقاضاه لو استمر في العمل. وإذا خالف التسريح المادة 73، فيُفترض أنه تعسفي؛ ويمكن للمحكمة الحكم بإعادة إدماج العام\n\nArticle 73-5 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): يستفيد العامل المسرّح الذي لم يرتكب خطأ جسيماً من مهلة إخطار، ويُحدد الحد الأدنى لمدة هذه المهلة في الاتفاقيات أو الاتفاقات الجماعية.\n\nArticle 73-6 (loi 90-11): statut = in_force\n  v1 (1991-12-21, added, source: loi-91-29 art. 3): للعامل المسرّح الحق طوال مدة مهلة الإخطار في ساعتين يومياً، قابلتين للجمع ومدفوعتي الأجر، للبحث عن عمل آخر. ويمكن للهيئة المستخدمة الوفاء بالتزام منح مهلة الإخطار بدفع مبلغ للعامل المسرّح يعادل مجموع الأجر الذي كان سيتقاضاه خلال المدة نفسها. ولا يعفي\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "التعديل الذي أدخله القانون رقم 91‑29 على القانون رقم 90‑11 هو إكمال المادة 73 من القانون 90‑11.  \n\n- **القانون 91‑29، المادة 3**: «تتمم المادة 73 من القانون رقم 90‑11 … بالمواد 1‑73 و73‑2 و73‑4 و73‑5 و73‑6 التالية»، ثم يحدد ما يجب على المستخدم مراعاته عند تحديد ووصف الخطأ الجسيم الذي يرتكبه العامل (الظروف التي ارتكب فيها الخطأ، مدى اتساعه، درجة خطورته، الضرر الذي ألحقه، والسيرة التي كان يسلكها العامل حتى تاريخ ارتكاب الخطأ نحو عمله ونحو ممتلكات هيئته المستخدمة).  \n\nإذن، القانون 91‑29 يضيف تفاصيل تنظيمية إلى المادة 73 من القانون 90‑11 بشأن كيفية تقييم الخطأ الجسيم للعمال.  \n\n**المصدر**: loi 91‑29, article 3 (الفقرة الواردة في الممر 2).",
+    "graphrag_answer": "**التعديلات التي أدخلها القانون رقم 91‑29 على قانون 90‑11**\n\n| المادة في القانون 91‑29 | نوع التعديل على قانون 90‑11 | المادة المتأثرة في قانون 90‑11 | ما تمّ تغييره / إكماله |\n|------------------------|----------------------------|-------------------------------|------------------------|\n| **المادة 2** | **تعديل** (modifies) | **المادة 73** | تم تعديل نصّ المادة 73 الأصلي (v1 1990)"
+  },
+  {
+    "question_index": 18,
+    "question_number": 19,
+    "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "ordonnance-97-03",
+    "expected_article": "المادة 2, المادة 8",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_decret-94-03_2_dup_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "ar_ordonnance-97-03_8",
+        "article": "8"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_143",
+        "article": "143"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 2,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_decret-94-03_2_dup_2",
+        "source": "texts_ar/1994/decret-94-03.txt",
+        "article": "2",
+        "rrf_score": 0.016093
+      },
+      {
+        "chunk_id": "ar_ordonnance-97-03_8",
+        "source": "texts_ar/1997/ordonnance-97-03.txt",
+        "article": "8",
+        "rrf_score": 0.016028
+      },
+      {
+        "chunk_id": "ar_loi-90-11_143",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "143",
+        "rrf_score": 0.015317
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 22 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 2\n  v1 (1990-04-21, original, source: loi-90-11): تُحدد المدة القانونية للعمل بـ44 ساعة أسبوعياً في ظروف العمل العادية، وتوزع على خمسة أيام عمل على الأقل.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): أُلغيت بالمادة 8. ويحدد النظام الجديد المدة القانونية للعمل بـ40 ساعة أسبوعياً في الظروف العادية وفق المادة 2 من الأمر. وقد أُرجئ دخول الأمر حيز التنفيذ إلى شهرين بعد نشره.\n\nArticle 23 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 4\n  v1 (1990-04-21, original, source: loi-90-11): يمكن تخفيض المدة الأسبوعية للعمل بالنسبة إلى الأعمال الشاقة أو الخطيرة بصفة خاصة، أو زيادتها لبعض المناصب التي تتخللها فترات عدم نشاط. وتحدد الاتفاقيات أو الاتفاقات الجماعية المناصب المعنية ومستوى التخفيض أو الزيادة.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): أُلغيت بالمادة 8. وينص النظام الجديد، ولا سيما المادة 4 من الأمر 97-03، على إمكان تخفيض أو زيادة المدة الأسبوعية في حالات محددة.\n\nArticle 24 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 5\n  v1 (1990-04-21, original, source: loi-90-11): في الاستغلالات الزراعية، حُددت المدة المرجعية القانونية للعمل بـ2000 ساعة سنوياً، موزعة على فترات وفقاً لاحتياجات المنطقة أو طبيعة النشاط.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): أُلغيت بالمادة 8. وتحدد المادة 5 الجديدة من الأمر 97-03 المدة المرجعية القانونية للعمل في الاستغلالات الزراعية بـ1800 ساعة سنوياً.\n\nArticle 25 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 6\n  v1 (1990-04-21, original, source: loi-90-11): عندما يُنظم العمل بنظام الحصة المستمرة، يجب على صاحب العمل توفير فترة استراحة لا تتجاوز ساعة واحدة، تُحسب نصف ساعة منها ضمن وقت العمل.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): أُلغيت بالمادة 8. وتنص المادة 6 الجديدة من الأمر 97-03 كذلك على استراحة لا تتجاوز ساعة في نظام الحصة المستمرة، تُحسب نصف ساعة منها ضمن وقت العمل.\n\nArticle 26 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 7\n  v1 (1990-04-21, original, source: loi-90-11): يجب ألا يتجاوز الامتداد اليومي للعمل بأي حال اثنتي عشرة ساعة.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): أُلغيت بالمادة 8. وتحافظ المادة 7 الجديدة من الأمر 97-03 على حد أقصى قدره اثنتا عشرة ساعة للامتداد اليومي للعمل الفعلي.\n\nArticle 143 (loi 90-11): statut = modified\n  v1 (1990-04-21, original, source: loi-90-11): عقوبة المخالفات المتعلقة بالمدة القانونية الأسبوعية للعمل.\n  v2 (2017-12-27, modified, source: loi-17-11 art. 99): تعاقب مخالفة المدة القانونية الأسبوعية للعمل بغرامة من 10,000 إلى 20,000 دج عن كل مخالفة مثبتة وعن كل عامل معني. وفي حالة العود تصبح الغرامة من 40,000 إلى 50,000 دج عن كل عامل معني.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (14 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "الأمر رقم 97‑03 يلغي جميع الأحكام التي تتعارض معه، وعلى وجه الخصوص **المواد من 22 إلى 26 من القانون رقم 90‑11** المتعلق بعلاقات العمل، وهي المواد التي تنظم **مدة العمل القانونية الأسبوعية**.  \n\n- **المصدر** : loi 97‑03، المادة 8 : «تلغى جميع الأحكام المخالفة لهذا الأمر، لا سيّما المواد من 22 إلى 26 من القانون رقم 11‑90 … المتعلّق بعلاقات العمل».  \n\nوبالتالي، فإنّ الأمر 97‑03 يُسقط تلك المواد (22‑26) وبالتالي يُغيّر أو يُلغي الأحكام السابقة التي كانت تحدد مدة العمل الأسبوعية وفقاً للقانون 90‑11.  \n\n*ملاحظة : لا توجد تفاصيل إضافية حول ما تستبدله هذه الأحكام في النصوص المقدمة.*",
+    "graphrag_answer": ""
+  },
+  {
+    "question_index": 19,
+    "question_number": 20,
+    "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-22-16",
+    "expected_article": "المادة 1, المادة 2",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-91-29_3",
+        "article": "3"
+      },
+      {
+        "chunk_id": "ar_decret-91-519_preambule",
+        "article": "preambule"
+      },
+      {
+        "chunk_id": "ar_loi-91-30_1",
+        "article": "1"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": null,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-91-29_3",
+        "source": "texts_ar/1991/loi-91-29.txt",
+        "article": "3",
+        "rrf_score": 0.016865
+      },
+      {
+        "chunk_id": "ar_decret-91-519_preambule",
+        "source": "texts_ar/1991/decret-91-519.txt",
+        "article": "preambule",
+        "rrf_score": 0.015529
+      },
+      {
+        "chunk_id": "ar_loi-91-30_1",
+        "source": "texts_ar/1991/loi-91-30.txt",
+        "article": "1",
+        "rrf_score": 0.015296
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 56 bis (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): يحق للعامل، مرة واحدة خلال مساره المهني، الحصول على عطلة غير مدفوعة الأجر لإنشاء مؤسسة. كما يمكنه اللجوء إلى العمل بدوام جزئي من أجل إنشاء مؤسسة.\n\nArticle 56 bis 1 (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): تحدد مدة العطلة أو العمل بدوام جزئي لإنشاء مؤسسة بسنة واحدة كحد أقصى، ويمكن تمديدها استثنائياً لمدة لا تتجاوز ستة أشهر بناءً على مبررات يقدمها العامل.\n\nArticle 56 bis 2 (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): يمكن لصاحب العمل، لضرورة المصلحة وبعد أخذ رأي لجنة المشاركة، تأجيل بداية العطلة أو العمل بدوام جزئي لإنشاء مؤسسة لمدة لا تتجاوز ستة أشهر إذا كان غياب العامل قد يسبب ضرراً كبيراً للمؤسسة.\n\nArticle 56 bis 3 (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): تؤدي عطلة إنشاء المؤسسة إلى توقيف الأجر والحقوق المرتبطة بالأقدمية والترقية، مع الحفاظ على الحقوق المكتسبة المرتبطة بمنصب العمل. وتستمر التغطية في مجال الضمان الاجتماعي وفق الكيفيات التنظيمية.\n\nArticle 56 bis 4 (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): إذا لم يتحقق المشروع في الآجال المحددة، يمكن للعامل طلب إعادة إدماجه في منصبه أو إعادة تشغيله بدوام كامل، وذلك قبل شهر واحد على الأقل من انتهاء العطلة أو فترة العمل بدوام جزئي.\n\nArticle 56 bis 5 (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): تنتهي علاقة العمل عندما ينشئ العامل مؤسسته، ولا سيما إذا لم يقدم طلب إعادة الإدماج ضمن الآجال المحددة في المادة 56 مكرر 4.\n\nArticle 56 bis 6 (loi 90-11): statut = in_force\n  v1 (2022-07-20, added, source: loi-22-16 art. 2): يمكن للعامل الراغب في إنشاء مؤسسة الاستفادة من الامتيازات والمساعدات الممنوحة في إطار أجهزة الدولة المخصصة لإنشاء الأنشطة وتوسيعها.\n\nArticle 64 (loi 90-11): statut = completed\n  v1 (1990-04-21, original, source: loi-90-11): تعلق علاقة العمل قانوناً للأسباب التالية: اتفاق الطرفين المتبادل؛ عطل مرضية أو ما يماثلها كتلك التي ينص عليها التشريع والتنظيم المتعلقان بالضمان الاجتماعي؛ أداء التزامات الخدمة الوطنية وفترات الإبقاء ضمن قوات الاحتياط أو التدريب في إطارها؛ ممارسة مهم\n  v2 (2022-07-20, completed, source: loi-22-16 art. 3): إضافة حالة تاسعة لتعليق علاقة العمل بقوة القانون، هي العطلة لإنشاء مؤسسة، وتأتي بعد العطلة بدون أجر (وهو حق استُحدث بالمادة 56 مكرر المضافة بموجب المادة 2 من القانون نفسه).\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (41 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "**المواد التي أضافها القانون رقم 22‑16 إلى القانون رقم 90‑11 (المصدر : article_versions.json – المادة المضافة = “added”)**\n\n| المادة (في القانون 90‑11) | ما أضيفت به | الموضوع الذي تتناوله |\n|---------------------------"
+  },
+  {
+    "question_index": 20,
+    "question_number": 21,
+    "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-90-11, loi-91-29",
+    "expected_article": "المادة 73-3, المادة 73-4",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-91-29_73-4",
+        "article": "73-4"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_72",
+        "article": "72"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_68",
+        "article": "68"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-91-29_73-4",
+        "source": "texts_ar/1991/loi-91-29.txt",
+        "article": "73-4",
+        "rrf_score": 0.016393
+      },
+      {
+        "chunk_id": "ar_loi-90-11_72",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "72",
+        "rrf_score": 0.015924
+      },
+      {
+        "chunk_id": "ar_loi-90-11_68",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "68",
+        "rrf_score": 0.015675
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**حقوق العامل في حالة التسريح التعسفي وفقاً للمواد المتوفرة :**\n\n1. **الحق في طلب إلغاء قرار التسريح والمطالبة بالتعويض**  \n   - يحق للعامل المتضرر من تسريح يُعدّ تعسفياً أو تمّ خرق الإجراءات القانونية أو الاتفاقية الإلزامية أن يقدم طلباً لإلغاء قرار التسريح، أو أن يطلب تعويضاً عن الضرر الناجم أمام الجهة القضائية المختصة التي تصدر حكماً ابتدائياً ونهائياً.  \n   - **المصدر :** loi 91‑29، المادة 73‑4.\n\n2. **الحق في الحصول على مهلة عطلة ذات أجر**",
+    "graphrag_answer": ""
+  },
+  {
+    "question_index": 21,
+    "question_number": 22,
+    "question": "ما هي شروط ممارسة حق الإضراب في الجزائر؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-90-02",
+    "expected_article": "المادة 24, المادة 27, المادة 28",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-90-03_preambule",
+        "article": "preambule"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_120",
+        "article": "120"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_5",
+        "article": "5"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": 5,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-90-03_preambule",
+        "source": "texts_ar/1990/loi-90-03.txt",
+        "article": "preambule",
+        "rrf_score": 0.013936
+      },
+      {
+        "chunk_id": "ar_loi-90-11_120",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "120",
+        "rrf_score": 0.013699
+      },
+      {
+        "chunk_id": "ar_loi-90-11_5",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "5",
+        "rrf_score": 0.013534
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "**الشروط التي يحددها القانون لممارسة حق الإضراب في الجزائر هي :**\n\n1. **الحد الأدنى من الخدمة في حالة الإضراب** – لا يجوز للعمال اللجوء إلى الإضراب إلا إذا استوفوا الحد الأدنى من مدة الخدمة المطلوبة.  \n   *المصدر : قانون 90‑11، المادة 120.*\n\n2. **فترة التجريب والإشعار المسبق** – يجب على العمال إبلاغ صاحب العمل مسبقاً ب",
+    "graphrag_answer": "**الشروط التي يحددها القانون الجزائري لممارسة حق الإضراب**\n\n1. **الحد الأدنى من الخدمة**  \n   - يقتضي القانون أن يكون للعمال حدٌّ أدنى من مدة الخدمة قبل أن يُسمح لهم باللجوء إلى الإضراب. وهذا الشرط مذكور صراحةً في **قانون 90‑11، المادة 120** (البند 9).\n\n2. **فترة التجريب والإشعار المسبق**  \n   - قبل إقرار الإضراب يجب أن يُحدَّد «فترة التجريب» ويُعطى إشعار مسبق للجهات المعنية. وهذا أيضاً وارد في **المادة 120** (البند 8).\n\n3. **ممارسة الحق النقابي**  \n   - لا يمكن ممارسة حق الإضراب إلا في إطار ممارسة الحق النقابي المقرّر قانوناً. وهذا مذكور في **المادة 120** (البند 2) وكذلك في **المادة 5** من نفس القانون التي تُدرج «اللجوء إلى الإ"
+  },
+  {
+    "question_index": 22,
+    "question_number": 23,
+    "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-90-11",
+    "expected_article": "المادة 5, المادة 6",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-90-11_6",
+        "article": "6"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_67",
+        "article": "67"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_60",
+        "article": "60"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-90-11_6",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "6",
+        "rrf_score": 0.016393
+      },
+      {
+        "chunk_id": "ar_loi-90-11_67",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "67",
+        "rrf_score": 0.016028
+      },
+      {
+        "chunk_id": "ar_loi-90-11_60",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "60",
+        "rrf_score": 0.015401
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "الحقوق الأساسية للعامل في إطار علاقة العمل هي ما ورد في **قانون 90‑11، المادة 6** :\n\n- **احترام السلامة البدنية والمعنوية وكرامته**.  \n- **المنصب القائم على أهليته واستحقاقه**.  \n- **التكوين المهني والترقية في العمل**.  \n- **الدفع المنتظم للأجر المستحق**.  \n- **الخدمات الاجتماعية**.  \n- **جميع المنافع المرتبطة بعقد العمل ارتباطًا نوعيًا**.  \n\n*المصدر : loi 90‑11, article 6.*",
+    "graphrag_answer": "**الحقوق الأساسية للعامل في إطار علاقة العمل** محددة في **المادة 6 من القانون 90‑11** (وما زالت سارية المفعول ؛ لا توجد إشارة في الرسم البياني إلى إلغاء أو تعديل هذه المادة).\n\n| الحق | النص المقتبس |\n|------|--------------|\n| **احترام السلامة البدنية والمعنوية وكرامته** | «احترام السلامة البدنية والمعنوية وكرامتهم» |\n| **المنصب القائم على الأهلية والاستحقاق** | «المنصب القائم على أهليتهم واستحقاقهم» |\n| **التكوين المهني والترقية في العمل** | «التكوين المهني والترقية في العمل» |\n| **الدفع المنتظم للأجر المستحق** | «الدفع المنتظم للأجر المستحق» |\n| **الخدمات الاجتماعية** | «الخدمات الاجتماعية» |\n| **جميع المنافع المرتبطة بعقد العمل ارتباطاً نوعياً** | «كل المنافع المرتبطة بعقد العمل ارتباطاً نوعياً» |\n\nإذن، وفقاً للمادة 6 من القانون 90‑11، فإن العامل يتمتع بالحقوق"
+  },
+  {
+    "question_index": 23,
+    "question_number": 24,
+    "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "ordonnance-97-03",
+    "expected_article": "المادة 2",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-90-11_143",
+        "article": "143"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_23",
+        "article": "23"
+      },
+      {
+        "chunk_id": "ar_loi-90-11_33",
+        "article": "33"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": 5,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-90-11_143",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "143",
+        "rrf_score": 0.015101
+      },
+      {
+        "chunk_id": "ar_loi-90-11_23",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "23",
+        "rrf_score": 0.014997
+      },
+      {
+        "chunk_id": "ar_loi-90-11_33",
+        "source": "texts_ar/1990/loi-90-11.txt",
+        "article": "33",
+        "rrf_score": 0.014538
+      }
+    ],
+    "graph_context": "=== Historique des versions (article_versions.json) ===\nArticle 23 (loi 90-11): statut = repealed — remplacé par ordonnance-97-03, article 4\n  v1 (1990-04-21, original, source: loi-90-11): يمكن تخفيض المدة الأسبوعية للعمل بالنسبة إلى الأعمال الشاقة أو الخطيرة بصفة خاصة، أو زيادتها لبعض المناصب التي تتخللها فترات عدم نشاط. وتحدد الاتفاقيات أو الاتفاقات الجماعية المناصب المعنية ومستوى التخفيض أو الزيادة.\n  v2 (1997-01-11, repealed, source: ordonnance-97-03 art. 8): أُلغيت بالمادة 8. وينص النظام الجديد، ولا سيما المادة 4 من الأمر 97-03، على إمكان تخفيض أو زيادة المدة الأسبوعية في حالات محددة.\n\nArticle 143 (loi 90-11): statut = modified\n  v1 (1990-04-21, original, source: loi-90-11): عقوبة المخالفات المتعلقة بالمدة القانونية الأسبوعية للعمل.\n  v2 (2017-12-27, modified, source: loi-17-11 art. 99): تعاقب مخالفة المدة القانونية الأسبوعية للعمل بغرامة من 10,000 إلى 20,000 دج عن كل مخالفة مثبتة وعن كل عامل معني. وفي حالة العود تصبح الغرامة من 40,000 إلى 50,000 دج عن كل عامل معني.\n\n=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (13 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "المعلومة غير متوفرة في النصوص المقدَّة.  \n\n- **المادة 23** من قانون 90‑11 المذكورة في الممرّات تم إلغاؤها (repealed) وحُلت محلها المادة 4 من الأمر 97‑03، لكن النصّ المتاح لا يحدّد عدد الساعات الأسبوعية القانونية.  \n- **المادة 143** تتناول فقط العقوبات المتعلقة بمخالفة مدة العمل الأسبوعية ولا تُذكر فيها القيمة الفعلية للمدة القانونية.  \n\nلذلك لا يمكن استخراج مدة العمل القانونية الأسبوعية في الجزائر من المصادر المذكورة.  \n\n*Information non disponible dans les passages fournis.*"
+  },
+  {
+    "question_index": 24,
+    "question_number": 25,
+    "question": "ما هو القانون الذي ينظم المناطق الحرة في الجزائر؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-22-15",
+    "expected_article": "المادة 1",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-22-15_8",
+        "article": "8"
+      },
+      {
+        "chunk_id": "ar_loi-22-15_5",
+        "article": "5"
+      },
+      {
+        "chunk_id": "ar_loi-22-15_2",
+        "article": "2"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-22-15_8",
+        "source": "texts_ar/2022/loi-22-15.txt",
+        "article": "8",
+        "rrf_score": 0.016341
+      },
+      {
+        "chunk_id": "ar_loi-22-15_5",
+        "source": "texts_ar/2022/loi-22-15.txt",
+        "article": "5",
+        "rrf_score": 0.016028
+      },
+      {
+        "chunk_id": "ar_loi-22-15_2",
+        "source": "texts_ar/2022/loi-22-15.txt",
+        "article": "2",
+        "rrf_score": 0.015977
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 22-15 art. 5 --modifies--> loi 90-30 art. 31\nLoi 22-15 art. 5 --completes--> loi 90-30 art. 31",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "القانون الذي ينظم المناطق الحرة في الجزائر هو **القانون رقم 22‑15**.  \n*مستند إلى الفقرة 3 من النص المقتبس: «loi 22‑15, article 2»*【Passage 3】.",
+    "graphrag_answer": "القانون الذي يُنظِّم المناطق الحرة في الجزائر هو **القانون رقم 22‑15**.\n\n- **المادة 2** من القانون 22‑15 تُعرّف المناطق الحرة وتحدد نطاقها:  \n  «المناطق الحرة هي فضاءات محددة ضمن الإقليم الجمركي حيث تُمارس فيها نشاطات صناعية و/أو تجارية و/أو تقديم خدمات…» (قانون 22‑15، المادة 2).\n\n- **المادة 5** تُنظم وضعية الأملاك العقارية داخل المنطقة الحرة وتُشير إلى تعديل وإكمال أحكام سابقة:  \n  «عندما تنجز المنطقة الحرة على وعاء عقاري تابع للأملاك الوطنية…» (قانون 22‑15، المادة 5). وفقًا للبيانات في الرسم البياني للمعرفة، هذه المادة **تُعدِّل وتُكمل** المادة 31 من القانون 90‑30، لكن النص الساري الآن هو نص القانون 22‑15.\n\n- **المادة 8** تُحدِّد الإعفاءات الضريبية والجمركية الخاصة بالمناطق الحرة (قانون 22‑15، المادة 8).\n\nإذن، القانون الساري الذي يُنظِّم إنشاء وإدارة وتشغيل المناطق الحرة في الجزائر هو **القانون 22‑15**."
+  },
+  {
+    "question_index": 25,
+    "question_number": 26,
+    "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "loi-90-03",
+    "expected_article": "المادة 1, المادة 2",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_loi-90-03_1",
+        "article": "1"
+      },
+      {
+        "chunk_id": "ar_loi-91-27_6",
+        "article": "6"
+      },
+      {
+        "chunk_id": "ar_arrete-91-27_6",
+        "article": "6"
+      }
+    ],
+    "hybrid_hit": true,
+    "hybrid_rank": 1,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_loi-90-03_1",
+        "source": "texts_ar/1990/loi-90-03.txt",
+        "article": "1",
+        "rrf_score": 0.016341
+      },
+      {
+        "chunk_id": "ar_loi-91-27_6",
+        "source": "texts_ar/1991/loi-91-27.txt",
+        "article": "6",
+        "rrf_score": 0.01598
+      },
+      {
+        "chunk_id": "ar_arrete-91-27_6",
+        "source": "texts_ar/1991/arrete-91-27.txt",
+        "article": "6",
+        "rrf_score": 0.015683
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 91-27 art. 3 --modifies--> loi 90-02 art. 6\nLoi 91-27 art. 4 --modifies--> loi 90-02 art. 8\nLoi 91-27 art. 5 --modifies--> loi 90-02 art. 27\nLoi 91-27 art. 6 --repeals--> loi 90-02 art. 26\nLoi 91-27 art. 7 --completes--> loi 90-02 art. 38",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "**المهام واختصاصات مفتشية العمل وفقاً للتشريعات الجزائرية**\n\n1. **قانون 90‑03، المادة 1**  \n   - تُعرّف هذه المادة مهام مفتشية العمل وتحدد اختصاصاتها العامة. (المادة الأولى : يحدد هذا القانون مهام مفتشية العمل)【Passage 1】.  \n   - *ملاحظة*: النص المتوفر لا يذكر تفاصيل المهام، لكنه يؤكد أن القانون يحددها ويُعطي الإطار القانوني لاختصاصات المفتشية.\n\n2. **قانون 91‑27، المادة 6**  \n   - تُكلف مفتشية العمل المختصة إقليمياً بدعوة طرفي الخلاف في العمل إلى جلسة أولى للمصالحة، على أن تُ"
+  },
+  {
+    "question_index": 26,
+    "question_number": 27,
+    "question": "Quel est l'objectif principal de l'assurance automobile obligatoire ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "__HORS_CONTEXTE__",
+    "expected_article": "",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_arrete-2022-p01-1_preambule",
+        "article": "preambule"
+      },
+      {
+        "chunk_id": "fr_loi-88-07_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "fr_ordonnance-96-23_31",
+        "article": "31"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": null,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_arrete-2022-p01-1_preambule",
+        "source": "texts/2022/arrete-2022-p01-1.txt",
+        "article": "preambule",
+        "rrf_score": 0.015873
+      },
+      {
+        "chunk_id": "fr_loi-88-07_2",
+        "source": "texts/1988/loi-88-07.txt",
+        "article": "2",
+        "rrf_score": 0.013463
+      },
+      {
+        "chunk_id": "fr_ordonnance-96-23_31",
+        "source": "texts/1996/ordonnance-96-23.txt",
+        "article": "31",
+        "rrf_score": 0.013265
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 88-07 art. 1 --completes--> loi 85-277 art. 8\nLoi 17-11 art. 98 --modifies--> loi 88-07 art. 37, 38 et 39\nLoi 17-11 art. 98 --completes--> loi 88-07 art. 37, 38 et 39\nLoi 17-11 art. 98 --modifies--> loi 88-07 art. 37,38,39\nLoi 17-11 art. 98 --completes--> loi 88-07 art. 37,38,39",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "Information non disponible dans les passages fournis."
+  },
+  {
+    "question_index": 27,
+    "question_number": 28,
+    "question": "Quel est l'âge légal minimum pour se marier en Algérie selon le Code de la famille ?",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "fr",
+    "expected_law": "__HORS_CONTEXTE__",
+    "expected_article": "",
+    "retrieved_articles": [
+      {
+        "chunk_id": "fr_loi-90-11_15",
+        "article": "15"
+      },
+      {
+        "chunk_id": "fr_loi-17-11_28",
+        "article": "28"
+      },
+      {
+        "chunk_id": "fr_loi-17-11_109",
+        "article": "109"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": null,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "fr_loi-90-11_15",
+        "source": "texts/1990/loi-90-11.txt",
+        "article": "15",
+        "rrf_score": 0.015953
+      },
+      {
+        "chunk_id": "fr_loi-17-11_28",
+        "source": "texts/2017/loi-17-11.txt",
+        "article": "28",
+        "rrf_score": 0.01595
+      },
+      {
+        "chunk_id": "fr_loi-17-11_109",
+        "source": "texts/2017/loi-17-11.txt",
+        "article": "109",
+        "rrf_score": 0.011318
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 90-11 art. 157 --repeals--> loi 78-12 art. 1 à 179 et 199 à 216\nLoi 90-11 art. 157 --repeals--> loi 75-31 art. 1 à 179 et 199 à 216\nLoi 91-29 art. 2 --modifies--> loi 90-11 art. 73\nLoi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2, 73-3, 73-4, 73-5, 73-6\nLoi 94-03 art. 1 --completes--> loi 90-11 art. 87 bis\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12\nLoi 96-21 art. 2 --completes--> loi 90-11 art. 12 bis\nLoi 96-21 art. 5 --completes--> loi 90-11 art. 31\nLoi 96-21 art. 8 --modifies--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 8 --completes--> loi 90-11 art. 54 , 3\nLoi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4\nLoi 96-21 art. 9 --completes--> loi 90-11 art. 73-4\nLoi 96-21 art. 10 --modifies--> loi 90-11 art. 91\nLoi 96-21 art. 12 --completes--> loi 90-11 art. 93 bis\nLoi 96-21 art. 17 --modifies--> loi 90-11 art. 114\nLoi 96-21 art. 17 --completes--> loi 90-11 art. 114\nLoi 96-21 art. 18 --completes--> loi 90-11 art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133\nLoi 96-21 art. 19 --modifies--> loi 90-11 art. 134\nLoi 96-21 art. 20 --completes--> loi 90-11 art. 143 bis\nLoi 96-21 art. 21 --completes--> loi 90-11 art. 146 bis\n  ... (168 relations supplémentaires)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "Information non disponible dans les passages fournis."
+  },
+  {
+    "question_index": 28,
+    "question_number": 29,
+    "question": "ما هي شروط الحصول على الجنسية الجزائرية؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "__HORS_CONTEXTE__",
+    "expected_article": "",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_decret-91-521_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "ar_loi-90-04_12",
+        "article": "12"
+      },
+      {
+        "chunk_id": "ar_decret-91-522_2",
+        "article": "2"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": null,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_decret-91-521_2",
+        "source": "texts_ar/1991/decret-91-521.txt",
+        "article": "2",
+        "rrf_score": 0.01624
+      },
+      {
+        "chunk_id": "ar_loi-90-04_12",
+        "source": "texts_ar/1990/loi-90-04.txt",
+        "article": "12",
+        "rrf_score": 0.015977
+      },
+      {
+        "chunk_id": "ar_decret-91-522_2",
+        "source": "texts_ar/1991/decret-91-522.txt",
+        "article": "2",
+        "rrf_score": 0.015934
+      }
+    ],
+    "graph_context": "=== Relations inter-lois (relations.json) ===\nLoi 91-521 art. preambule --completes--> loi 85-208 art. 1\nLoi 91-28 art. preambule --modifies--> loi 90-04 art. 40",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "Information non disponible dans les passages fournis."
+  },
+  {
+    "question_index": 29,
+    "question_number": 30,
+    "question": "ما هو الحد الأدنى لرأس المال المطلوب لتأسيس شركة ذات مسؤولية محدودة في الجزائر؟",
+    "status": "completed",
+    "error": null,
+    "api_calls": 4,
+    "lang": "ar",
+    "expected_law": "__HORS_CONTEXTE__",
+    "expected_article": "",
+    "retrieved_articles": [
+      {
+        "chunk_id": "ar_decret-91-513_5",
+        "article": "5"
+      },
+      {
+        "chunk_id": "ar_decret-91-522_2",
+        "article": "2"
+      },
+      {
+        "chunk_id": "ar_decret-91-523_1",
+        "article": "1"
+      }
+    ],
+    "hybrid_hit": false,
+    "hybrid_rank": null,
+    "retrieved_chunks": [
+      {
+        "chunk_id": "ar_decret-91-513_5",
+        "source": "texts_ar/1991/decret-91-513.txt",
+        "article": "5",
+        "rrf_score": 0.014881
+      },
+      {
+        "chunk_id": "ar_decret-91-522_2",
+        "source": "texts_ar/1991/decret-91-522.txt",
+        "article": "2",
+        "rrf_score": 0.013301
+      },
+      {
+        "chunk_id": "ar_decret-91-523_1",
+        "source": "texts_ar/1991/decret-91-523.txt",
+        "article": "1",
+        "rrf_score": 0.013115
+      }
+    ],
+    "graph_context": "(aucun contexte de graphe trouvé pour cette question)",
+    "rag_prompt_prepared": true,
+    "graphrag_prompt_prepared": true,
+    "rag_answer": "Information non disponible dans les passages fournis.",
+    "graphrag_answer": "Information non disponible dans les passages fournis."
+  }
+]

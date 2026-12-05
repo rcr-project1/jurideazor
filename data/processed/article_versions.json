@@ -1628,5 +1628,56 @@
         "summary_ar": "يقوم مفتش العمل بإخطار المحكمة المختصة تلقائياً عندما تتضمن اتفاقية جماعية أو اتفاق جماعي أحكاماً مخالفة للتشريع والتنظيم المعمول بهما."
       }
     ]
+  },
+  {
+    "article": "1",
+    "law": "90-11",
+    "current_status": "in_force",
+    "versions": [
+      {
+        "version": 1,
+        "date": "1990-04-21",
+        "source": "loi-90-11",
+        "source_article": "1",
+        "action": "original",
+        "summary_fr": "La loi régit les relations individuelles et collectives de travail entre les travailleurs salariés et les employeurs.",
+        "summary_ar": "يهدف هذا القانون إلى تنظيم علاقات العمل الفردية والجماعية بين العمال الأجراء والمستخدمين.",
+        "source_ref": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail, article 1er (texte original)"
+      }
+    ]
+  },
+  {
+    "article": "2",
+    "law": "90-11",
+    "current_status": "in_force",
+    "versions": [
+      {
+        "version": 1,
+        "date": "1990-04-21",
+        "source": "loi-90-11",
+        "source_article": "2",
+        "action": "original",
+        "summary_fr": "Est salarié toute personne qui fournit un travail manuel ou intellectuel contre rémunération, dans l'organisation et pour le compte d'une personne physique ou morale, publique ou privée, dénommée employeur.",
+        "summary_ar": "يُعدّ عاملاً أجيراً كل من يؤدي عملاً يدوياً أو فكرياً مقابل أجر، في إطار التنظيم ولحساب شخص طبيعي أو معنوي، عمومي أو خاص، يُسمى المستخدم.",
+        "source_ref": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail, article 2 (texte original)"
+      }
+    ]
+  },
+  {
+    "article": "3",
+    "law": "90-11",
+    "current_status": "in_force",
+    "versions": [
+      {
+        "version": 1,
+        "date": "1990-04-21",
+        "source": "loi-90-11",
+        "source_article": "3",
+        "action": "original",
+        "summary_fr": "Les personnels civils et militaires de la défense nationale, les magistrats, fonctionnaires et agents contractuels des institutions et administrations publiques de l'État, des wilayas et communes, ainsi que les personnels des établissements publics administratifs, relèvent de dispositions législatives et réglementaires particulières.",
+        "summary_ar": "يخضع المستخدمون المدنيون والعسكريون التابعون للدفاع الوطني والقضاة والموظفون والأعوان المتعاقدون في الهيئات والإدارات العمومية التابعة للدولة والولايات والبلديات، ومستخدمو المؤسسات العمومية ذات الطابع الإداري، لأحكام تشريعية وتنظيمية خاصة.",
+        "source_ref": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail, article 3 (texte original)"
+      }
+    ]
   }
 ]

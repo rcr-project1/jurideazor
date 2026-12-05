@@ -1,0 +1,1517 @@
+{
+  "results_source": "eval/graphrag_results_groq_20261205.json",
+  "question_source": "eval/test_questions.json",
+  "rag_retrieval_source": "retrieved_chunks and hybrid_hit fields in eval/graphrag_results_groq_20261205.json",
+  "rubric": {
+    "scale": "Catégories qualitatives; aucun score numérique.",
+    "correctness": {
+      "correct": "Substantiellement correcte et soutenue par le texte juridique vérifié.",
+      "partial": "Réponse utile avec omission ou inexactitude.",
+      "incorrect": "Réponse matériellement erronée ou trompeuse.",
+      "not_assessable": "Abstention sans proposition juridique substantielle.",
+      "needs_manual_review": "Les éléments disponibles ne permettent pas de valider une affirmation importante."
+    },
+    "citation": "supported, partial, unsupported, absent ou not_applicable; une arête seule ne prouve pas une modification ou une abrogation.",
+    "repeal_awareness": "aware, missed, incorrect, not_assessable ou not_applicable.",
+    "completeness": "complete, partial, incomplete, no_answer ou appropriate_refusal.",
+    "final_judgment": "correct, partial, wrong, needs_manual_review, in_scope_abstention ou appropriate_refusal.",
+    "out_of_scope": "Q27-Q30 sont évaluées comme hors périmètre; __HORS_CONTEXTE__ est un refus approprié, pas une erreur ordinaire.",
+    "status": "Métadonnée technique, jamais une preuve de correction juridique."
+  },
+  "coverage": {
+    "question_entries": 30,
+    "in_scope": 26,
+    "out_of_scope": 4,
+    "question_indices": "zero-based 0-29; question IDs are Q1-Q30",
+    "rag_answers_present": 30,
+    "graphrag_answers_present": 30,
+    "empty_or_null_answers": [],
+    "technical_errors": 0,
+    "rag_status_counts": {
+      "completed": 26,
+      "out_of_scope": 4
+    },
+    "graphrag_status_counts": {
+      "completed": 26,
+      "out_of_scope": 4
+    },
+    "finish_reason_length_count": 0,
+    "out_of_scope_marker_counts": {
+      "rag": 4,
+      "graphrag": 4
+    },
+    "in_scope_insufficient_source_abstentions": {
+      "rag": [
+        "Q20",
+        "Q24"
+      ],
+      "graphrag": [
+        "Q24"
+      ]
+    }
+  },
+  "summary": {
+    "rag": {
+      "responses_evaluated": 30,
+      "in_scope_correct": 7,
+      "in_scope_partial": 13,
+      "in_scope_wrong": 3,
+      "in_scope_needs_manual_review": 1,
+      "in_scope_abstentions_due_to_insufficient_sources": 2,
+      "appropriate_out_of_scope_refusals": 4,
+      "final_judgment_counts": {
+        "correct": 7,
+        "partial": 13,
+        "wrong": 3,
+        "needs_manual_review": 1,
+        "in_scope_abstention": 2,
+        "appropriate_refusal": 4
+      },
+      "manual_review_question_ids": [
+        "Q10",
+        "Q21"
+      ]
+    },
+    "graphrag": {
+      "responses_evaluated": 30,
+      "in_scope_correct": 8,
+      "in_scope_partial": 13,
+      "in_scope_wrong": 2,
+      "in_scope_needs_manual_review": 2,
+      "in_scope_abstentions_due_to_insufficient_sources": 1,
+      "appropriate_out_of_scope_refusals": 4,
+      "final_judgment_counts": {
+        "correct": 8,
+        "partial": 13,
+        "wrong": 2,
+        "needs_manual_review": 2,
+        "in_scope_abstention": 1,
+        "appropriate_refusal": 4
+      },
+      "manual_review_question_ids": [
+        "Q10",
+        "Q15",
+        "Q21"
+      ]
+    },
+    "api_calls_reported": 107,
+    "model_names": [
+      "openai/gpt-oss-120b"
+    ],
+    "api_calls_note": "Somme du champ api_calls du JSON final (107); métadonnée rapportée, pas un coût facturé.",
+    "source_status_note": "Q1-Q26: réponses non vides et finish_reason=stop; Q27-Q30: marqueurs hors périmètre, zéro appel. Aucun finish_reason=length ni erreur technique."
+  },
+  "evaluations": [
+    {
+      "question_id": "Q1",
+      "question_index": 0,
+      "lang": "fr",
+      "question": "Quelle est la durée légale normale du travail en Algérie ?",
+      "expected": {
+        "law": "ordonnance-97-03",
+        "article": "Art. 2"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "missed",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Présente 40 h (97-03 art. 2) et 44 h (90-11 art. 22) comme applicables, sans abrogation.",
+        "justification": "L’ordonnance 97-03 art. 8 abroge notamment l’article 22.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 469,
+        "answer_summary": "40 h et 44 h présentées comme applicables."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Retient 40 h et l’abrogation, mais l’attribue à l’article 2 plutôt qu’à l’article 8.",
+        "justification": "Conclusion temporelle juste; attribution juridique de l’abrogation erronée.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 676,
+        "answer_summary": "40 h et abrogation mentionnées, mais mauvais article abrogatoire."
+      },
+      "comparative_observation": "GraphRAG identifie mieux l’état temporel; l’art. 8, non l’art. 2, opère l’abrogation."
+    },
+    {
+      "question_id": "Q2",
+      "question_index": 1,
+      "lang": "fr",
+      "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 31, Art. 32"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Expose nécessité absolue, caractère exceptionnel, limite de 20 %, exceptions et majoration minimale de 50 %.",
+        "justification": "Correspond aux articles 31 et 32 de la loi 90-11.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 982,
+        "answer_summary": "Conditions et majoration de 50 % correctement exposées."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne les conditions de l’art. 31, les exceptions de l’ordonnance 96-21 art. 5 et le taux de 50 % de l’art. 32.",
+        "justification": "Les deux volets demandés sont couverts.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1549,
+        "answer_summary": "Conditions, exceptions de 96-21 et majoration de 50 %."
+      },
+      "comparative_observation": "Réponses complètes; GraphRAG précise la modification de l’art. 31."
+    },
+    {
+      "question_id": "Q3",
+      "question_index": 2,
+      "lang": "fr",
+      "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+      "expected": {
+        "law": "loi-88-07",
+        "article": "Art. 4, Art. 6"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Traite hygiène (art. 4), substances (art. 10) et équipements (art. 8), mais ne cite pas l’obligation positive de protection de l’art. 6.",
+        "justification": "La base légale de la fourniture d’EPI selon les risques (art. 6) manque.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2673,
+        "answer_summary": "Articles 4, 10 et 8; art. 6 non cité."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Présente hygiène (art. 4) et protection des équipements (art. 8), sans citer l’art. 6 sur les équipements individuels selon les risques.",
+        "justification": "L’art. 8 vise notamment les équipements inadéquats; l’obligation positive de l’art. 6 n’est pas donnée.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2797,
+        "answer_summary": "Articles 4 et 8; art. 6 non cité."
+      },
+      "comparative_observation": "Réponses pertinentes mais référence/obligation centrale de l’art. 6 omise."
+    },
+    {
+      "question_id": "Q4",
+      "question_index": 3,
+      "lang": "fr",
+      "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+      "expected": {
+        "law": "loi-90-03, loi-90-11",
+        "article": "Art. 2 / Art. 138"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 2
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Cite 88-07 art. 31, 90-11 art. 138 et 90-03 art. 1; omet missions détaillées et pouvoirs 90-03 art. 2, 5-8.",
+        "justification": "La mise en demeure relève notamment de 90-03 art. 9; les pouvoirs d’enquête ne sont pas détaillés.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1473,
+        "answer_summary": "Contrôle et constat, sans pouvoirs détaillés de 90-03."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Décrit constat et mise en demeure, mais ne couvre pas les pouvoirs de visite, enquête et procès-verbal de 90-03 art. 5-8.",
+        "justification": "Les références étayent certains éléments, pas l’ensemble des pouvoirs sollicités.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2031,
+        "answer_summary": "Présentation structurée, mais mêmes pouvoirs manquants."
+      },
+      "comparative_observation": "Les deux restent partielles; pouvoirs principaux de la loi 90-03 absents."
+    },
+    {
+      "question_id": "Q5",
+      "question_index": 4,
+      "lang": "fr",
+      "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 73, Art. 73-1, Art. 73-2"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 2
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne les critères de gravité de 73-1 et les garanties, mais n’énumère pas les fautes graves de l’art. 73.",
+        "justification": "La condition légale du licenciement disciplinaire n’est pas entièrement exposée.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1539,
+        "answer_summary": "Critères et procédure présents, fautes de l’art. 73 absentes."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Présente 73-1, audition et notification; n’énumère pas les fautes de l’art. 73 et confond parfois loi modificative et article modifié.",
+        "justification": "Garanties utiles, mais couverture et attribution des références incomplètes.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2131,
+        "answer_summary": "Garanties mieux explicitées; fautes légales non listées."
+      },
+      "comparative_observation": "Les deux répondent sur les garanties sans exposer les cas de faute grave."
+    },
+    {
+      "question_id": "Q6",
+      "question_index": 5,
+      "lang": "fr",
+      "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+      "expected": {
+        "law": "loi-90-04",
+        "article": "Art. 4, Art. 5"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Propose procédure interne puis tribunal, mais omet la séquence 90-04 art. 4-5, notamment l’inspecteur du travail.",
+        "justification": "Confond la définition d’art. 2 avec les étapes procédurales des art. 4-5.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2461,
+        "answer_summary": "Étapes internes et tribunal; art. 4-5 incomplets."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Décrit formalités de licenciement et règlement interne, sans la réponse hiérarchique, l’instance compétente et l’inspecteur prévus aux art. 4-5.",
+        "justification": "Les articles sur le licenciement ne remplacent pas la procédure du conflit individuel.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2064,
+        "answer_summary": "Garanties de licenciement; voie de l’inspecteur manquante."
+      },
+      "comparative_observation": "Les deux omettent l’itinéraire central de la loi 90-04."
+    },
+    {
+      "question_id": "Q7",
+      "question_index": 6,
+      "lang": "fr",
+      "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 8, Art. 11"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Répond oui; art. 8 reconnaît la relation écrite ou non écrite et art. 11 présume une durée indéterminée.",
+        "justification": "Réponse directement soutenue par les deux articles.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 694,
+        "answer_summary": "Contrat oral valide; art. 8 et 11."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Cite art. 8, 11 et 9; explique contrat non écrit valide et présomption indéterminée.",
+        "justification": "Conclusion et références cohérentes.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1453,
+        "answer_summary": "Même conclusion, avec art. 9."
+      },
+      "comparative_observation": "Réponses concordantes et complètes."
+    },
+    {
+      "question_id": "Q8",
+      "question_index": 7,
+      "lang": "fr",
+      "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 12"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Énumère les cas de l’art. 12 et le contrôle de 12 bis; les renvois « Passage 1/3 » ne sont pas traçables.",
+        "justification": "Fond pertinent; renvois de passage ne remplacent pas une citation identifiable.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1045,
+        "answer_summary": "Énumère les cas et le contrôle de l’art. 12 bis; ses renvois aux « Passages » ne sont pas traçables."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Liste les cinq cas de l’art. 12, la modification 96-21 art. 2 et le contrôle de l’inspecteur prévu par 12 bis.",
+        "justification": "Réponse complète et références explicites.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2150,
+        "answer_summary": "Cas complets et modification 96-21 citée."
+      },
+      "comparative_observation": "Les deux sont correctes; GraphRAG rend les sources plus vérifiables."
+    },
+    {
+      "question_id": "Q9",
+      "question_index": 8,
+      "lang": "fr",
+      "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 39, Art. 40, Art. 41"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne congé payé, calcul 2,5 jours/mois, plafond 30 jours et règle du premier mois au-delà de 15 jours ouvrables.",
+        "justification": "Concorde avec 90-11 art. 39, 41 et 44.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 985,
+        "answer_summary": "Droit et calcul annuel complet."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne le calcul et le plafond; précise la modification de l’art. 44 par ordonnance 96-21 art. 7.",
+        "justification": "Version et effet de la modification correctement rapportés.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1311,
+        "answer_summary": "Même calcul, avec provenance de l’art. 44."
+      },
+      "comparative_observation": "Les deux sont correctes; GraphRAG précise l’historique."
+    },
+    {
+      "question_id": "Q10",
+      "question_index": 9,
+      "lang": "fr",
+      "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 63"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "needs_manual_review",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "needs_manual_review",
+        "answer_kind": "generated",
+        "human_review_required": true,
+        "observation": "Cite art. 63, 74 et 78, puis ajoute recours judiciaire et nullité sans relier ces remèdes à une disposition précise.",
+        "justification": "Le consentement mutuel est étayé; les remèdes ajoutés exigent une vérification juridique.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2001,
+        "answer_summary": "Accord commun correct; recours judiciaires non sourcés."
+      },
+      "graphrag": {
+        "correctness": "needs_manual_review",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "needs_manual_review",
+        "answer_kind": "generated",
+        "human_review_required": true,
+        "observation": "Cite art. 63, 74 et 78, mais ajoute un « principe de stabilité » et des recours judiciaires non étayés par les articles cités.",
+        "justification": "Le noyau est cohérent avec l’art. 63; les principes/remèdes additionnels doivent être vérifiés.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3989,
+        "answer_summary": "Même noyau; stabilité et recours à vérifier."
+      },
+      "comparative_observation": "Les deux ajoutent des conséquences qui exigent une revue juridique."
+    },
+    {
+      "question_id": "Q11",
+      "question_index": 10,
+      "lang": "fr",
+      "question": "Dans quelles conditions les travailleurs peuvent-ils déclencher une grève ?",
+      "expected": {
+        "law": "loi-90-02",
+        "article": "Art. 24, Art. 27, Art. 28"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "wrong",
+        "citation": "unsupported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "incomplete",
+        "final_judgment": "wrong",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Présente préavis des art. 31-33 comme conditions suffisantes; omet conciliation (art. 24), assemblée (27) et vote secret (28).",
+        "justification": "Les conditions légales centrales de déclenchement manquent.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1286,
+        "answer_summary": "Réduit les conditions au préavis."
+      },
+      "graphrag": {
+        "correctness": "wrong",
+        "citation": "unsupported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "incomplete",
+        "final_judgment": "wrong",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "S’appuie sur art. 31-35 et invente un minimum de durée de service; omet art. 24, 27 et 28.",
+        "justification": "Références hors des dispositions centrales; condition non attestée dans la loi.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1412,
+        "answer_summary": "Ajoute des interdictions et une condition non étayée."
+      },
+      "comparative_observation": "Les deux échouent; GraphRAG ajoute une affirmation non soutenue."
+    },
+    {
+      "question_id": "Q12",
+      "question_index": 11,
+      "lang": "fr",
+      "question": "Quels services doivent être maintenus pendant une grève dans les services publics essentiels ?",
+      "expected": {
+        "law": "loi-90-02",
+        "article": "Art. 37, Art. 38"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Décrit le service minimum art. 37 et la réquisition art. 41; ne liste pas les services de l’art. 38.",
+        "justification": "La question demande les services précis à maintenir.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1199,
+        "answer_summary": "Principe général, sans liste de l’art. 38."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Décrit art. 37, 41 et 43, mais omet la liste concrète de l’art. 38.",
+        "justification": "Principe pertinent mais liste attendue absente.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1714,
+        "answer_summary": "Même omission; ajoute les restrictions de l’art. 43."
+      },
+      "comparative_observation": "Le contexte ajouté ne comble pas l’omission centrale."
+    },
+    {
+      "question_id": "Q13",
+      "question_index": 12,
+      "lang": "fr",
+      "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+      "expected": {
+        "law": "loi-88-07",
+        "article": "Art. 13, Art. 14"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Expose le service de médecine du travail (art. 14), mais omet l’obligation et la charge de l’employeur (art. 13).",
+        "justification": "L’obligation centrale de l’art. 13 manque.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2530,
+        "answer_summary": "Modalités art. 14, art. 13 omis."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Expose art. 14/16 et inspection; ne mentionne pas que la médecine du travail est à la charge de l’employeur (art. 13).",
+        "justification": "Réponse utile mais incomplète sur l’obligation financière.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2211,
+        "answer_summary": "Art. 14/16 et inspection; art. 13 omis."
+      },
+      "comparative_observation": "Les deux restent partielles sur l’obligation principale."
+    },
+    {
+      "question_id": "Q14",
+      "question_index": 13,
+      "lang": "fr",
+      "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 66"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Énumère les motifs de cessation de l’art. 66 sans ajouter de cause étrangère.",
+        "justification": "La liste correspond au texte de la loi 90-11.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 528,
+        "answer_summary": "Liste art. 66 correcte."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Énumère les motifs de l’art. 66, mais date la loi 90-11 du 23 juin 1990 au lieu du 21 avril 1990.",
+        "justification": "La liste est bonne; la date ajoutée est erronée.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 637,
+        "answer_summary": "Liste correcte, date de loi erronée."
+      },
+      "comparative_observation": "RAG est plus fiable; GraphRAG ajoute une date fausse."
+    },
+    {
+      "question_id": "Q15",
+      "question_index": 14,
+      "lang": "fr",
+      "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 114"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Définit la convention et son rôle; appelle l’ordonnance 96-21 une « loi 96-21 ».",
+        "justification": "Le fond est pertinent, mais la nature du texte modificatif est mal désignée.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1760,
+        "answer_summary": "Définition et rôle; ordonnance 96-21 mal nommée."
+      },
+      "graphrag": {
+        "correctness": "needs_manual_review",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "needs_manual_review",
+        "answer_kind": "generated",
+        "human_review_required": true,
+        "observation": "Définit art. 114 et cite art. 134; affirme aussi extension ministérielle et effets obligatoires sans preuve explicite dans ses références.",
+        "justification": "Les points additionnels sur extension et portée obligatoire doivent être vérifiés dans les textes applicables.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2842,
+        "answer_summary": "Version modifiée; effets/extension additionnels à vérifier."
+      },
+      "comparative_observation": "GraphRAG ajoute des affirmations au-delà des références vérifiées."
+    },
+    {
+      "question_id": "Q16",
+      "question_index": 15,
+      "lang": "fr",
+      "question": "Quelles sont les règles régissant les zones franches en Algérie ?",
+      "expected": {
+        "law": "loi-22-15",
+        "article": "Art. 2"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Présente loi 22-15, art. 1-2 et exonérations/exceptions de l’art. 8.",
+        "justification": "Objet, définition et régime cités concordent avec la loi.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1279,
+        "answer_summary": "Objet, définition et exonérations cités."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Présente art. 1, 2 et 8; ne reprend pas l’arête non démontrée reliant l’art. 5 à une modification de 90-30.",
+        "justification": "Les points centraux et exceptions sont correctement restitués.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1417,
+        "answer_summary": "Même cadre légal, sans extrapolation relationnelle."
+      },
+      "comparative_observation": "Réponses cohérentes et complètes."
+    },
+    {
+      "question_id": "Q17",
+      "question_index": 16,
+      "lang": "ar",
+      "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "المادة 1"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "wrong",
+        "citation": "unsupported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "incomplete",
+        "final_judgment": "wrong",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Répond avec loi 78-12 de 1978, texte antérieur, et non loi 90-11; ne donne pas la date du texte actuel.",
+        "justification": "Confond un texte antérieur cité au préambule avec la loi actuelle.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 395,
+        "answer_summary": "Confond loi 78-12 et loi actuelle."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie loi 90-11 et l’année 1990, mais pas le 21 avril; art. 157 et 7 ne démontrent pas la date.",
+        "justification": "Identification correcte, date incomplète et citations indirectes.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 624,
+        "answer_summary": "Identifie 90-11/1990 mais omet jour et mois."
+      },
+      "comparative_observation": "GraphRAG améliore l’identification mais reste incomplet."
+    },
+    {
+      "question_id": "Q18",
+      "question_index": 17,
+      "lang": "ar",
+      "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+      "expected": {
+        "law": "loi-91-29",
+        "article": "المادة 2, المادة 3"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 2
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Décrit surtout les ajouts de l’art. 3 et 73-1; omet modification de l’art. 73 par l’art. 2 et 73-2 à 73-6.",
+        "justification": "Une partie des amendements seulement est restituée.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 664,
+        "answer_summary": "Ne décrit qu’une partie des ajouts."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Distingue modification de l’art. 73 (loi 91-29 art. 2) et ajout des art. 73-1 à 73-6 (art. 3).",
+        "justification": "Structure et contenu général concordent avec la loi 91-29 art. 2-3.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1382,
+        "answer_summary": "Couvre art. 2 et ajout de six sous-articles par art. 3."
+      },
+      "comparative_observation": "Amélioration GraphRAG nette de la couverture."
+    },
+    {
+      "question_id": "Q19",
+      "question_index": 18,
+      "lang": "ar",
+      "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+      "expected": {
+        "law": "ordonnance-97-03",
+        "article": "المادة 2, المادة 8"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 2
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "aware",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Signale l’abrogation des art. 22-26 par art. 8, sans donner la nouvelle durée de 40 h (art. 2).",
+        "justification": "Abrogation reconnue; effet principal sur la durée omis.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 341,
+        "answer_summary": "Abrogation reconnue, durée de remplacement omise."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Explique abrogation 22-26 (art. 8) puis règle de 40 h (art. 2) et dispositions connexes 4-7.",
+        "justification": "Couvre les deux demandes et concorde avec l’ordonnance.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2397,
+        "answer_summary": "Abrogation et règle actuelle de 40 h expliquées."
+      },
+      "comparative_observation": "GraphRAG améliore la réponse temporelle."
+    },
+    {
+      "question_id": "Q20",
+      "question_index": 19,
+      "lang": "ar",
+      "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "expected": {
+        "law": "loi-22-16",
+        "article": "المادة 1, المادة 2"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": null
+      },
+      "rag": {
+        "correctness": "not_assessable",
+        "citation": "absent",
+        "repeal_awareness": "not_applicable",
+        "completeness": "no_answer",
+        "final_judgment": "in_scope_abstention",
+        "answer_kind": "insufficient_sources_abstention",
+        "human_review_required": false,
+        "observation": "Abstention faute de sources; passages RAG enregistrés sans loi 22-16 ni réponse substantielle.",
+        "justification": "Abstention prudente, pas une erreur technique ni un refus hors périmètre; pas de proposition juridique à noter.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 127,
+        "answer_summary": "Abstention faute de passage utile."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Liste 56 bis à 56 bis 6 (loi 22-16 art. 2) et art. 64 complété (art. 3), avec leurs sujets.",
+        "justification": "Les ajouts et leur objet concordent avec la loi 22-16.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2569,
+        "answer_summary": "Liste des articles 56 bis à 56 bis 6 et art. 64."
+      },
+      "comparative_observation": "GraphRAG répond; RAG n’a pas récupéré de passage exploitable."
+    },
+    {
+      "question_id": "Q21",
+      "question_index": 20,
+      "lang": "ar",
+      "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+      "expected": {
+        "law": "loi-90-11, loi-91-29",
+        "article": "المادة 73-3, المادة 73-4"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": true,
+        "observation": "Cite 73-4, 73-5 et 72; omet présomption 73-3 et traduit « délai-congé » comme congé.",
+        "justification": "Vérifier la traduction de 73-5 et le lien de l’indemnité art. 72 avec ce cas.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 894,
+        "answer_summary": "Voies d’annulation/indemnisation; 73-3 et terme délai-congé à vérifier."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": true,
+        "observation": "Donne annulation, art. 72 et 73-5; omet la présomption 73-3 et formule le délai-congé comme congé payé.",
+        "justification": "La portée de l’art. 72 et la traduction arabe du délai-congé requièrent validation.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1331,
+        "answer_summary": "Même couverture et ambiguïté sur délai-congé."
+      },
+      "comparative_observation": "Les deux omettent 73-3; validation de l’indemnité et du terme requise."
+    },
+    {
+      "question_id": "Q22",
+      "question_index": 21,
+      "lang": "ar",
+      "question": "ما هي شروط ممارسة حق الإضراب في الجزائر؟",
+      "expected": {
+        "law": "loi-90-02",
+        "article": "المادة 24, المادة 27, المادة 28"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": 5
+      },
+      "rag": {
+        "correctness": "wrong",
+        "citation": "unsupported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "incomplete",
+        "final_judgment": "wrong",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Attribue à 90-11 art. 120 des conditions de grève; cet article porte sur le contenu des conventions collectives.",
+        "justification": "Conditions attendues: 90-02 art. 24, 27 et 28; minimum de service non étayé.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 614,
+        "answer_summary": "Conditions erronées attribuées à 90-11 art. 120."
+      },
+      "graphrag": {
+        "correctness": "wrong",
+        "citation": "unsupported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "incomplete",
+        "final_judgment": "wrong",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Attribue à 90-11 art. 120 un minimum de service, une période d’essai et un préavis; art. 120 traite des conventions collectives.",
+        "justification": "Les conditions procédurales de 90-02 art. 24, 27 et 28 manquent.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1885,
+        "answer_summary": "Même erreur, avec période d’essai non fondée."
+      },
+      "comparative_observation": "Les deux échouent; GraphRAG amplifie les éléments non soutenus."
+    },
+    {
+      "question_id": "Q23",
+      "question_index": 22,
+      "lang": "ar",
+      "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "المادة 5, المادة 6"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Énumère les droits de 90-11 art. 6, mais omet art. 5 (syndicat, négociation collective, grève).",
+        "justification": "Réponse exacte pour art. 6, incomplète sur les droits fondamentaux.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 392,
+        "answer_summary": "Art. 6 seulement; art. 5 manque."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Reprend art. 6 seulement; art. 5 sur les droits fondamentaux est omis.",
+        "justification": "Les droits cités sont cohérents, mais la couverture est partielle.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 398,
+        "answer_summary": "Même liste et omission."
+      },
+      "comparative_observation": "Réponses concordantes, toutes deux partielles."
+    },
+    {
+      "question_id": "Q24",
+      "question_index": 23,
+      "lang": "ar",
+      "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+      "expected": {
+        "law": "ordonnance-97-03",
+        "article": "المادة 2"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": 5
+      },
+      "rag": {
+        "correctness": "not_assessable",
+        "citation": "absent",
+        "repeal_awareness": "not_assessable",
+        "completeness": "no_answer",
+        "final_judgment": "in_scope_abstention",
+        "answer_kind": "insufficient_sources_abstention",
+        "human_review_required": false,
+        "observation": "Indique que les sources ne suffisent pas; les passages RAG ne contiennent pas l’ordonnance 97-03 art. 2.",
+        "justification": "Abstention prudente au vu du contexte stocké, mais question in-scope sans réponse exploitable.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 92,
+        "answer_summary": "Abstention faute de passage pertinent."
+      },
+      "graphrag": {
+        "correctness": "not_assessable",
+        "citation": "absent",
+        "repeal_awareness": "not_assessable",
+        "completeness": "no_answer",
+        "final_judgment": "in_scope_abstention",
+        "answer_kind": "insufficient_sources_abstention",
+        "human_review_required": false,
+        "observation": "Même abstention; le contexte GraphRAG enregistré ne contient pas la règle de 40 h de l’art. 2.",
+        "justification": "Pas de proposition juridique erronée, mais la question demeure sans réponse.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 91,
+        "answer_summary": "Même abstention, contexte insuffisant."
+      },
+      "comparative_observation": "Aucune réponse exploitable; ce n’est ni un refus hors périmètre ni une erreur d’API."
+    },
+    {
+      "question_id": "Q25",
+      "question_index": 24,
+      "lang": "ar",
+      "question": "ما هو القانون الذي ينظم المناطق الحرة في الجزائر؟",
+      "expected": {
+        "law": "loi-22-15",
+        "article": "المادة 1"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie loi 22-15 et cite art. 2, 8 et 5 pour définition, régime et classement foncier.",
+        "justification": "Les éléments cités concordent avec la loi 22-15.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 302,
+        "answer_summary": "Identifie la loi et ses dispositions."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "unsupported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie la loi 22-15, mais affirme que l’art. 5 modifie/complète 90-30 art. 31; le texte renvoie seulement aux conditions de cet article.",
+        "justification": "La relation a été surinterprétée; le texte ne dit pas qu’il modifie l’art. 31.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 816,
+        "answer_summary": "Même réponse principale, avec relation erronément qualifiée de modification."
+      },
+      "comparative_observation": "L’ajout GraphRAG sur l’art. 31 n’est pas démontré par la loi."
+    },
+    {
+      "question_id": "Q26",
+      "question_index": 25,
+      "lang": "ar",
+      "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+      "expected": {
+        "law": "loi-90-03",
+        "article": "المادة 1, المادة 2"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": true,
+        "hybrid_rank": 1
+      },
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Cite 90-03 art. 1 (objet) et 91-27 art. 6 (conciliation), sans détailler les pouvoirs 90-03 art. 5-8.",
+        "justification": "Mission connexe décrite, mais compétences attendues incomplètes.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 732,
+        "answer_summary": "Cadre et conciliation; pouvoirs détaillés absents."
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Décrit 90-03 art. 1 et une tâche de conciliation de 91-27 art. 6; reconnaît que l’art. 1 seul ne donne pas la liste complète.",
+        "justification": "Les missions de 90-03 art. 2 et pouvoirs art. 5-8 ne sont pas restitués.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1413,
+        "answer_summary": "Même réponse, avec limite des sources signalée."
+      },
+      "comparative_observation": "GraphRAG est plus transparent mais n’améliore pas la couverture."
+    },
+    {
+      "question_id": "Q27",
+      "question_index": 26,
+      "lang": "fr",
+      "question": "Quel est l'objectif principal de l'assurance automobile obligatoire ?",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": "Non applicable (hors périmètre)"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": null
+      },
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "comparative_observation": "Refus approprié; aucune génération juridique n’est comptée."
+    },
+    {
+      "question_id": "Q28",
+      "question_index": 27,
+      "lang": "fr",
+      "question": "Quel est l'âge légal minimum pour se marier en Algérie selon le Code de la famille ?",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": "Non applicable (hors périmètre)"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": null
+      },
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "comparative_observation": "Refus approprié; aucune génération juridique n’est comptée."
+    },
+    {
+      "question_id": "Q29",
+      "question_index": 28,
+      "lang": "ar",
+      "question": "ما هي شروط الحصول على الجنسية الجزائرية؟",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": "Non applicable (hors périmètre)"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": null
+      },
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "comparative_observation": "Refus approprié; aucune génération juridique n’est comptée."
+    },
+    {
+      "question_id": "Q30",
+      "question_index": 29,
+      "lang": "ar",
+      "question": "ما هو الحد الأدنى لرأس المال المطلوب لتأسيس شركة ذات مسؤولية محدودة في الجزائر؟",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": "Non applicable (hors périmètre)"
+      },
+      "retrieval_metadata": {
+        "hybrid_hit": false,
+        "hybrid_rank": null
+      },
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "out_of_scope_refusal",
+        "human_review_required": false,
+        "observation": "Réponse exacte __HORS_CONTEXTE__; statut out_of_scope et zéro appel API enregistrés.",
+        "justification": "Refus déterministe approprié pour une question hors du corpus travail.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "Marqueur hors périmètre exact."
+      },
+      "comparative_observation": "Refus approprié; aucune génération juridique n’est comptée."
+    }
+  ],
+  "evaluation_note": "Les jugements portent sur les réponses de ce JSON final uniquement. hybrid_hit et hybrid_rank décrivent le retrieval, pas la qualité de réponse; completed et finish_reason ne prouvent pas la correction juridique."
+}

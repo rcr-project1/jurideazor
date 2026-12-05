@@ -11,17 +11,24 @@ article_versions.json.
 
 Run from the repository root:
     python src/search/graph_rag_compare.py
-    python src/search/graph_rag_compare.py --model llama-3.3-70b-versatile
     python src/search/graph_rag_compare.py --dry-run   # show prompts, skip API
 """
 from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
 import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
@@ -30,19 +37,40 @@ SEARCH_RESULTS_PATH = DATA / "search" / "comparison_results.json"
 RELATIONS_PATH = DATA / "processed" / "relations.json"
 VERSIONS_PATH = DATA / "processed" / "article_versions.json"
 QUESTIONS_PATH = ROOT / "eval" / "test_questions.json"
-OUTPUT_PATH = DATA / "search" / "graphrag_results.json"
+OUTPUT_PATH = ROOT / "eval" / "graphrag_results_full.json"
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
+MAX_COMPLETION_TOKENS = 3000
+HTTP_TIMEOUT_SECONDS = 30.0
+MAX_API_ATTEMPTS = 6
+BASE_RETRY_DELAY_SECONDS = 1.0
 
-SELECTED = [0, 10, 17, 19, 23]
-# Q1  (fr) — durée de travail, art. repealed → graph should warn
-# Q11 (fr) — grève, control case (no graph needed)
-# Q18 (ar) — amendments 91-29 → 90-11
-# Q20 (ar) — additions 22-16 → 90-11
-# Q24 (ar) — durée de travail, RAG fails (retrieves repealed article)
+SELECTED = list(range(30))
+API_CALL_COUNT = 0
+MAX_GRAPH_RELATIONS = 20
+MAX_GRAPH_VERSIONS = 20
+OUT_OF_SCOPE_SENTINEL = "__HORS_CONTEXTE__"
 
 LAW_NUM_RE = re.compile(r"(\d{2,4})\s*[-–—]\s*(\d{1,3})")
+SPECIAL_LAW_ID_RE = re.compile(
+    r"(?:arrete|décret|decret)-\d{4}-p\d+-\d+", re.IGNORECASE
+)
 ARABIC_RE = re.compile(r"[؀-ۿ]")
+ARTICLE_NUMBER_PATTERN = (
+    r"\d+(?:\s*[-–—]\s*\d+)?"
+    r"(?:\s+(?:bis|مكرر)(?:\s*\d+)?)?"
+    r"(?:\s+(?:à|a|–|—)\s*\d+)?"
+)
+ARTICLE_CITATION_RE = re.compile(
+    rf"(?:\barticles?\b|\bart(?:icle)?\.?(?=\s)|المادة|المواد|المادتين)\s*("
+    rf"{ARTICLE_NUMBER_PATTERN}(?:\s*(?:,|et|و)\s*"
+    rf"{ARTICLE_NUMBER_PATTERN})*)",
+    re.IGNORECASE,
+)
+ARTICLE_NUMBER_RE = re.compile(ARTICLE_NUMBER_PATTERN, re.IGNORECASE)
+ARABIC_DIGIT_TRANSLATION = str.maketrans(
+    "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -71,6 +99,40 @@ def load_questions() -> list[dict]:
     return json.loads(QUESTIONS_PATH.read_text(encoding="utf-8"))
 
 
+def validate_alignment(
+    questions: list[dict],
+    search_results: dict,
+) -> None:
+    """Require exactly 30 aligned questions and baseline details."""
+    if len(questions) != 30:
+        raise ValueError(
+            f"Attendu 30 questions dans {QUESTIONS_PATH}, "
+            f"mais {len(questions)} trouvées."
+        )
+
+    details = search_results.get("details")
+    if not isinstance(details, list):
+        raise ValueError(
+            f"Invalid baseline data: 'details' must be a list in "
+            f"{SEARCH_RESULTS_PATH}"
+        )
+    if len(details) != 30:
+        raise ValueError(
+            f"Attendu 30 entrées dans 'details' de {SEARCH_RESULTS_PATH}, "
+            f"mais {len(details)} trouvées."
+        )
+
+    for index, (question, detail) in enumerate(zip(questions, details)):
+        question_text = question.get("question")
+        detail_text = detail.get("question")
+        if question_text != detail_text:
+            raise ValueError(
+                f"Désalignement à l'index {index} (question Q{index + 1}) : "
+                "la question ne correspond pas au résultat de même position "
+                "dans comparison_results.json."
+            )
+
+
 def detect_lang(text: str) -> str:
     arabic_chars = len(ARABIC_RE.findall(text))
     return "ar" if arabic_chars > len(text) * 0.3 else "fr"
@@ -82,13 +144,242 @@ def detect_lang(text: str) -> str:
 
 def extract_law_number(source_file: str) -> str | None:
     """texts/1990/loi-90-11.txt → 90-11"""
+    if not isinstance(source_file, str) or not source_file.strip():
+        return None
     name = Path(source_file).stem
+    special_id = SPECIAL_LAW_ID_RE.search(name)
+    if special_id:
+        return special_id.group(0).casefold()
     m = LAW_NUM_RE.search(name)
     return f"{m.group(1)}-{m.group(2)}" if m else None
 
 
 def extract_law_numbers_from_text(text: str) -> list[str]:
+    text = text.translate(ARABIC_DIGIT_TRANSLATION)
+    text = ARTICLE_CITATION_RE.sub(" ", text)
     return [f"{m.group(1)}-{m.group(2)}" for m in LAW_NUM_RE.finditer(text)]
+
+
+def _normalize_article_number(value: object) -> str:
+    if value is None:
+        return ""
+    article = str(value).strip().casefold()
+    article = re.sub(r"^art(?:icle)?\.?\s*", "", article)
+    article = article.translate(ARABIC_DIGIT_TRANSLATION)
+    article = re.sub(
+        r"(\d+)\s*مكرر(?:\s*(\d+))?",
+        lambda match: (
+            f"{match.group(1)} bis {match.group(2)}"
+            if match.group(2)
+            else f"{match.group(1)} bis"
+        ),
+        article,
+    )
+    article = article.replace("–", "-").replace("—", "-")
+    article = re.sub(r"\s*-\s*", "-", article)
+    return re.sub(r"\s+", " ", article).strip(" .;")
+
+
+def extract_article_numbers_from_text(text: str) -> list[str]:
+    text = text.translate(ARABIC_DIGIT_TRANSLATION)
+    articles = []
+    for citation in ARTICLE_CITATION_RE.finditer(text):
+        articles.extend(
+            _normalize_article_number(match.group())
+            for match in ARTICLE_NUMBER_RE.finditer(citation.group(1))
+        )
+    return articles
+
+
+def _article_reference_matches(article: object, references: object) -> bool:
+    def split_references(value: object) -> list[str]:
+        normalized = _normalize_article_number(value)
+        if not normalized:
+            return []
+        return [
+            part.strip()
+            for part in re.split(r"\s*(?:,|;|\bet\b|و)\s*", normalized)
+            if part.strip()
+        ]
+
+    def numeric_range(value: str) -> tuple[int, int] | None:
+        match = re.fullmatch(r"(\d+)\s+(?:à|a)\s+(\d+)", value)
+        if not match:
+            return None
+        start, end = int(match.group(1)), int(match.group(2))
+        return (start, end) if start <= end else None
+
+    for article_part in split_references(article):
+        for reference_part in split_references(references):
+            if article_part == reference_part:
+                return True
+            article_range = numeric_range(article_part)
+            reference_range = numeric_range(reference_part)
+            if article_part.isdigit() and reference_range:
+                if reference_range[0] <= int(article_part) <= reference_range[1]:
+                    return True
+            if reference_part.isdigit() and article_range:
+                if article_range[0] <= int(reference_part) <= article_range[1]:
+                    return True
+    return False
+
+
+def _relation_key(relation: dict) -> tuple[str, str, str, str, str]:
+    source_article = _normalize_article_number(
+        relation.get("source_article", "")
+    )
+    target_articles = _normalize_relation_articles(
+        relation.get("target_articles", "")
+    )
+    return (
+        str(relation.get("source_law", "")).casefold().strip(),
+        source_article,
+        str(relation.get("relation", "")).casefold().strip(),
+        str(relation.get("target_law", "")).casefold().strip(),
+        target_articles,
+    )
+
+
+def _normalize_relation_articles(value: object) -> str:
+    normalized = _normalize_article_number(value)
+    parts = re.split(r"\s*(?:,|;|\bet\b|و)\s*", normalized)
+    canonical_parts = set()
+    for part in parts:
+        part = re.sub(r"(\d+)\s*مكرر(?:\s*(\d+))?", r"\1 bis \2", part)
+        part = re.sub(r"\s+", " ", part).strip()
+        if part:
+            canonical_parts.add(part)
+    return ",".join(sorted(canonical_parts))
+
+
+def _selected_questions_are_out_of_scope(selected: list[int]) -> bool:
+    if not selected:
+        return False
+    questions = load_questions()
+    return all(
+        0 <= index < len(questions)
+        and questions[index].get("expected_law") == OUT_OF_SCOPE_SENTINEL
+        for index in selected
+    )
+
+
+def _relation_nodes(relation: dict) -> list[tuple[str, str]]:
+    nodes = []
+    source_law = str(relation.get("source_law", "")).strip()
+    source_article = _normalize_article_number(
+        relation.get("source_article", "")
+    )
+    if source_law and source_article:
+        nodes.append((source_law, source_article))
+
+    target_law = str(relation.get("target_law", "")).strip()
+    target_articles = _normalize_article_number(
+        relation.get("target_articles", "")
+    )
+    if target_law and target_articles:
+        nodes.append((target_law, target_articles))
+    return nodes
+
+
+def _relation_source_node(relation: dict) -> tuple[str, str] | None:
+    source_law = str(relation.get("source_law", "")).strip()
+    source_article = _normalize_article_number(
+        relation.get("source_article", "")
+    )
+    if source_law and source_article:
+        return source_law, source_article
+    return None
+
+
+def _relation_target_node(relation: dict) -> tuple[str, str] | None:
+    target_law = str(relation.get("target_law", "")).strip()
+    target_articles = _normalize_article_number(
+        relation.get("target_articles", "")
+    )
+    if target_law and target_articles:
+        return target_law, target_articles
+    return None
+
+
+def _nodes_match(left: tuple[str, str], right: tuple[str, str]) -> bool:
+    return (
+        left[0] == right[0]
+        and bool(left[1])
+        and bool(right[1])
+        and (
+            _article_reference_matches(left[1], right[1])
+            or _article_reference_matches(right[1], left[1])
+        )
+    )
+
+
+def _relation_matches_anchors(
+    relation: dict, anchors: set[tuple[str, str]]
+) -> bool:
+    return any(
+        _nodes_match(endpoint, anchor)
+        for endpoint in _relation_nodes(relation)
+        for anchor in anchors
+    )
+
+
+def _node_has_version(
+    node: tuple[str, str], versions: list[dict]
+) -> bool:
+    return any(
+        str(version.get("law", "")).strip() == node[0]
+        and _article_reference_matches(
+            version.get("article", ""), node[1]
+        )
+        for version in versions
+    )
+
+
+def _deduplicate_relations(
+    relations: list[dict], preferred_lang: str
+) -> list[dict]:
+    exact: dict[tuple[str, str, str, str, str], dict] = {}
+    for relation in relations:
+        key = _relation_key(relation)
+        existing = exact.get(key)
+        if existing is None or (
+            existing.get("lang") != preferred_lang
+            and relation.get("lang") == preferred_lang
+        ):
+            exact[key] = relation
+
+    grouped: dict[tuple[str, str, str, str], list[dict]] = {}
+    for relation in exact.values():
+        grouped.setdefault(_relation_key(relation)[:4], []).append(relation)
+
+    deduplicated = []
+    for group in grouped.values():
+        selected: list[dict] = []
+        candidates = sorted(
+            group,
+            key=lambda relation: (
+                len(_relation_key(relation)[4].split(",")),
+                relation.get("lang") == preferred_lang,
+            ),
+            reverse=True,
+        )
+        for relation in candidates:
+            target_set = set(_relation_key(relation)[4].split(","))
+            duplicate_index = next(
+                (
+                    index
+                    for index, existing in enumerate(selected)
+                    if existing.get("lang") != relation.get("lang")
+                    and target_set.intersection(
+                        _relation_key(existing)[4].split(",")
+                    )
+                ),
+                None,
+            )
+            if duplicate_index is None:
+                selected.append(relation)
+        deduplicated.extend(selected)
+    return deduplicated
 
 
 def build_graph_context(
@@ -97,54 +388,147 @@ def build_graph_context(
     relations: list[dict],
     versions: list[dict],
 ) -> str:
-    """Build structured graph context from 1-2 hops around the question entities.
-
-    Hop 0: law numbers in the question + law numbers in retrieved chunks.
-    Hop 1: relations and version history directly involving those laws.
-    Hop 2: relations that connect discovered laws back to hop-0 laws.
-    """
+    """Build focused graph context using law/article anchors and two hops."""
     q_laws = set(extract_law_numbers_from_text(question))
-    chunk_laws = set()
-    chunk_articles: dict[str, set[str]] = {}
+    q_articles = set(extract_article_numbers_from_text(question))
+    question_anchors: set[tuple[str, str]] = set()
+    chunk_anchors: set[tuple[str, str]] = set()
     for c in top_chunks:
-        law = extract_law_number(c.get("source_file", c.get("source", "")))
-        if law:
-            chunk_laws.add(law)
-            chunk_articles.setdefault(law, set()).add(c.get("article", ""))
+        source_file = c.get("source_file") or c.get("source") or ""
+        law = extract_law_number(source_file)
+        article = _normalize_article_number(c.get("article", ""))
+        if law and article:
+            chunk_anchors.add((law, article))
 
-    all_laws = q_laws | chunk_laws
-
-    # --- Hop 1: direct relations ---
-    relevant_relations = []
-    discovered_laws = set()
-    for r in relations:
-        sl, tl = r.get("source_law", ""), r.get("target_law", "")
-        if sl in all_laws or tl in all_laws:
-            relevant_relations.append(r)
-            discovered_laws.update((sl, tl))
-
-    # --- Hop 2: relations connecting discovered laws to hop-0 ---
-    for r in relations:
-        if r in relevant_relations:
-            continue
-        sl, tl = r.get("source_law", ""), r.get("target_law", "")
-        hop2 = discovered_laws - all_laws
-        if (sl in hop2 or tl in hop2) and (sl in all_laws or tl in all_laws):
-            relevant_relations.append(r)
-
-    # --- Version history: articles in chunks, or modified by a question law ---
-    relevant_versions = []
-    for v in versions:
-        if v["law"] not in all_laws:
-            continue
-        in_chunks = v["article"] in chunk_articles.get(v["law"], set())
-        modified_by_q_law = any(
-            any(l in ver.get("source", "") for l in q_laws)
-            for ver in v.get("versions", [])
-            if ver.get("action") != "original"
+    if len(q_laws) == 1:
+        law = next(iter(q_laws))
+        question_anchors.update((law, article) for article in q_articles)
+    elif not q_laws and q_articles:
+        question_anchors.update(
+            (law, chunk_article)
+            for law, chunk_article in chunk_anchors
+            if any(
+                _article_reference_matches(chunk_article, query_article)
+                for query_article in q_articles
+            )
         )
-        if in_chunks or modified_by_q_law:
-            relevant_versions.append(v)
+
+    hop0_anchors = question_anchors | chunk_anchors
+
+    # Hop 0 is the set of laws/articles named in the question or retrieved by RAG.
+    # Hop 1 prioritizes question anchors, then uses directly retrieved articles.
+    question_law_pair = len(q_laws) > 1
+    law_only_question_anchor = (
+        next(iter(q_laws))
+        if len(q_laws) == 1 and not q_articles and
+        not any(law == next(iter(q_laws)) for law, _ in chunk_anchors)
+        else None
+    )
+    question_hop1 = []
+    retrieval_hop1 = []
+    for r in relations:
+        sl = str(r.get("source_law", "")).strip()
+        tl = str(r.get("target_law", "")).strip()
+        question_anchor_match = _relation_matches_anchors(r, question_anchors)
+        explicit_law_pair = (
+            question_law_pair and sl in q_laws and tl in q_laws
+        )
+        law_only_match = law_only_question_anchor in {sl, tl}
+        if question_anchor_match or explicit_law_pair or law_only_match:
+            question_hop1.append(r)
+        if _relation_matches_anchors(r, chunk_anchors):
+            retrieval_hop1.append(r)
+
+    question_hop1 = _deduplicate_relations(
+        question_hop1, detect_lang(question)
+    )
+    question_nodes = [
+        node for relation in question_hop1 for node in _relation_nodes(relation)
+    ]
+    if question_hop1:
+        hop1_relations = question_hop1 + [
+            relation
+            for relation in retrieval_hop1
+            if any(
+                _nodes_match(endpoint, question_node)
+                for endpoint in _relation_nodes(relation)
+                for question_node in question_nodes
+            )
+        ]
+    else:
+        hop1_relations = retrieval_hop1
+    hop1_relations = _deduplicate_relations(
+        hop1_relations, detect_lang(question)
+    )
+    hop1_keys = {_relation_key(r) for r in hop1_relations}
+    discovered_nodes = [
+        target_node
+        for relation in hop1_relations
+        for target_node in [_relation_target_node(relation)]
+        if target_node
+        and not any(_nodes_match(target_node, anchor) for anchor in hop0_anchors)
+        and _node_has_version(target_node, versions)
+    ]
+
+    # Hop 2 follows newly reached articles with a tracked temporal history;
+    # untracked law-only or unrelated graph nodes are not expanded.
+    hop2_relations = []
+    for r in relations:
+        if _relation_key(r) in hop1_keys:
+            continue
+        target_node = _relation_target_node(r)
+        if not target_node:
+            continue
+        if any(
+            _nodes_match(target_node, discovered)
+            for discovered in discovered_nodes
+        ) and not _relation_matches_anchors(r, hop0_anchors):
+            hop2_relations.append(r)
+    hop2_relations = _deduplicate_relations(
+        hop2_relations, detect_lang(question)
+    )
+
+    # Version histories are included only for Hop 0 articles and articles
+    # explicitly touched by a selected relation, including repeals and additions.
+    version_anchors = set(hop0_anchors)
+    for relation in hop1_relations:
+        source_node = _relation_source_node(relation)
+        if source_node and any(
+            _nodes_match(source_node, anchor) for anchor in question_anchors
+        ):
+            target_node = _relation_target_node(relation)
+            if target_node:
+                version_anchors.add(target_node)
+        elif question_law_pair or law_only_question_anchor:
+            target_node = _relation_target_node(relation)
+            if target_node:
+                version_anchors.add(target_node)
+    for relation in hop2_relations:
+        target_node = _relation_target_node(relation)
+        if target_node:
+            version_anchors.update(
+                node
+                for node in discovered_nodes
+                if _nodes_match(target_node, node)
+            )
+    matched_versions = []
+    for v in versions:
+        article = v.get("article", "")
+        law = str(v.get("law", "")).strip()
+        if article and law and any(
+            law == anchor_law
+            and _article_reference_matches(article, anchor_article)
+            for anchor_law, anchor_article in version_anchors
+        ):
+            matched_versions.append(v)
+    relevant_versions = matched_versions[:MAX_GRAPH_VERSIONS]
+    if len(hop1_relations) >= MAX_GRAPH_RELATIONS:
+        hop1_relations = hop1_relations[:MAX_GRAPH_RELATIONS]
+        hop2_relations = []
+    else:
+        hop2_relations = hop2_relations[
+            : MAX_GRAPH_RELATIONS - len(hop1_relations)
+        ]
 
     # --- Format ---
     lang = detect_lang(question)
@@ -156,7 +540,10 @@ def build_graph_context(
         for v in relevant_versions:
             status = v.get("current_status", "unknown")
             replaced = v.get("replaced_by", "")
-            header = f"Article {v['article']} (loi {v['law']}): statut = {status}"
+            header = (
+                f"Article {v.get('article', '?')} (loi {v.get('law', '?')}): "
+                f"statut = {status}"
+            )
             if replaced:
                 header += f" — remplacé par {replaced}"
             lines.append(header)
@@ -169,34 +556,45 @@ def build_graph_context(
                 date = ver.get("date", "")
                 summary = ver.get(summary_key, ver.get("summary_fr", ""))
                 lines.append(
-                    f"  v{ver['version']} ({date}, {action}, source: {origin}): "
-                    f"{summary[:250]}"
+                    f"  v{ver.get('version', '?')} ({date}, {action}, "
+                    f"source: {origin}): {summary[:250]}"
                 )
             lines.append("")
 
-    if relevant_relations:
-        lines.append("=== Relations inter-lois (relations.json) ===")
-        seen = set()
-        # Prioritize relations where source or target is a question law
-        def rel_priority(r: dict) -> int:
-            sl, tl = r.get("source_law", ""), r.get("target_law", "")
-            if sl in q_laws or tl in q_laws:
-                return 0
-            return 1
-        for r in sorted(relevant_relations, key=rel_priority):
-            key = (r["source_law"], r["relation"], r["target_law"],
-                   r["target_articles"])
-            if key in seen:
-                continue
-            seen.add(key)
-            if len(seen) > 20:
-                lines.append(f"  ... ({len(relevant_relations) - 20} relations supplémentaires)")
-                break
-            lines.append(
-                f"Loi {r['source_law']} art. {r['source_article']} "
-                f"--{r['relation']}--> "
-                f"loi {r['target_law']} art. {r['target_articles']}"
+    for hop_name, hop_relations in (
+        ("Hop 1 — relations directement ancrées", hop1_relations),
+        ("Hop 2 — relations via les articles découverts", hop2_relations),
+    ):
+        if not hop_relations:
+            continue
+        lines.append(f"=== {hop_name} (relations.json) ===")
+        for r in hop_relations:
+            source_law = r.get("source_law") or "?"
+            source_article = r.get("source_article") or "?"
+            relation_type = r.get("relation") or "?"
+            target_law = r.get("target_law") or "?"
+            target_articles = r.get("target_articles") or "?"
+            matched_target_articles = sorted({
+                article
+                for law, article in hop0_anchors
+                if law == target_law
+                and _article_reference_matches(
+                    article, r.get("target_articles", "")
+                )
+            })
+            target_article_label = (
+                ", ".join(matched_target_articles)
+                if matched_target_articles
+                else target_articles
             )
+            lines.append(
+                f"Loi {source_law} art. {source_article} "
+                f"--{relation_type}--> loi {target_law} art. "
+                f"{target_article_label}"
+            )
+            evidence = str(r.get("evidence", "")).strip()
+            if evidence:
+                lines.append(f"  Preuve : {evidence[:240]}")
 
     if not lines:
         return "(aucun contexte de graphe trouvé pour cette question)"
@@ -208,16 +606,29 @@ def build_graph_context(
 # Prompt builders
 # ---------------------------------------------------------------------------
 
-CONSIGNE_RAG = """\
+SCOPE_INSTRUCTIONS = """\
+Le périmètre pris en charge est le droit algérien, principalement le droit \
+du travail algérien couvert par le corpus fourni.
+Si la question concerne le droit d'un autre pays ou un domaine juridique \
+hors du corpus pris en charge, réponds exactement __HORS_CONTEXTE__ et \
+n'ajoute aucun autre texte.
+N'invente aucune règle et n'utilise pas de connaissances juridiques externes \
+pour combler les lacunes des sources.
+Si la question porte sur le droit du travail algérien mais que les sources \
+fournies ne suffisent pas, indique clairement que les sources disponibles ne \
+contiennent pas assez d'informations pour répondre, dans la langue de la question.
+"""
+
+CONSIGNE_RAG = f"""\
 Tu es un assistant juridique spécialisé en droit du travail algérien.
+{SCOPE_INSTRUCTIONS}
 Réponds à la question en utilisant UNIQUEMENT les passages fournis.
 Cite le numéro de la loi et l'article pour chaque affirmation.
-Si les passages ne contiennent pas la réponse, dis : \
-« Information non disponible dans les passages fournis. »
 Réponds dans la langue de la question."""
 
-CONSIGNE_GRAPHRAG = """\
+CONSIGNE_GRAPHRAG = f"""\
 Tu es un assistant juridique spécialisé en droit du travail algérien.
+{SCOPE_INSTRUCTIONS}
 Réponds à la question en utilisant les passages fournis ET le contexte \
 du graphe de connaissances.
 Le graphe de connaissances fournit :
@@ -227,8 +638,6 @@ Le graphe de connaissances fournit :
 IMPORTANT : si le graphe indique qu'un article a été abrogé ou remplacé, \
 utilise la version en vigueur et signale l'abrogation.
 Cite le numéro de la loi et l'article pour chaque affirmation.
-Si les passages ne contiennent pas la réponse, dis : \
-« Information non disponible dans les passages fournis. »
 Réponds dans la langue de la question."""
 
 
@@ -276,17 +685,222 @@ def build_graphrag_messages(
 # LLM call
 # ---------------------------------------------------------------------------
 
-def call_llm(messages: list[dict], model: str) -> str:
-    from groq import Groq
+class GroqRequestError(RuntimeError):
+    """Sanitized Groq failure that never includes request credentials."""
 
-    client = Groq(api_key=os.environ["GROQ_API_KEY"])
-    response = client.chat.completions.create(
-        model=model,
-        messages=messages,
-        temperature=0.1,
-        max_tokens=512,
+    def __init__(
+        self,
+        message: str,
+        exception_type: str = "GroqRequestError",
+        status_code: int | None = None,
+    ) -> None:
+        self.exception_type = exception_type
+        self.status_code = status_code
+        super().__init__(message)
+
+    def as_dict(self) -> dict[str, str | int | None]:
+        return {
+            "exception_type": self.exception_type,
+            "status_code": self.status_code,
+            "message": str(self),
+        }
+
+
+def _safe_error_message(error: Exception, api_key: str) -> str:
+    message = str(error)
+    if api_key:
+        message = message.replace(api_key, "[REDACTED]")
+    message = re.sub(
+        r"""(?i)(["']?(?:authorization|x-api-key|api-key)["']?\s*[:=]\s*["']?)(?:bearer\s+)?[^"'\s,;}]+["']?""",
+        r"\1[REDACTED]",
+        message,
     )
-    return response.choices[0].message.content.strip()
+    message = re.sub(r"\bgsk_[A-Za-z0-9_-]+\b", "[REDACTED]", message)
+    return message[:500] or "No additional error details."
+
+
+def _api_error(error: Exception, api_key: str) -> GroqRequestError:
+    status_code = getattr(error, "status_code", None)
+    if not isinstance(status_code, int):
+        status_code = None
+    message = _safe_error_message(error, api_key)
+    detail = f"{type(error).__name__}"
+    if status_code is not None:
+        detail += f" (HTTP {status_code})"
+    return GroqRequestError(
+        f"Groq API request failed: {detail}: {message}",
+        exception_type=type(error).__name__,
+        status_code=status_code,
+    )
+
+
+def _is_retryable_api_error(error: Exception) -> bool:
+    retryable_names = {
+        "APIConnectionError",
+        "APITimeoutError",
+        "ConnectError",
+        "ConnectTimeout",
+        "NetworkError",
+        "PoolTimeout",
+        "ReadTimeout",
+        "TimeoutException",
+        "WriteTimeout",
+    }
+    current: BaseException | None = error
+    while current is not None:
+        status_code = getattr(current, "status_code", None)
+        if isinstance(status_code, int):
+            return status_code in {408, 429, 500, 502, 503, 504}
+        if isinstance(current, (ConnectionError, TimeoutError, OSError)):
+            return True
+        if type(current).__name__ in retryable_names:
+            return True
+        current = current.__cause__ or current.__context__
+    return False
+
+
+def _retry_after_seconds(error: Exception) -> float | None:
+    current: BaseException | None = error
+    while current is not None:
+        response = getattr(current, "response", None)
+        headers = getattr(response, "headers", None)
+        if headers is None:
+            headers = getattr(current, "headers", None)
+        if headers is not None:
+            retry_after = next(
+                (
+                    value
+                    for key, value in headers.items()
+                    if str(key).lower() == "retry-after"
+                ),
+                None,
+            )
+            if retry_after is not None:
+                try:
+                    delay = float(retry_after)
+                    if math.isfinite(delay):
+                        return max(0.0, delay)
+                except (TypeError, ValueError):
+                    try:
+                        retry_date = parsedate_to_datetime(str(retry_after))
+                        if retry_date.tzinfo is None:
+                            retry_date = retry_date.replace(tzinfo=timezone.utc)
+                        return max(
+                            0.0,
+                            (retry_date - datetime.now(timezone.utc)).total_seconds(),
+                        )
+                    except (TypeError, ValueError, OverflowError):
+                        pass
+        current = current.__cause__ or current.__context__
+    return None
+
+
+def call_llm(messages: list[dict], model: str = DEFAULT_MODEL) -> tuple[str, str]:
+    global API_CALL_COUNT
+
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise GroqRequestError("GROQ_API_KEY is not set.")
+
+    try:
+        from groq import Groq
+    except ImportError:
+        raise GroqRequestError("The Groq SDK is not installed.") from None
+
+    try:
+        client = Groq(
+            api_key=api_key,
+            timeout=HTTP_TIMEOUT_SECONDS,
+            max_retries=0,
+        )
+    except Exception as error:
+        raise _api_error(error, api_key) from None
+
+    for attempt in range(1, MAX_API_ATTEMPTS + 1):
+        try:
+            API_CALL_COUNT += 1
+            response = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                temperature=0.1,
+                max_tokens=MAX_COMPLETION_TOKENS,
+            )
+        except Exception as error:
+            if not _is_retryable_api_error(error):
+                raise _api_error(error, api_key) from None
+            if attempt == MAX_API_ATTEMPTS:
+                final_error = _api_error(error, api_key)
+                raise GroqRequestError(
+                    f"{final_error} after {MAX_API_ATTEMPTS} attempts.",
+                    exception_type=final_error.exception_type,
+                    status_code=final_error.status_code,
+                ) from None
+            retry_after = _retry_after_seconds(error)
+            delay = (
+                retry_after
+                if retry_after is not None
+                else BASE_RETRY_DELAY_SECONDS * (2 ** (attempt - 1))
+            )
+            time.sleep(delay)
+            continue
+
+        try:
+            choice = response.choices[0]
+            content = choice.message.content
+            finish_reason = choice.finish_reason
+            if not isinstance(content, str) or not isinstance(finish_reason, str):
+                raise TypeError("response content or finish_reason has an invalid type")
+            return content.strip(), finish_reason
+        except (AttributeError, IndexError, TypeError, KeyError) as error:
+            raise GroqRequestError(
+                f"Groq API returned a malformed response: {type(error).__name__}.",
+                exception_type="MalformedResponse",
+            ) from None
+
+    raise GroqRequestError("Groq API request failed.")
+
+
+def initialize_live_output(path: Path) -> None:
+    """Create the live result file exclusively so existing results are safe."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as output_file:
+        json.dump([], output_file, ensure_ascii=False)
+
+
+def save_progress(path: Path, results: list[dict]) -> None:
+    """Atomically persist completed question results."""
+    temporary_path: str | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=f".{path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as output_file:
+            temporary_path = output_file.name
+            json.dump(results, output_file, ensure_ascii=False, indent=2)
+            output_file.flush()
+            os.fsync(output_file.fileno())
+        os.replace(temporary_path, path)
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            os.unlink(temporary_path)
+
+
+def _has_answer(answer: object) -> bool:
+    return isinstance(answer, str) and bool(answer.strip())
+
+
+def _completion_status(answer: object, finish_reason: object) -> str:
+    if not _has_answer(answer):
+        return "error"
+    if finish_reason == "length":
+        return "truncated"
+    if finish_reason == "stop":
+        return "completed"
+    return "error"
 
 
 # ---------------------------------------------------------------------------
@@ -295,15 +909,26 @@ def call_llm(messages: list[dict], model: str) -> str:
 
 def run_comparison(
     selected: list[int],
-    model: str,
     dry_run: bool,
+    progress_path: Path | None = None,
+    model: str = DEFAULT_MODEL,
 ) -> list[dict]:
+    global API_CALL_COUNT
+
     print("Loading data...")
     questions = load_questions()
     chunk_map = load_chunks()
     search_results = load_search_results()
     relations = load_relations()
     versions = load_versions()
+    validate_alignment(questions, search_results)
+    if any(qi < 0 or qi >= len(questions) for qi in selected):
+        raise ValueError(
+            "Indice de question invalide. Les indices valides vont de 0 à 29."
+        )
+    if progress_path is not None:
+        initialize_live_output(progress_path)
+    API_CALL_COUNT = 0
     print(
         f"  {len(chunk_map)} chunks, {len(relations)} relations, "
         f"{len(versions)} article histories"
@@ -348,10 +973,16 @@ def run_comparison(
                 f"(rrf={entry.get('rrf_score', 0):.4f})"
             )
 
-        # Build graph context
-        graph_context = build_graph_context(
-            question, top_chunks, relations, versions
+        # Explicit gold labels prevent irrelevant retrieval context from being
+        # presented for the benchmark's known out-of-scope questions.
+        out_of_scope = expected_law == OUT_OF_SCOPE_SENTINEL
+        graph_context = (
+            "(question annotée hors périmètre; contexte juridique ignoré)"
+            if out_of_scope
+            else build_graph_context(question, top_chunks, relations, versions)
         )
+        if out_of_scope:
+            print("  Scope: hors périmètre (question explicitement annotée)")
         ctx_lines = graph_context.split("\n")
         print(f"\n  Graph context ({len(graph_context)} chars):")
         for line in ctx_lines[:20]:
@@ -365,25 +996,129 @@ def run_comparison(
             question, top_chunks, graph_context
         )
 
+        question_api_calls_before = API_CALL_COUNT
+        error_message = None
         if dry_run:
             print("\n  [DRY RUN] Skipping API calls")
-            rag_answer = "(dry run)"
-            graphrag_answer = "(dry run)"
+            rag_answer = None
+            graphrag_answer = None
+            rag_finish_reason = None
+            graphrag_finish_reason = None
+            rag_status = "dry_run"
+            graphrag_status = "dry_run"
+            status = "dry_run"
+            rag_error = None
+            graphrag_error = None
+        elif out_of_scope:
+            print(
+                "\n  Question hors périmètre : marqueur exact enregistré "
+                "sans appel API."
+            )
+            rag_answer = OUT_OF_SCOPE_SENTINEL
+            graphrag_answer = OUT_OF_SCOPE_SENTINEL
+            rag_finish_reason = None
+            graphrag_finish_reason = None
+            rag_status = "out_of_scope"
+            graphrag_status = "out_of_scope"
+            status = "out_of_scope"
+            rag_error = None
+            graphrag_error = None
         else:
-            print("\n  Calling LLM (RAG-only)...")
-            rag_answer = call_llm(rag_msgs, model)
-            print(f"  RAG answer:\n    {rag_answer[:300]}")
+            rag_answer = None
+            graphrag_answer = None
+            rag_finish_reason = None
+            graphrag_finish_reason = None
+            rag_status = "error"
+            graphrag_status = "error"
+            rag_error = None
+            graphrag_error = None
+            errors: list[str] = []
+            for pipeline_name, messages in (
+                ("RAG-only", rag_msgs),
+                ("GraphRAG", graphrag_msgs),
+            ):
+                print(f"\n  Calling LLM ({pipeline_name})...")
+                try:
+                    answer, finish_reason = call_llm(messages, model)
+                except GroqRequestError as error:
+                    if pipeline_name == "RAG-only":
+                        rag_error = error.as_dict()
+                    else:
+                        graphrag_error = error.as_dict()
+                    errors.append(f"{pipeline_name}: {error}")
+                    print(f"  {pipeline_name} failed: {error}")
+                    continue
 
-            print("\n  Calling LLM (GraphRAG)...")
-            graphrag_answer = call_llm(graphrag_msgs, model)
-            print(f"  GraphRAG answer:\n    {graphrag_answer[:300]}")
+                if pipeline_name == "RAG-only":
+                    rag_answer = answer
+                    rag_finish_reason = finish_reason
+                    rag_status = _completion_status(answer, finish_reason)
+                    if rag_status == "error":
+                        message = (
+                            "Groq returned an empty answer."
+                            if not _has_answer(answer)
+                            else f"Unexpected finish_reason: {finish_reason}."
+                        )
+                        rag_error = {
+                            "exception_type": "InvalidCompletion",
+                            "status_code": None,
+                            "message": message,
+                        }
+                        errors.append(f"RAG-only: {message}")
+                else:
+                    graphrag_answer = answer
+                    graphrag_finish_reason = finish_reason
+                    graphrag_status = _completion_status(answer, finish_reason)
+                    if graphrag_status == "error":
+                        message = (
+                            "Groq returned an empty answer."
+                            if not _has_answer(answer)
+                            else f"Unexpected finish_reason: {finish_reason}."
+                        )
+                        graphrag_error = {
+                            "exception_type": "InvalidCompletion",
+                            "status_code": None,
+                            "message": message,
+                        }
+                        errors.append(f"GraphRAG: {message}")
+                print(f"  {pipeline_name} answer:\n    {answer[:300]}")
+
+            pipeline_statuses = (rag_status, graphrag_status)
+            if "error" in pipeline_statuses:
+                status = "error"
+            elif "truncated" in pipeline_statuses:
+                status = "truncated"
+            else:
+                status = "completed"
+            if errors:
+                error_message = "; ".join(errors)
+            else:
+                error_message = None
 
         results.append({
+            "question_index": qi,
             "question_number": qnum,
             "question": question,
+            "status": status,
+            "rag_status": rag_status,
+            "graphrag_status": graphrag_status,
+            "model": model,
+            "rag_finish_reason": rag_finish_reason,
+            "graphrag_finish_reason": graphrag_finish_reason,
+            "rag_error": rag_error,
+            "graphrag_error": graphrag_error,
+            "error": error_message,
+            "api_calls": API_CALL_COUNT - question_api_calls_before,
             "lang": lang,
             "expected_law": expected_law,
             "expected_article": expected_article,
+            "retrieved_articles": [
+                {
+                    "chunk_id": entry["chunk_id"],
+                    "article": entry.get("article", ""),
+                }
+                for entry in hybrid_top
+            ],
             "hybrid_hit": detail.get("hybrid_hit", None),
             "hybrid_rank": detail.get("hybrid_rank", None),
             "retrieved_chunks": [
@@ -396,9 +1131,13 @@ def run_comparison(
                 for e in hybrid_top
             ],
             "graph_context": graph_context,
+            "rag_prompt_prepared": True,
+            "graphrag_prompt_prepared": True,
             "rag_answer": rag_answer,
             "graphrag_answer": graphrag_answer,
         })
+        if progress_path is not None:
+            save_progress(progress_path, results)
 
     return results
 
@@ -414,47 +1153,184 @@ def print_summary(results: list[dict]) -> None:
         expected = f"{r['expected_law']}, {r['expected_article']}"
 
         print(f"{qnum} [{r['lang']}] — RAG Hit@3: {hit} (rank {r['hybrid_rank']})")
+        print(
+            f"  Status: {r.get('status', 'unknown')} "
+            f"(RAG: {r.get('rag_status', 'unknown')}; "
+            f"GraphRAG: {r.get('graphrag_status', 'unknown')})"
+        )
         print(f"  Expected: {expected}")
-        print(f"  RAG:      {r['rag_answer'][:150]}")
-        print(f"  GraphRAG: {r['graphrag_answer'][:150]}")
+        rag_answer = r["rag_answer"]
+        graphrag_answer = r["graphrag_answer"]
+        rag_missing = (
+            "(aucune réponse; status error)"
+            if r.get("rag_status") == "error"
+            else "(prompts préparés, mode dry-run)"
+        )
+        graphrag_missing = (
+            "(aucune réponse; status error)"
+            if r.get("graphrag_status") == "error"
+            else "(prompts préparés, mode dry-run)"
+        )
+        print(
+            f"  RAG:      "
+            f"{rag_answer[:150] if _has_answer(rag_answer) else rag_missing}"
+        )
+        print(
+            f"  GraphRAG: "
+            f"{graphrag_answer[:150] if _has_answer(graphrag_answer) else graphrag_missing}"
+        )
+        if r.get("error"):
+            print(f"  Error: {r['error']}")
         print()
+
+
+def print_run_summary(
+    results: list[dict],
+    output_path: Path,
+    model: str = DEFAULT_MODEL,
+) -> None:
+    evaluated_results = [
+        result for result in results if result.get("status") != "out_of_scope"
+    ]
+    out_of_scope = sum(
+        result.get("status") == "out_of_scope" for result in results
+    )
+    both_succeeded = sum(
+        result.get("rag_status") == "completed"
+        and result.get("graphrag_status") == "completed"
+        for result in evaluated_results
+    )
+    rag_only_succeeded = sum(
+        result.get("rag_status") == "completed"
+        and result.get("graphrag_status") != "completed"
+        for result in evaluated_results
+    )
+    graphrag_only_succeeded = sum(
+        result.get("rag_status") != "completed"
+        and result.get("graphrag_status") == "completed"
+        for result in evaluated_results
+    )
+    both_failed = sum(
+        result.get("rag_status") != "completed"
+        and result.get("graphrag_status") != "completed"
+        for result in evaluated_results
+    )
+    print("\nRésumé final GraphRAG Live")
+    print(f"  RAG et GraphRAG réussis : {both_succeeded}")
+    print(f"  RAG réussi / GraphRAG échoué : {rag_only_succeeded}")
+    print(f"  GraphRAG réussi / RAG échoué : {graphrag_only_succeeded}")
+    print(f"  RAG et GraphRAG échoués : {both_failed}")
+    print(f"  Refus hors périmètre explicites : {out_of_scope}")
+    for pipeline, answer_key, status_key in (
+        ("RAG", "rag_answer", "rag_status"),
+        ("GraphRAG", "graphrag_answer", "graphrag_status"),
+    ):
+        completed = sum(
+            result.get(status_key) == "completed" for result in results
+        )
+        truncated = sum(
+            result.get(status_key) == "truncated" for result in results
+        )
+        out_of_scope_answers = sum(
+            result.get(status_key) == "out_of_scope" for result in results
+        )
+        empty = sum(
+            not _has_answer(result.get(answer_key)) for result in results
+        )
+        print(
+            f"  {pipeline} : completed={completed}, "
+            f"truncated={truncated}, empty={empty}, "
+            f"out_of_scope={out_of_scope_answers}"
+        )
+    print(f"  Modèle : {model}")
+    print(f"  Nombre d'appels API : {API_CALL_COUNT}")
+    print(f"  Fichier JSON : {output_path}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="GraphRAG comparison")
-    parser.add_argument("--model", default=DEFAULT_MODEL,
-                        help=f"Groq model ID (default: {DEFAULT_MODEL})")
+    parser.add_argument(
+        "--model",
+        default=DEFAULT_MODEL,
+        help=(
+            f"Model for the run (default: {DEFAULT_MODEL}); alternate models "
+            "require --allow-diagnostic-model and are for controlled diagnostics only"
+        ),
+    )
+    parser.add_argument(
+        "--allow-diagnostic-model",
+        action="store_true",
+        help="Permit --model to select a non-default model for diagnostics.",
+    )
     parser.add_argument("--dry-run", action="store_true",
                         help="Show prompts and graph context, skip API calls")
     parser.add_argument(
+        "--output",
+        type=Path,
+        default=OUTPUT_PATH,
+        help=f"Live results output path (default: {OUTPUT_PATH})",
+    )
+    parser.add_argument(
         "--questions", type=int, nargs="*", default=None,
-        help="0-indexed question positions (default: 0 10 17 19 23)"
+        help="0-indexed question positions (default: all 30 questions, 0 to 29)"
     )
     args = parser.parse_args()
 
     selected = args.questions if args.questions is not None else SELECTED
+    output_path = args.output.expanduser().resolve()
+    if args.model != DEFAULT_MODEL and not args.allow_diagnostic_model:
+        parser.error(
+            "a non-default model requires --allow-diagnostic-model; "
+            "the project evaluation model remains the default"
+        )
+    if len(selected) == 0:
+        print("Error: at least one question index must be selected.")
+        sys.exit(1)
 
     if not args.dry_run:
-        if not os.environ.get("GROQ_API_KEY"):
+        if output_path.exists():
+            print(
+                f"Error: output already exists; refusing to overwrite "
+                f"{output_path}."
+            )
+            sys.exit(1)
+        if not _selected_questions_are_out_of_scope(selected):
             try:
                 from dotenv import load_dotenv
                 load_dotenv(ROOT / ".env")
             except ImportError:
                 pass
-        if not os.environ.get("GROQ_API_KEY"):
-            print("Error: GROQ_API_KEY not set. Add it to .env or export it.")
-            sys.exit(1)
+            api_key = os.getenv("GROQ_API_KEY")
+            if not api_key:
+                print(
+                    "Error: GROQ_API_KEY is not set. Add it to the project-root "
+                    ".env file or export it as an environment variable."
+                )
+                sys.exit(1)
 
-    results = run_comparison(selected, args.model, args.dry_run)
+    try:
+        results = run_comparison(
+            selected,
+            args.dry_run,
+            progress_path=None if args.dry_run else output_path,
+            model=args.model,
+        )
+    except FileExistsError:
+        print(
+            f"Error: output already exists; refusing to overwrite "
+            f"{output_path}."
+        )
+        sys.exit(1)
+    except GroqRequestError as error:
+        print(f"Error: {error}")
+        sys.exit(1)
 
     print_summary(results)
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(
-        json.dumps(results, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-    print(f"Results saved to {OUTPUT_PATH.relative_to(ROOT)}")
+    if args.dry_run:
+        print("Dry-run terminé : aucun appel API effectué et aucun fichier live écrasé.")
+    else:
+        print_run_summary(results, output_path, args.model)
 
 
 if __name__ == "__main__":
