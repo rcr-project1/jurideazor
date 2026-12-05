@@ -1,0 +1,71 @@
+[
+  {
+    "case_id": 1,
+    "question": "Un salarié effectue 45 heures pendant une semaine normale. Son salaire horaire normal est de 600 DA. Quel est le montant minimal dû pour ses heures supplémentaires, si les conditions légales de recours sont réunies ?",
+    "gold_answer": "Le salarié a effectué 5 heures supplémentaires. Leur rémunération minimale est de 4 500 DA, si les conditions légales de recours aux heures supplémentaires sont réunies.",
+    "system_answer": "",
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R10",
+      "R3"
+    ],
+    "correct": "no",
+    "explanation": "Aucune réponse n'a été générée par le système. La réponse attendue est de 4 500 DA pour 5 heures supplémentaires"
+  },
+  {
+    "case_id": 2,
+    "question": "Un salarié a travaillé pendant 6 mois de la période de référence. Combien de jours de congé annuel rémunéré acquiert-il, en supposant qu’il ne relève pas d’un régime spécial ?",
+    "gold_answer": "Pour 6 mois de travail, le salarié acquiert 15 jours calendaires de congé annuel rémunéré, sous réserve des règles applicables à sa situation.",
+    "system_answer": "Selon l’article 41 de la loi n° 90‑11, le congé annuel rémunéré est calculé à raison de **deux jours et demi par mois de travail**, sans pouvoir dépasser trente jours calendaires par année de travail.\n\n- 6 mois × 2,5 jour/mois = **15 jours** de congé annuel rémunéré.\n\n**Référence** : loi 90‑11, article 41.",
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R6",
+      "R10"
+    ],
+    "correct": "yes",
+    "explanation": "Réponse correcte. Le système applique le taux de 2,5 jours par mois et calcule correctement 6 × 2,5 = 15 jours calendaires, conformément à l'article 41."
+  },
+  {
+    "case_id": 3,
+    "question": "Quelle est la durée maximale légale de la période d’essai pour un poste qui n’est pas de haute qualification ?",
+    "gold_answer": "La réponse est indéterminée dans cet échantillon en raison d’une divergence entre les versions officielles : dix (10) mois dans le texte français et six (06) mois dans le texte arabe. Il faut signaler cette divergence et demander une vérification juridique faisant autorité.",
+    "system_answer": "La durée maximale légale de la période d’essai pour un poste qui n’est pas de haute qualification est **dix (10) mois** ; elle ne peut être portée à douze mois que pour les postes de haute qualification【Passage 1】 (loi 90‑11, article 18).",
+    "rules_applied": [
+      "R4",
+      "R6",
+      "R10"
+    ],
+    "correct": "no",
+    "explanation": "Le système présente les dix mois de la version française comme une réponse définitive. Il ne signale pas la divergence avec la version arabe, qui indique six mois selon le Gold."
+  },
+  {
+    "case_id": 4,
+    "question": "Le tribunal constate qu’un licenciement viole l’article 73. La réintégration est refusée par l’une des parties. Le salaire mensuel du travailleur est de 50 000 DA. Quel est le montant minimal de la compensation prévue par l’article 73-4 ?",
+    "gold_answer": "La compensation minimale prévue par l’article 73-4 est de 300 000 DA. Le montant accordé peut être supérieur et les dommages-intérêts éventuels sont distincts.",
+    "system_answer": "Le texte de l’article 73‑4, tel qu’il est en vigueur après la modification apportée par la loi 96‑21 (article 9), prévoit :\n\n- « … en cas de refus par l’une ou l’autre des parties, sur l’octroi au travailleur d’une compensation pécuniaire qui ne peut être inférieure à six (6) mois de salaire » [Chunk 1 – loi 96‑21, art. 9] ;  \n- Le même libellé apparaît dans l’article 73‑4 de la loi 90‑11 [Chunk 3 – loi 90‑11, art. 73‑4].\n\nLe salaire mensuel du travailleur étant de **50 000 DA**, la compensation minimale est :\n\n\\[\n6 \\text{ mois} \\times 50 000 \\text{DA} = 300 000 \\text{DA}.\n\\]\n\n**Montant minimal de la compensation :",
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R6",
+      "R10"
+    ],
+    "correct": "partial",
+    "explanation": "Le système identifie correctement le minimum de six mois de salaire et le calcul de 6 × 50 000 = 300 000 DA. Cependant, la réponse est tronquée avant de présenter clairement sa conclusion."
+  },
+  {
+    "case_id": 5,
+    "question": "Un salarié demande le calcul de son congé annuel rémunéré, mais ne précise pas combien de mois il a travaillé pendant la période de référence. Peut-on calculer son nombre exact de jours de congé ?",
+    "gold_answer": "Impossible de calculer le nombre exact de jours sans connaître le nombre de mois travaillés pendant la période de référence.",
+    "system_answer": "Non. Le calcul du congé annuel rémunéré nécessite de connaître le nombre de mois de travail accomplis pendant la période de référence.  \n\n- **Loi 90‑11, art. 41** : « Le congé rémunéré est calculé à raison de deux jours et demi par mois de travail sans que la durée globale ne puisse excéder trente jours calendaires par année de travail. » Cette disposition indique la règle de calcul (2,5 jours / mois, plafond 30 jours), mais elle ne permet pas de déterminer le nombre de jours sans connaître le nombre",
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R6",
+      "R10"
+    ],
+    "correct": "partial",
+    "explanation": "Le système indique correctement que les informations sont insuffisantes pour calculer le nombre exact de jours et rappelle la règle de 2,5 jours par mois. Toutefois, la réponse est tronquée."
+  }
+]
