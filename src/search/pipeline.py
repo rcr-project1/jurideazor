@@ -183,7 +183,7 @@ class LegalRAGPipeline:
             + rules_context
         )
 
-        answer = graph_rag_compare.call_llm(
+        answer, _finish_reason = graph_rag_compare.call_llm(
             messages=messages,
             model=self.model_name,
         )
