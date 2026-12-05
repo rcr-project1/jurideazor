@@ -70,18 +70,18 @@
     "source": "Q10 Rania"
   },
   {
-    "question": "Dans quelles conditions les travailleurs peuvent-ils déclencher une grève ?",
+    "question": "Que doit faire l'inspecteur du travail lorsqu'il constate une violation flagrante de la législation par l'employeur, et de quel délai l'employeur dispose-t-il pour se mettre en conformité ?",
     "lang": "fr",
-    "expected_article": "Art. 24, Art. 27, Art. 28",
-    "expected_law": "loi-90-02",
-    "source": "Q11 new"
+    "expected_article": "Art. 12",
+    "expected_law": "loi-90-03",
+    "source": "Q11 replaced 2026-12-04 (was loi-90-02, not in corpus_index.csv)"
   },
   {
-    "question": "Quels services doivent être maintenus pendant une grève dans les services publics essentiels ?",
+    "question": "Comment est composé le bureau de conciliation et qui en assure la présidence ?",
     "lang": "fr",
-    "expected_article": "Art. 37, Art. 38",
-    "expected_law": "loi-90-02",
-    "source": "Q12 new"
+    "expected_article": "Art. 6",
+    "expected_law": "loi-90-04",
+    "source": "Q12 replaced 2026-12-04 (was loi-90-02, not in corpus_index.csv)"
   },
   {
     "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
@@ -105,11 +105,11 @@
     "source": "Q15 new"
   },
   {
-    "question": "Quelles sont les règles régissant les zones franches en Algérie ?",
+    "question": "Quelles amendes la loi de finances pour 2018 prévoit-elle en cas d'infraction aux règles d'hygiène, de sécurité et de médecine du travail ?",
     "lang": "fr",
-    "expected_article": "Art. 2",
-    "expected_law": "loi-22-15",
-    "source": "Q16 new"
+    "expected_article": "Art. 98",
+    "expected_law": "loi-17-11",
+    "source": "Q16 replaced 2026-12-04 (was loi-22-15, not in corpus_index.csv)"
   },
   {
     "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
@@ -148,11 +148,11 @@
     "source": "Q21 new"
   },
   {
-    "question": "ما هي شروط ممارسة حق الإضراب في الجزائر؟",
+    "question": "هل يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة؟",
     "lang": "ar",
-    "expected_article": "المادة 24, المادة 27, المادة 28",
-    "expected_law": "loi-90-02",
-    "source": "Q22 new"
+    "expected_article": "المادة 19",
+    "expected_law": "loi-90-04",
+    "source": "Q22 replaced 2026-12-04 (was loi-90-02, not in corpus_index.csv)"
   },
   {
     "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
@@ -169,11 +169,11 @@
     "source": "Q24 new"
   },
   {
-    "question": "ما هو القانون الذي ينظم المناطق الحرة في الجزائر؟",
+    "question": "ما المواد التي أضافها الأمر رقم 97-02 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
     "lang": "ar",
-    "expected_article": "المادة 1",
-    "expected_law": "loi-22-15",
-    "source": "Q25 new"
+    "expected_article": "المادة 2, المادة 3, المادة 4",
+    "expected_law": "ordonnance-97-02",
+    "source": "Q25 replaced 2026-12-04 (was loi-22-15, not in corpus_index.csv)"
   },
   {
     "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",

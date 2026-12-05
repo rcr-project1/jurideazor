@@ -4,13 +4,18 @@ Phase 1 — layout cleaning (never letters, never numbers):
   * banner/header lines are dropped only in the FIRST 3 non-empty lines of a
     page (the Arabic running header is often glued with other junk, and a body
     line can legitimately start with "الموافق 11 يناير سنة 1997");
-  * table-of-contents lines (dot leaders) and cover vocabulary are dropped
-    everywhere;
+  * table-of-contents lines (dot leaders ending on a page number) and cover
+    vocabulary are dropped everywhere;
   * Arabic-Indic digits are converted to ASCII (safe, reversible), invisible
     bidi marks removed;
   * digit-only lines are kept (a bare year is content, not a page number);
   * words are NOT joined across lines: Arabic is broken by spaces, not hyphens,
-    so joining would invent words.
+    so joining would invent words;
+  * an article heading written in the middle of a line ("... المقررة المادة 13: ...")
+    is moved to the start of a new line. The OCR model sometimes writes a passage
+    as one paragraph, and the article splitter only sees headings at line start.
+    Only "المادة <number>:" with its colon is moved; a reference such as
+    "في المادة 12 أعلاه" has no colon and is left alone.
 
 Phase 2 — OCR artifact removal (conservative letter-level fixes):
   * spurious trailing hamza (ء) after consonants that never precede a final
@@ -40,12 +45,36 @@ BODY_WORDS = re.compile(r"المادة|ينشر|نشر هذا|نشر في|في �
 ISSUE_BANNER = re.compile(r"^\s*العدد\b")
 YEAR_BANNER = re.compile(r"^\s*السنة\s+(?:ال(?:أولى|اولى|ثانية|ثالثة|رابعة|خامسة|سادسة|سابعة|ثامنة|تاسعة|عاشرة|حادية|عشرون|ثلاثون|عشرين|ثلاثين))")
 DATE_BANNER = re.compile(r"^\s*الموافق\b")
-TOC = re.compile(r"\.{4,}|…{2,}")
+# Table-of-contents line: dot leaders that end on a page number. Dots alone are not
+# enough: amending laws use them for unchanged text ("...... (بدون تغيير حتى)").
+TOC = re.compile(r"(?:\.{4,}|…{2,})\W*\d{1,4}\W*$")
 COVER = re.compile(
     r"^\s*(?:الادارة والتحرير|الأمانة العامة للحكومة|الطبع والاشتراكات|المطبعة الرسمية|الهاتف|بلدان خارج دول|النسخة الاصلية)\b"
 )
 ORPHAN = re.compile(r"^[^\w\u0600-\u06FF]*$")
 DIGITS_ONLY = re.compile(r"^[\d\s.,\-/]+$")
+
+# "المادة 12:" preceded by other text on the same line
+MID_LINE_HEADING = re.compile(r"[ \t]+((?:المادة|المادّة)[ \t]*\d+(?:[ \t]*-[ \t]*\d+)?[ \t]*:)")
+QUOTES_AND_SPACES = " \t\"'”“»«"
+
+
+def move_headings_to_line_start(page_text: str) -> tuple[str, int]:
+    """Start a new line before each article heading found in the middle of a line.
+
+    A heading preceded only by an opening quote ('" المادة 73-1: ...', a quoted new
+    article) already starts its line and is left as it is.
+    """
+    out, moved = [], 0
+    for line in page_text.split("\n"):
+        start = 0
+        for m in MID_LINE_HEADING.finditer(line):
+            if line[start:m.start()].strip(QUOTES_AND_SPACES):
+                out.append(line[start:m.start()])
+                start = m.start(1)
+                moved += 1
+        out.append(line[start:])
+    return "\n".join(out), moved
 
 ARABIC_INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 EXTENDED_INDIC = str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")
@@ -126,6 +155,7 @@ def clean_ar(text: str) -> tuple[str, dict[str, int]]:
         "orphan_dropped": 0,
         "digit_lines_kept": 0,
         "invisible_removed": 0,
+        "headings_moved": 0,
     }
     text, counters["invisible_removed"] = normalize(text)
     before = len(text)
@@ -161,10 +191,13 @@ def clean_ar(text: str) -> tuple[str, dict[str, int]]:
                 counters["digit_lines_kept"] += 1
             kept.append(stripped)
         page_text = "\n".join(kept)
+        page_text, n_moved = move_headings_to_line_start(page_text)
+        counters["headings_moved"] += n_moved
         page_text = re.sub(r"\n{3,}", "\n\n", page_text).strip("\n")
         out_pages.append(page_text)
 
-    cleaned = PAGE_SEP.join(p for p in out_pages if p)
+    # empty pages are kept so that page numbers stay those of the PDF
+    cleaned = PAGE_SEP.join(out_pages)
 
     cleaned, artifact_counts = fix_ocr_artifacts(cleaned)
     counters.update(artifact_counts)
@@ -201,7 +234,8 @@ def main() -> int:
             f"({ratio:.3f}) | têtes {c['header_dropped']}, bandeaux {c['banner_dropped']}, "
             f"sommaire {c['toc_dropped']}, couverture {c['cover_dropped']}, "
             f"ponctuation {c['orphan_dropped']}, lignes chiffres gardées {c['digit_lines_kept']} "
-            f"| hamza {c['hamza_fixed']}, apo {c['apostrophe_fixed']}, latin {c['latin_removed']}"
+            f"| hamza {c['hamza_fixed']}, apo {c['apostrophe_fixed']}, latin {c['latin_removed']}, "
+            f"titres d'article remis en début de ligne {c['headings_moved']}"
         )
 
     report = Path(args.report)

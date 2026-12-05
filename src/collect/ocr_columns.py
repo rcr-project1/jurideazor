@@ -31,8 +31,13 @@ import numpy as np
 import pandas as pd
 import pymupdf
 import pytesseract
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+# Windows install path used by the team; elsewhere pytesseract finds tesseract on PATH
+_WINDOWS_TESSERACT = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+if os.path.exists(_WINDOWS_TESSERACT):
+    pytesseract.pytesseract.tesseract_cmd = _WINDOWS_TESSERACT
 from PIL import Image
+
+from corpus_pages import wanted_pages
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/joradp"
@@ -173,7 +178,9 @@ def out_path(out_root: Path, lang: str, year: int, file: str) -> Path:
     return out_root / lang / str(year) / (Path(file).stem + ".txt")
 
 
-def ocr_file(lang_short: str, year: int, file: str, out_root: Path = OUT_ROOT, force: bool = False):
+def ocr_file(lang_short: str, year: int, file: str, out_root: Path = OUT_ROOT, force: bool = False,
+             only_pages: set[int] | None = None):
+    """OCR one PDF. With only_pages, the other pages are written empty (page numbers stay true)."""
     tesseract_lang = TESSERACT_LANG[lang_short]
     src = RAW / "pdf" / lang_short / str(year) / file
     dst = out_path(out_root, lang_short, year, file)
@@ -191,6 +198,9 @@ def ocr_file(lang_short: str, year: int, file: str, out_root: Path = OUT_ROOT, f
     try:
         with pymupdf.open(src) as doc:
             for i in range(doc.page_count):
+                if only_pages is not None and i + 1 not in only_pages:
+                    pages.append("")
+                    continue
                 try:
                     text, cols, n_lines = ocr_page(render(doc, i), tesseract_lang)
                 except Exception as exc:
@@ -232,6 +242,8 @@ def main() -> int:
     parser.add_argument("--lang", choices=["fr", "ar"], help="only this language")
     parser.add_argument("--test", help="single page, e.g. 1991/F1991068.pdf:7 (1-based)")
     parser.add_argument("--out-root", help="output directory (default: data/raw/joradp/text_v2)")
+    parser.add_argument("--all-pages", action="store_true",
+                        help="OCR every page of every scan (default: only the pages listed in corpus_index.csv)")
     args = parser.parse_args()
     out_root = ROOT / args.out_root if args.out_root else OUT_ROOT
 
@@ -264,11 +276,17 @@ def main() -> int:
     counts: dict[str, int] = {}
     started = time.time()
 
+    corpus = {} if args.all_pages else {lang: wanted_pages(lang) for lang in ("fr", "ar")}
+
     for row in scans.itertuples():
         label = f"{row.lang} {row.year}/{Path(row.file).stem}"
+        only_pages = None if args.all_pages else corpus[row.lang].get(row.file)
+        if not args.all_pages and not only_pages:
+            print(f"{'no-corpus-page':16} {label:22}")   # this issue holds no text of corpus_index.csv
+            continue
         try:
             pages, chars, status, seconds, page_rows = ocr_file(
-                row.lang, row.year, row.file, out_root=out_root, force=args.force
+                row.lang, row.year, row.file, out_root=out_root, force=args.force, only_pages=only_pages
             )
         except Exception as exc:
             pages, chars, status, seconds, page_rows = 0, 0, f"failed: {type(exc).__name__}", 0.0, []
@@ -290,7 +308,13 @@ def main() -> int:
         new.sort_values(keys).to_csv(path, index=False)
 
     upsert(OCR_REPORT, pd.DataFrame(rows), ["lang", "year", "file"])
-    upsert(PAGES_REPORT, pd.DataFrame(page_rows_all), ["lang", "year", "file", "page"])
+    # a file that was read again loses all its old page rows, including pages no longer read
+    pages_new = pd.DataFrame(page_rows_all)
+    if not pages_new.empty and PAGES_REPORT.exists():
+        old = pd.read_csv(PAGES_REPORT)
+        reread = pages_new.set_index(["lang", "year", "file"]).index
+        old[~old.set_index(["lang", "year", "file"]).index.isin(reread)].to_csv(PAGES_REPORT, index=False)
+    upsert(PAGES_REPORT, pages_new, ["lang", "year", "file", "page"])
 
     manifest = []
     for txt in sorted(out_root.rglob("*.txt")):
