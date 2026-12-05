@@ -43,7 +43,9 @@
 - **Hadil BOUKHALFA:** Created `eval/find_conflicts.py` and `eval/verify_relations.py`; generated `eval/relation_conflicts.json` and `eval/relation_verification.json`; reviewed 30 sampled relations (25/30 correct, 83.3%); and prepared `eval/cas_pratiques_gold.json` with five practical cases, including one case documenting the unresolved discrepancy between the official French and Arabic versions of Article 18 of Law 90-11.
 - **Rania Halima BENZERAFA:**
 Developed the legal reasoning engine (`src/search/engine.py`) and integrated it into the RAG pipeline (`src/search/pipeline.py`); implemented unit tests in `tests/test_engine.py`, achieving **5/5 passing tests**; created `eval/test_rules_on_questions.py` to evaluate legal rules on 10 questions and generated `eval/rules_evaluation.json`, with **6/10 answers rated as helpful**; developed `eval/eval_cas_pratiques.py` to evaluate the complete pipeline on five practical legal cases and generated `eval/cas_pratiques_eval.json`, obtaining **1 correct, 2 partially correct, and 2 incorrect answers**; and prepared the experimental notebook `juridazor2.ipynb` to test the legal RAG pipeline, analyze its outputs, and conduct further experiments.
-- **Malak ALIOUAT:**
+- **Malak ALIOUAT:** Extended the RAG vs. GraphRAG evaluation to the 30-question benchmark,. Reworked `src/search/graph_rag_compare.py`, improving graph-context construction and question-scope handling, and updated its unit tests. Ran both RAG and GraphRAG on the 26 in-scope questions; the remaining four out-of-scope questions were annotated by the script without API calls. Manually evaluated the in-scope answer pairs using four evaluation criteria and prepared the comparison table. Also implemented the `get_version(article, date)` function with unit tests and prepared five temporal evaluation cases.
+
+**Main files:** `src/search/graph_rag_compare.py`, `tests/test_graph_rag_compare.py`, `src/search/get_version.py`, `tests/test_get_version.py`, `eval/temporal_cases.json`, `eval/graphrag_results_groq_20261205.json`, `eval/graphrag_evaluation.json`, `data/search/comparison_table.md`, `docs/week4/rapport_semaine4.md`.
 
 ---
 
