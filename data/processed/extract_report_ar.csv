@@ -8,7 +8,8 @@ A1990017.txt,loi-90-11,kept,2,40522
 A1991068.txt,loi-91-28,not_in_corpus_dropped,8,1018
 A1991068.txt,loi-91-29,kept,8,5197
 A1991068.txt,loi-91-30,not_in_corpus_dropped,10,1780
-A1994020.txt,decret-94-03,kept,5,1979
+A1994020.txt,decret-94-03,kept,5,1029
+A1994020.txt,decret-94-04,not_in_corpus_dropped,5,948
 A1996043.txt,ordonnance-96-21,kept_excerpt_no_heading,7,10054
 A1996043.txt,,toc_dropped,10,287
 A1997003.txt,,no_heading_dropped,6,535

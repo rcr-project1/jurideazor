@@ -25,6 +25,9 @@ DROP_LINES lists lines the model wrote about its own task (not page text). They 
 found by comparing each line with the Tesseract reading of the same page, and are
 removed here so the removal is explicit.
 
+FIX_TEXT lists words the model misread, each checked by eye against the PDF page. Only
+these listed strings are replaced, and each must occur exactly once on its page.
+
 Run from the repository root:
     python src/collect/assemble_qwen_ar.py
 """
@@ -50,6 +53,12 @@ DROP_LINES = {
     ("A1988004", 3): ["هذا هو النص المكتوب بشكل حرفي وبدون أي تأثيرات مثل التنسيق أو التعليقات."],
     ("A1988004", 8): ["الحروف العربية المكتوبة في هذا العمود هي:"],
 }
+# (stem, page) -> (misread text, text printed on the PDF page)
+# A1994020 p5: the heading of decree 94-04 was read "مذنوم"; the page prints "مرسوم".
+# Without the fix the extractor does not see decree 94-04 start and adds it to 94-03.
+FIX_TEXT = {
+    ("A1994020", 5): [("مذنوم تشريعي رقم 94 - 04", "مرسوم تشريعي رقم 94 - 04")],
+}
 # pages_qwen_middle/A1988004/p003.txt  or  A1988004_p003.txt
 PAGE_FILE = re.compile(r"(A\d{7})[/_]p(\d{3})\.txt$")
 
@@ -72,6 +81,15 @@ def collect_pages() -> dict[str, dict[int, tuple[str, str]]]:
                 raise ValueError(f"{stem} page {page_no}: expected exactly one line {line[:30]!r}")
             lines.remove(line)
         pages[stem][page_no] = ("\n".join(lines), run)
+
+    for (stem, page_no), fixes in FIX_TEXT.items():
+        text, run = pages[stem][page_no]
+        for misread, printed in fixes:
+            if text.count(misread) != 1:
+                raise ValueError(f"{stem} page {page_no}: expected exactly one {misread!r}")
+            text = text.replace(misread, printed)
+            print(f"{stem} page {page_no}: {misread!r} -> {printed!r}")
+        pages[stem][page_no] = (text, run)
     return pages
 
 
