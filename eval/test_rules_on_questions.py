@@ -95,8 +95,8 @@ def main():
         # Same numbering as question_id in the output file.
         print(f"\nQ{idx}: {q['question'][:80]}...")
 
-        # Retrieve the real Hybrid top-k chunks
-        hybrid_hits = search_q.get("hybrid_top_k", [])
+        # Retrieve the E5 top-k chunks (same retrieval as the pipeline and GraphRAG)
+        hybrid_hits = search_q.get("e5_top_k", [])
         top_chunks = []
         missing_ids = []
 

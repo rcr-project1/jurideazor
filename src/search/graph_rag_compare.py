@@ -1,8 +1,8 @@
 """GraphRAG comparison: RAG-only vs RAG + Knowledge Graph context.
 
 Runs selected questions through two pipelines:
-  1. RAG-only: hybrid search → top-k chunks → LLM
-  2. GraphRAG: hybrid search → top-k chunks + graph context → LLM
+  1. RAG-only: E5 search → top-k chunks → LLM
+  2. GraphRAG: E5 search → top-k chunks + graph context → LLM
 
 Uses pre-computed search results from comparison_results.json (built by
 search_compare.py) so this script does NOT need faiss, sentence_transformers,
@@ -34,6 +34,10 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 CHUNKS_PATH = DATA / "processed" / "chunks.json"
 SEARCH_RESULTS_PATH = DATA / "search" / "comparison_results.json"
+# Retrieval whose top-k results feed the LLM: "e5", "hybrid" or "bm25" (keys of
+# comparison_results.json). Week 5: E5 alone, the best article-level Hit@5 and MRR
+# on the test set (25/26, 0.75) and on the held-out set (9/10, 0.73).
+RETRIEVAL = "e5"
 RELATIONS_PATH = DATA / "processed" / "relations.json"
 VERSIONS_PATH = DATA / "processed" / "article_versions.json"
 QUESTIONS_PATH = ROOT / "eval" / "test_questions.json"
@@ -949,10 +953,10 @@ def run_comparison(
         print(f"Q{qnum} [{lang}]: {question}")
         print(f"  Expected: {expected_law}, {expected_article}")
 
-        # Get top-k chunks from pre-computed hybrid results
-        hybrid_top = detail.get("hybrid_top_k", [])
+        # Get top-k chunks from the pre-computed results of RETRIEVAL
+        retrieved_top = detail.get(f"{RETRIEVAL}_top_k", [])
         top_chunks = []
-        for entry in hybrid_top:
+        for entry in retrieved_top:
             cid = entry["chunk_id"]
             if cid in chunk_map:
                 top_chunks.append(chunk_map[cid])
@@ -966,11 +970,11 @@ def run_comparison(
                     "lang": lang,
                 })
 
-        print(f"  Retrieved {len(top_chunks)} chunks (from comparison_results.json):")
-        for i, entry in enumerate(hybrid_top):
+        print(f"  Retrieved {len(top_chunks)} chunks ({RETRIEVAL}, from comparison_results.json):")
+        for i, entry in enumerate(retrieved_top):
             print(
                 f"    [{i+1}] {entry['chunk_id']}, art. {entry['article']} "
-                f"(rrf={entry.get('rrf_score', 0):.4f})"
+                f"(score={entry.get('score', entry.get('rrf_score', 0)):.4f})"
             )
 
         # Explicit gold labels prevent irrelevant retrieval context from being
@@ -1117,18 +1121,19 @@ def run_comparison(
                     "chunk_id": entry["chunk_id"],
                     "article": entry.get("article", ""),
                 }
-                for entry in hybrid_top
+                for entry in retrieved_top
             ],
-            "hybrid_hit": detail.get("hybrid_hit", None),
-            "hybrid_rank": detail.get("hybrid_rank", None),
+            "retrieval": RETRIEVAL,
+            "retrieval_hit": detail.get(f"{RETRIEVAL}_hit", None),
+            "retrieval_rank": detail.get(f"{RETRIEVAL}_rank", None),
             "retrieved_chunks": [
                 {
                     "chunk_id": e["chunk_id"],
                     "source": e.get("source", ""),
                     "article": e.get("article", ""),
-                    "rrf_score": e.get("rrf_score", 0),
+                    "score": e.get("score", e.get("rrf_score", 0)),
                 }
-                for e in hybrid_top
+                for e in retrieved_top
             ],
             "graph_context": graph_context,
             "rag_prompt_prepared": True,
@@ -1149,10 +1154,13 @@ def print_summary(results: list[dict]) -> None:
 
     for r in results:
         qnum = f"Q{r['question_number']}"
-        hit = "✓" if r["hybrid_hit"] else "✗"
+        # results written before week 5 used the hybrid and its field names
+        hit_value = r.get("retrieval_hit", r.get("hybrid_hit"))
+        rank_value = r.get("retrieval_rank", r.get("hybrid_rank"))
+        hit = "✓" if hit_value else "✗"
         expected = f"{r['expected_law']}, {r['expected_article']}"
 
-        print(f"{qnum} [{r['lang']}] — RAG Hit@3: {hit} (rank {r['hybrid_rank']})")
+        print(f"{qnum} [{r['lang']}] — Recherche {r.get('retrieval', 'hybrid')} (loi) : {hit} (rang {rank_value})")
         print(
             f"  Status: {r.get('status', 'unknown')} "
             f"(RAG: {r.get('rag_status', 'unknown')}; "
