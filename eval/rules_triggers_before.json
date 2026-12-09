@@ -1,0 +1,236 @@
+[
+  {
+    "question_id": 0,
+    "question": "Quelle est la durée légale normale du travail en Algérie ?",
+    "rules_applied": [
+      "R3",
+      "R4",
+      "R1"
+    ],
+    "articles_processed": [
+      "90-11:22",
+      "90-11:42",
+      "90-11:24"
+    ]
+  },
+  {
+    "question_id": 1,
+    "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:31"
+    ]
+  },
+  {
+    "question_id": 2,
+    "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 3,
+    "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 4,
+    "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+    "rules_applied": [
+      "R4",
+      "R6",
+      "R10",
+      "R1"
+    ],
+    "articles_processed": [
+      "90-11:73-1",
+      "90-11:73",
+      "90-11:73-5"
+    ]
+  },
+  {
+    "question_id": 5,
+    "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 6,
+    "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 7,
+    "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R10"
+    ],
+    "articles_processed": [
+      "90-11:12",
+      "90-11:31",
+      "90-11:13"
+    ]
+  },
+  {
+    "question_id": 8,
+    "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R6",
+      "R10"
+    ],
+    "articles_processed": [
+      "90-11:42",
+      "90-11:73-6"
+    ]
+  },
+  {
+    "question_id": 9,
+    "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:31"
+    ]
+  },
+  {
+    "question_id": 10,
+    "question": "Que doit faire l'inspecteur du travail lorsqu'il constate une violation flagrante de la législation par l'employeur, et de quel délai l'employeur dispose-t-il pour se mettre en conformité ?",
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:134"
+    ]
+  },
+  {
+    "question_id": 11,
+    "question": "Comment est composé le bureau de conciliation et qui en assure la présidence ?",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 12,
+    "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 13,
+    "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:64"
+    ]
+  },
+  {
+    "question_id": 14,
+    "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:114",
+      "90-11:115",
+      "90-11:121",
+      "90-11:116"
+    ]
+  },
+  {
+    "question_id": 15,
+    "question": "Quelles amendes la loi de finances pour 2018 prévoit-elle en cas d'infraction aux règles d'hygiène, de sécurité et de médecine du travail ?",
+    "rules_applied": [
+      "R9",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:141",
+      "90-11:147",
+      "90-11:145"
+    ]
+  },
+  {
+    "question_id": 16,
+    "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 17,
+    "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 18,
+    "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+    "rules_applied": [
+      "R3",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:22"
+    ]
+  },
+  {
+    "question_id": 19,
+    "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 20,
+    "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 21,
+    "question": "هل يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 22,
+    "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 23,
+    "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+    "rules_applied": [
+      "R3",
+      "R4"
+    ],
+    "articles_processed": [
+      "90-11:22"
+    ]
+  },
+  {
+    "question_id": 24,
+    "question": "ما المواد التي أضافها الأمر رقم 97-02 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+    "rules_applied": [],
+    "articles_processed": []
+  },
+  {
+    "question_id": 25,
+    "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+    "rules_applied": [],
+    "articles_processed": []
+  }
+]
