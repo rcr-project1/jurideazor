@@ -2,7 +2,15 @@
 """OCR vs transcription manuelle : WER, CER, digit error rate, erreurs numeriques.
 
 Usage:
-    python eval/ocr_quality/ocr_eval.py eval/ocr_quality/pages.csv [sortie.md]
+    python eval/ocr_quality/ocr_eval.py eval/ocr_quality/pages.csv [sortie.md] [--ar-ortho] [--ocr-label TEXT]
+
+--ocr-label TEXT (optional): describes the OCR files in the report header.
+Default: the week 4 Tesseract description.
+
+--ar-ortho (optional, Arabic only): also folds spelling variants that the
+1990 print and a modern OCR write differently (أ إ آ -> ا, ى -> ي, ة -> ه),
+on both the gold and the OCR side. Off by default, so the default numbers
+are unchanged. Digits are not affected.
 
 pages.csv columns:
     doc,page,gold,ocr,lang
@@ -14,6 +22,9 @@ from pathlib import Path
 AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩",
                           "0123456789")
 AR_DIACRITICS = re.compile(r"[ؐ-ًؚ-ٰٟۖ-ۭ]")
+AR_ORTHO = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه"})
+AR_ORTHO_ON = False  # set by --ar-ortho
+OCR_LABEL = "sortie de `text_v2/` (Tesseract avec détection colonne)."  # --ocr-label
 
 
 def norm(t, lang="fr"):
@@ -26,6 +37,8 @@ def norm(t, lang="fr"):
         t = t.translate(AR_DIGITS)
         t = AR_DIACRITICS.sub("", t)
         t = t.replace("ـ", "")
+        if AR_ORTHO_ON:
+            t = t.translate(AR_ORTHO)
     # Hyphenation at line break: "indeter-\nminee" -> "indeterminee"
     t = re.sub(r"(\w)-\s*\n\s*(\w)", r"\1\2", t)
     # Intra-word hyphenation on the same line: "indeter-minee" -> "indeterminee"
@@ -188,14 +201,15 @@ def main(csv_path, out=None):
         "scannées (PDF images).",
         "- **Référence (gold) :** transcription manuelle à partir "
         "de l'image du PDF, fautes d'origine conservées.",
-        "- **OCR comparé :** sortie de `text_v2/` (Tesseract avec détection "
-        "colonne).",
+        "- **OCR comparé :** " + OCR_LABEL,
         "- **Normalisation (identique des deux côtés) :** apostrophes et "
         "tirets unifiés, césures de fin de ligne recollées, "
         "espaces normalisées. Les tirets dans les numéros (90-11, 22-16) "
         "sont **préservés**.",
         "- **Normalisation arabe :** chiffres arabes (٠-٩) "
-        "convertis en 0-9, diacritiques retirés, tatweel retiré.",
+        "convertis en 0-9, diacritiques retirés, tatweel retiré."
+        + (" **Option `--ar-ortho` active :** أ إ آ → ا, ى → ي, ة → ه "
+           "(des deux côtés)." if AR_ORTHO_ON else ""),
         "- **Métriques :**",
         "  - **WER** (Word Error Rate) : mots erronés / mots gold "
         "(tokens `[\\w']+`, erreurs = S+D+I via difflib)",
@@ -230,4 +244,12 @@ def main(csv_path, out=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    args = sys.argv[1:]
+    if "--ar-ortho" in args:
+        args.remove("--ar-ortho")
+        AR_ORTHO_ON = True
+    if "--ocr-label" in args:
+        i = args.index("--ocr-label")
+        OCR_LABEL = args[i + 1]
+        del args[i:i + 2]
+    main(*args)
