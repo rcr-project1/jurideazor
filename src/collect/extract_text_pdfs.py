@@ -26,6 +26,12 @@ from pathlib import Path
 import pandas as pd
 import pymupdf
 
+from corpus_pages import wanted_pages
+
+# Digital PDFs whose embedded Arabic text is scrambled (legacy font encodings): get_text()
+# returns unusable text, so they are read from the page image by notebooks/batch_ocr_qwen_vl.ipynb.
+UNUSABLE_TEXT = {"A2005001.pdf", "A2005002.pdf", "A2010001.pdf", "A2010002.pdf", "A2015040.pdf"}
+
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw/joradp"
 REPORT = ROOT / "data/processed/pdf_report.csv"
@@ -87,7 +93,9 @@ def _extract_ar_page(page) -> str:
 
 
 def extract_file(lang: str, year: int, file: str, *,
-                 out_root: Path = OUT_ROOT, force: bool = False) -> tuple[int, int, str, float]:
+                 out_root: Path = OUT_ROOT, force: bool = False,
+                 only_pages: set[int] | None = None) -> tuple[int, int, str, float]:
+    """Extract one PDF. With only_pages, the other pages are written empty (page numbers stay true)."""
     src = RAW / "pdf" / lang / str(year) / file
     dst = out_root / lang / str(year) / (Path(file).stem + ".txt")
 
@@ -99,13 +107,17 @@ def extract_file(lang: str, year: int, file: str, *,
 
     with pymupdf.open(src) as doc:
         for page in doc:
+            if only_pages is not None and page.number + 1 not in only_pages:
+                pages_text.append("")
+                continue
             if lang == "ar":
                 text = _extract_ar_page(page)
             else:
                 text = page.get_text()
             pages_text.append(text)
 
-    full_text = "\n".join(pages_text)
+    # same page separator as ocr_columns.py: cleaning and extraction split pages on it
+    full_text = "\n\f\n".join(pages_text)
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(full_text, encoding="utf-8")
 
@@ -116,6 +128,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Extract text from text PDFs")
     parser.add_argument("--force", action="store_true", help="re-extract even if .txt exists")
     parser.add_argument("--lang", choices=["fr", "ar"], help="only this language")
+    parser.add_argument("--all-pages", action="store_true",
+                        help="extract every page (default: only the pages listed in corpus_index.csv)")
     args = parser.parse_args()
 
     if not REPORT.exists():
@@ -133,11 +147,20 @@ def main() -> int:
     counts: dict[str, int] = {}
     started = time.time()
 
+    corpus = {} if args.all_pages else {lang: wanted_pages(lang) for lang in ("fr", "ar")}
+
     for row in texts.itertuples():
         label = f"{row.lang} {row.year}/{Path(row.file).stem}"
+        if row.file in UNUSABLE_TEXT:
+            print(f"{'unusable-text':16} {label:22}")   # read from the page image instead (Qwen notebook)
+            continue
+        only_pages = None if args.all_pages else corpus[row.lang].get(row.file)
+        if not args.all_pages and not only_pages:
+            print(f"{'no-corpus-page':16} {label:22}")   # this issue holds no text of corpus_index.csv
+            continue
         try:
             pages, chars, status, seconds = extract_file(
-                row.lang, row.year, row.file, force=args.force
+                row.lang, row.year, row.file, force=args.force, only_pages=only_pages
             )
         except Exception as exc:
             pages, chars, status, seconds = 0, 0, f"failed: {type(exc).__name__}", 0.0

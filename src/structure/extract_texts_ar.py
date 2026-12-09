@@ -4,6 +4,9 @@ Boundaries follow the printed form:
     أمر رقم 97-03 مؤرخ في ...        -> numbered
     مرسوم تنفيذي مؤرخ في 20 رجب ...  -> unnumbered (nominations)
 A chunk without "المادة" is a table of contents / announcement and is dropped.
+A text that is not one of the texts data/corpus_index.csv lists for the issue
+(the end or the start of a neighbouring text on a wanted page) is dropped too,
+status "not_in_corpus_dropped"; --all-texts keeps it.
 
 Arabic numbers in headings are unreliable: the OCR prints "7 9- 02" or reverses
 them ("01-97"). We keep the raw string, flag `num_ok`, and only build a clean id
@@ -26,6 +29,8 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+from extract_texts import corpus_texts  # {issue: [(type word, number)]} from data/corpus_index.csv
 
 # ---------------------------------------------------------------------------
 # OCR noise removal — applied before boundary detection
@@ -218,7 +223,8 @@ def find_texts(text: str, issue_year: str, min_chars: int) -> list[Found]:
                 num_clean=clean,
                 title=clean_title([ln.strip() for ln in body.splitlines() if ln.strip()]),
                 body=body,
-                page=page_of(cleaned, m.start()),
+                # the heading patterns start with \s*, which can reach back over a page break
+                page=page_of(cleaned, m.start() + len(m.group(0)) - len(m.group(0).lstrip())),
                 numbered=raw is not None,
             )
         )
@@ -233,7 +239,10 @@ def find_texts(text: str, issue_year: str, min_chars: int) -> list[Found]:
             skip_next = False
             continue
         has_article = bool(ARTICLE.search(item.body))
-        if not has_article and i + 1 < len(raw_items):
+        # A fragment without a readable number followed by a text with one is not that
+        # text's heading (e.g. a table-of-contents entry above a law): leave both as they are.
+        heading_of_next = not (i + 1 < len(raw_items) and raw_items[i + 1].num_ok and not item.num_ok)
+        if not has_article and i + 1 < len(raw_items) and heading_of_next:
             merged_body = item.body + "\n" + raw_items[i + 1].body
             if ARTICLE.search(merged_body):
                 merged = Found(
@@ -253,13 +262,31 @@ def find_texts(text: str, issue_year: str, min_chars: int) -> list[Found]:
     return out
 
 
+def leading_text(text: str, min_chars: int) -> tuple[str, int] | None:
+    """(body, page) of the articles found before the first heading of the issue.
+
+    When only some pages of a long text are read (a finance law: only the pages
+    of the labour-law articles), its heading is on a page that was not read."""
+    cleaned = strip_ocr_noise(text)
+    marks = _collect_marks(cleaned)
+    body = cleaned[: marks[0].start()] if marks else cleaned
+    if len(body.strip()) < min_chars or not ARTICLE.search(body):
+        return None
+    return body.strip(), page_of(cleaned, len(body) - len(body.lstrip()))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="src", default="data/processed/text_clean/ar")
     ap.add_argument("--out", default="data/processed/texts_ar")
     ap.add_argument("--min-chars", type=int, default=200)
     ap.add_argument("--report", default="data/processed/extract_report_ar.csv")
+    ap.add_argument("--corpus-index", default="data/corpus_index.csv")
+    ap.add_argument("--all-texts", action="store_true",
+                    help="keep every text found, not only the texts of the corpus index")
     args = ap.parse_args()
+    wanted = corpus_texts(Path(args.corpus_index))
+    corpus_only = bool(wanted) and not args.all_texts
 
     src, out = Path(args.src), Path(args.out)
     files = sorted(src.glob("*/*.txt"))
@@ -278,11 +305,31 @@ def main() -> int:
         seq: dict[int, int] = {}
         kept = 0
 
+        excerpt_id = None
+        lead = leading_text(text, args.min_chars)
+        if lead:
+            seen = {(it.kind, it.num_clean) for it in found if it.numbered and it.num_ok}
+            missing = [t for t in wanted.get(f.stem[1:], []) if t not in seen]
+            if len(missing) == 1:
+                kind, num = missing[0]
+                excerpt_id = f"{kind}-{num}"
+                found.insert(0, Found(kind=kind, num_raw=num, num_ok=True, num_clean=num,
+                                      title=f"{kind} {num} (extrait)", body=lead[0], page=lead[1], numbered=True))
+            else:
+                report.append({"issue": f.name, "texte_id": "", "status": "no_heading_dropped",
+                               "page": lead[1], "chars": len(lead[0])})
+
         for it in found:
             if not ARTICLE.search(it.body):
                 stats["toc"] += 1
                 report.append({"issue": f.name, "texte_id": "", "status": "toc_dropped",
                                "page": it.page, "chars": len(it.body)})
+                continue
+            in_corpus = it.numbered and it.num_ok and (it.kind, it.num_clean) in wanted.get(f.stem[1:], [])
+            if corpus_only and not in_corpus:
+                report.append({"issue": f.name,
+                               "texte_id": f"{it.kind}-{it.num_clean}" if it.numbered and it.num_ok else "",
+                               "status": "not_in_corpus_dropped", "page": it.page, "chars": len(it.body)})
                 continue
             if it.numbered and it.num_ok:
                 tid = f"{it.kind}-{it.num_clean}"
@@ -327,7 +374,8 @@ def main() -> int:
                 **record,
                 "path": str(target),
             }
-            report.append({"issue": f.name, "texte_id": tid, "status": "kept",
+            report.append({"issue": f.name, "texte_id": tid,
+                           "status": "kept_excerpt_no_heading" if tid == excerpt_id else "kept",
                            "page": it.page, "chars": len(it.body)})
             kept += 1
 
@@ -345,6 +393,12 @@ def main() -> int:
         w = csv.DictWriter(fh, fieldnames=["issue", "texte_id", "status", "page", "chars"])
         w.writeheader()
         w.writerows(report)
+
+    stale = sorted(p for p in out.glob("*/*.txt") if str(p) not in {r["path"] for r in index.values()})
+    if stale:
+        print(f"\nWARNING: {len(stale)} file(s) under {out} are not in the index (left by an earlier run):")
+        for p in stale:
+            print(f"  {p}")
 
     numbered = sum(1 for r in index.values() if r["numbered"])
     ok = sum(1 for r in index.values() if r["num_ok"])

@@ -82,7 +82,9 @@ COMPOUND_PREFIXES = {
     "bi", "tri", "hyper", "hypo", "macro", "micro", "mini", "tele", "demi",
     "mi", "quasi", "pro", "trans", "extra", "archi", "arriere", "avant",
 }
-LEADERS = re.compile(r"\.{5,}")
+# Table-of-contents line: dot leaders that end on a page number. Dots alone are not
+# enough: amending laws use them for unchanged text ("..... (sans changement jusqu'à)").
+LEADERS = re.compile(r"\.{5,}\W*\d{1,4}\W*$")
 ORPHAN = re.compile(r"^[|:—–\-.,;·/\\_=+*~^<>()\[\]{}\s]*$")
 # word- ⏎ word : the right-hand word is captured so we can decide with evidence
 HYPHEN_BREAK = re.compile(r"(?P<l>[^\W\d_]+)-[ \t]*\n(?P<r>[^\W\d_]+)", re.UNICODE)
@@ -263,7 +265,8 @@ def clean_french(
         page_text = re.sub(r"\n{3,}", "\n\n", page_text).strip("\n")
         out_pages.append(page_text)
 
-    cleaned = PAGE_SEP.join(p for p in out_pages if p)
+    # empty pages are kept so that page numbers stay those of the PDF
+    cleaned = PAGE_SEP.join(out_pages)
     counters["pages_kept"] = len([p for p in out_pages if p])
     counters["chars_before"] = len(text)
     counters["chars_after"] = len(cleaned)
