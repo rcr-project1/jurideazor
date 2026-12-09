@@ -3,7 +3,7 @@ Jurideazor - Executable Legal RAG Pipeline.
 
 Pipeline:
     Question
-      -> Hybrid Search (BM25 + E5)
+      -> E5 search (semantic)
       -> Legal Rules Engine (engine.py)
       -> Groq LLM
       -> Final legal answer
@@ -46,11 +46,9 @@ class LegalRAGPipeline:
     def __init__(
         self,
         top_k: int = 5,
-        retrieval_depth: int = 50,
         model_name: str | None = None,
     ):
         self.top_k = top_k
-        self.retrieval_depth = retrieval_depth
 
         self.model_name = (
             model_name or graph_rag_compare.DEFAULT_MODEL
@@ -63,9 +61,6 @@ class LegalRAGPipeline:
         self.index, self.e5_model = (
             search_compare.load_e5_index()
         )
-
-        print("Loading BM25 index...")
-        self.bm25 = search_compare.load_bm25_index()
 
         print("Checking chunk/index alignment...")
         self.faiss_ids = search_compare.load_ids()
@@ -96,14 +91,13 @@ class LegalRAGPipeline:
         if not question or not question.strip():
             raise ValueError("Question cannot be empty.")
 
-        results = search_compare.search_hybrid(
+        # E5 alone (week 5): best article-level Hit@5 and MRR on the test and
+        # held-out questions; the hybrid with auto_alpha was the weakest (19/26).
+        results = search_compare.search_e5(
             query=question,
             model=self.e5_model,
             index=self.index,
-            bm25=self.bm25,
             k=self.top_k,
-            retrieval_depth=self.retrieval_depth,
-            auto_alpha=True,
         )
 
         retrieved_chunks = []
@@ -200,8 +194,8 @@ class LegalRAGPipeline:
         print("QUESTION:", question)
         print("=" * 60)
 
-        # STEP 1: Hybrid Search
-        print("\n[1/4] Hybrid Search...")
+        # STEP 1: E5 search
+        print("\n[1/4] E5 search...")
         retrieved_chunks = self.retrieve(question)
 
         print(

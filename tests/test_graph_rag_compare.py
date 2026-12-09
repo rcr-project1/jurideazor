@@ -155,7 +155,7 @@ def test_question_specific_articles_filter_graph_context_and_versions():
     def context_for(index):
         chunks = [
             chunk_map[entry["chunk_id"]]
-            for entry in details[index]["hybrid_top_k"]
+            for entry in details[index][f"{graph.RETRIEVAL}_top_k"]
             if entry["chunk_id"] in chunk_map
         ]
         return graph.build_graph_context(
@@ -655,7 +655,7 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
         for index in range(30)
     ]
     details = [
-        {"question": question["question"], "hybrid_top_k": []}
+        {"question": question["question"], f"{graph.RETRIEVAL}_top_k": []}
         for question in questions
     ]
     monkeypatch.setattr(graph, "load_questions", lambda: questions)

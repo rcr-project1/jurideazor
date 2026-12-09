@@ -480,7 +480,7 @@ def main() -> None:
     parser.add_argument("--alpha", type=float, default=0.5,
                         help="BM25 weight in hybrid RRF (default 0.5)")
     parser.add_argument("--auto-alpha", action="store_true",
-                        help="auto-tune alpha by query language (fr=0.7, ar=0.3) "
+                        help="auto-tune alpha by query language (fr=0.7, ar=0.8) "
                              "+ cross-language legal-ref boost")
     args = parser.parse_args()
 

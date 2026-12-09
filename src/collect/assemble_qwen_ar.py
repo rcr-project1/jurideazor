@@ -58,6 +58,9 @@ DROP_LINES = {
 # Without the fix the extractor does not see decree 94-04 start and adds it to 94-03.
 FIX_TEXT = {
     ("A1994020", 5): [("مذنوم تشريعي رقم 94 - 04", "مرسوم تشريعي رقم 94 - 04")],
+    # loi 91-29, art. 3: the print reads "تتمم ... بالمواد" (checked on the page image)
+    ("A1991068", 9): [("المادة 3: تتضمن المادة 73", "المادة 3: تتمم المادة 73"),
+                      ("أعلاه بالموارد 73 - 1", "أعلاه بالمواد 73 - 1")],
 }
 # pages_qwen_middle/A1988004/p003.txt  or  A1988004_p003.txt
 PAGE_FILE = re.compile(r"(A\d{7})[/_]p(\d{3})\.txt$")
