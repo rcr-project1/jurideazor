@@ -43,8 +43,9 @@ FR_ARTICLE_THEN_LAW = re.compile(
     re.IGNORECASE,
 )
 
+# Arabic article words: المادة (one), المادتين (two, e.g. 15-01 art. 54), المواد (several).
 AR_ARTICLE_THEN_LAW = re.compile(
-    rf"(?:المادة|المواد)\s+"
+    rf"(?:المادة|المادتين|المواد)\s+"
     rf"(?P<articles>{ARTICLE_LIST})"
     rf"[^؛;.!:()]{{0,120}}?"
     rf"(?:من|في)\s*{AR_LAW}\s*"
@@ -64,7 +65,7 @@ FR_LAW_THEN_ARTICLE = re.compile(
 AR_LAW_THEN_ARTICLE = re.compile(
     rf"{AR_LAW}\s*(?:رقم\s*)?(?P<law>{LAW_NUMBER})"
     rf"[^؛;.!:()]{{0,120}}?"
-    rf"(?:المادة|المواد)\s+(?P<articles>{ARTICLE_LIST})"
+    rf"(?:المادة|المادتين|المواد)\s+(?P<articles>{ARTICLE_LIST})"
 )
 
 
