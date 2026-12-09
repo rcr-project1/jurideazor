@@ -1,4 +1,3 @@
-import csv
 import json
 import re
 from pathlib import Path
@@ -8,7 +7,6 @@ ROOT = Path(__file__).resolve().parents[2]
 ARTICLES_PATH = ROOT / "data" / "processed" / "articles_all.json"
 OUTPUT_PATH = ROOT / "data" / "processed" / "relations.json"
 INDEX_PATH = ROOT / "data" / "corpus_index.csv"
-GOLD_PATH = ROOT / "eval" / "relation_gold.csv"
 
 # Accept article numbers such as 73, 73-1, 87 bis, and lists such as 22, 23.
 ARTICLE_NUMBER = r"\d+(?:\s*(?:-\s*\d+|bis(?:\s+\d+)?|ter|quater|quinquies|sexies))?"
@@ -239,121 +237,6 @@ def extract_relations(articles):
 
     return relations
 
-def normalize_article(value):
-    value = normalize_digits(str(value)).strip().lower()
-    value = value.replace("–", "-")
-    return re.sub(r"\s+", " ", value)
-
-
-def article_values(value, expected_articles):
-    value = normalize_digits(str(value))
-    value = value.replace("،", ",").replace("و", ",")
-    parts = re.split(
-        r"\s*(?:,|;|\bet\b|\band\b)\s*",
-        value,
-        flags=re.IGNORECASE,
-    )
-
-    result = set()
-
-    for part in parts:
-        article = normalize_article(part)
-        if not article:
-            continue
-
-        # Keep exact numbers such as "73-1" and "56 bis 1".
-        if article in expected_articles:
-            result.add(article)
-            continue
-
-        # Expand ranges such as "22 à 26" when the reference lists
-        # each article separately.
-        match = re.fullmatch(
-            r"(\d{1,3})\s*(?:à|to|-)\s*(\d{1,3})",
-            article,
-        )
-        if match:
-            start, end = map(int, match.groups())
-            if start <= end and end - start <= 100:
-                result.update(
-                    str(number)
-                    for number in range(start, end + 1)
-                    if str(number) in expected_articles
-                )
-                continue
-
-        result.add(article)
-
-    return result
-
-
-def evaluate_relations(extracted):
-    with GOLD_PATH.open(encoding="utf-8", newline="") as file:
-        gold_rows = list(csv.DictReader(file))
-
-    expected = set()
-    expected_articles_by_pair = {}
-    scored_pairs = set()
-
-    for row in gold_rows:
-        source_law = normalize_law_number(row["source_law"])
-        target_law = normalize_law_number(row["target_law"])
-        relation = row["relation"].strip()
-        pair = (source_law, target_law)
-
-        articles = [
-            normalize_article(article)
-            for article in row["target_articles"].split(";")
-            if article.strip()
-        ]
-
-        scored_pairs.add(pair)
-        expected_articles_by_pair.setdefault(pair, set()).update(articles)
-
-        for article in articles:
-            expected.add((source_law, relation, target_law, article))
-
-    found = set()
-
-    for item in extracted:
-        source_law = normalize_law_number(item.get("source_law", ""))
-        target_law = normalize_law_number(item.get("target_law", ""))
-        pair = (source_law, target_law)
-
-        if pair not in scored_pairs:
-            continue
-
-        articles = article_values(
-            item.get("target_articles", ""),
-            expected_articles_by_pair[pair],
-        )
-
-        for article in articles:
-            found.add((
-                source_law,
-                item.get("relation", "").strip(),
-                target_law,
-                article,
-            ))
-
-    correct = expected & found
-    precision = len(correct) / len(found) if found else 0
-    recall = len(correct) / len(expected) if expected else 0
-
-    print(f"Reference relations: {len(expected)}")
-    print(f"Extracted relations scored: {len(found)}")
-    print(f"Correct matches: {len(correct)}")
-    print(f"Precision: {precision:.1%}")
-    print(f"Recall: {recall:.1%}")
-
-    print("\nMissed reference relations:")
-    for relation in sorted(expected - found):
-        print(" ", relation)
-
-    print("\nExtracted relations not in the reference:")
-    for relation in sorted(found - expected):
-        print(" ", relation)
-
 def main():
     if not ARTICLES_PATH.exists():
         raise FileNotFoundError(f"Input file not found: {ARTICLES_PATH}")
@@ -372,7 +255,6 @@ def main():
     print(f"Articles read: {len(articles)}")
     print(f"Relations found: {len(relations)}")
     print(f"Generated: {OUTPUT_PATH.relative_to(ROOT)}")
-    evaluate_relations(relations)
 
 
 if __name__ == "__main__":
