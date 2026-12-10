@@ -1739,7 +1739,144 @@ def build_enriched_context(
 
     return "\n".join(sections)
 
+# ============================================================
+# 12b. VERSIONS ET CONFLITS (semaine 5)
+# ============================================================
 
+def load_divergences(path=DIVERGENCES_PATH):
+    """Load AR/FR divergences. Return an empty list if unavailable."""
+    return load_json(path) if Path(path).exists() else []
+
+
+def summarize_versions_conflicts(
+    question,
+    notes,
+    article_versions,
+    divergences=None,
+):
+    """
+    Build a structured summary of versions and conflicts.
+    Does not modify any rule.
+    """
+    divergences = divergences or []
+    year = extract_year(question)
+
+    # 1. Collect every article seen by the engine.
+    seen = []
+    for note in notes:
+        d = note.get("details") or {}
+        law = d.get("law")
+        art = d.get("article") or d.get("parent_article")
+
+        if law and art:
+            key = (normalize_law(law), normalize_article(art))
+            if key not in seen:
+                seen.append(key)
+
+    summary = []
+
+    for law, art in seen:
+        data = get_article_data(
+            {"law": law, "article": art},
+            article_versions,
+        )
+        versions = get_versions(data)
+
+        entry = {
+            "law": law,
+            "article": art,
+            "version": None,
+            "date": None,
+            "source": None,
+            "status": "no_history",
+            "rule": None,
+            "conflict": None,
+        }
+
+        if versions:
+            chosen = versions[-1]
+
+            if year:
+                dated = [
+                    v for v in versions
+                    if version_date(v)[0]
+                    and version_date(v)[0].year <= year
+                ]
+                chosen = dated[-1] if dated else None
+
+            entry["status"] = get_article_status(data) or "unknown"
+            entry["rule"] = (
+                "R9" if year
+                else ("R1" if len(versions) > 1 else None)
+            )
+
+            if chosen:
+                d, _ = version_date(chosen)
+                entry.update(
+                    version=version_label_of(chosen),
+                    date=d.isoformat() if d else None,
+                    source=chosen.get("source"),
+                )
+
+            if entry["status"] in REPEALED_STATUSES:
+                entry["conflict"] = "repealed"
+                entry["rule"] = "R3"
+
+        # 2. AR/FR divergence (R12).
+        for divergence in divergences:
+            if (
+                normalize_law(divergence.get("law")) == law
+                and normalize_article(divergence.get("article")) == art
+            ):
+                entry["conflict"] = "divergence_ar_fr"
+                entry["rule"] = "R12"
+                entry["values"] = {
+                    "ar": divergence.get("value_ar"),
+                    "fr": divergence.get("value_fr"),
+                }
+                entry["reference_edition"] = divergence.get(
+                    "reference_edition"
+                )
+
+        summary.append(entry)
+
+    return summary
+
+
+def collect_rule_refs(notes):
+    """Collect unique (law, article) references from rule details."""
+    refs = []
+
+    for note in notes:
+        d = note.get("details") or {}
+        law = d.get("law")
+
+        if not law:
+            continue
+
+        arts = [
+            d.get("article"),
+            d.get("parent_article"),
+            d.get("parent"),
+        ]
+
+        arts += d.get("children") or []
+        arts += [
+            c.get("article")
+            for c in d.get("structural_children") or []
+            if isinstance(c, dict)
+        ]
+
+        for article in arts:
+            if article:
+                ref = [
+                    normalize_law(law),
+                    normalize_article(article),
+                ]
+                if ref not in refs:
+                    refs.append(ref)
+
+    return refs
 # ============================================================
 # 12. MAIN API
 # ============================================================
@@ -2002,6 +2139,10 @@ def apply_rules(
         "enriched_context": enriched_context,
         "context": enriched_context,
         "rules_config_loaded": bool(rules_config),
+        "versions_conflicts": summarize_versions_conflicts(
+            question, results, article_versions, load_divergences()
+        ),
+        "rule_refs": collect_rule_refs(results),
     }
 
 
