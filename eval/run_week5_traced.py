@@ -8,6 +8,8 @@ eval/week5_traces.json. The summary contains only the metrics of the guide
 Usage (from the project root):
     python eval/run_week5_traced.py                    # the real run (30 Groq calls)
     python eval/run_week5_traced.py --no-llm --limit 3 --out /tmp/dry.json
+    python eval/run_week5_traced.py --cache only       # offline replay, no API
+    python eval/run_week5_traced.py --overwrite        # replace the existing output
 """
 import argparse
 import contextlib
@@ -23,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from src.search import answer_format                            # noqa: E402
 from src.search.graph_rag_compare import OUT_OF_SCOPE_SENTINEL   # noqa: E402
 from src.search.pipeline import LegalRAGPipeline                  # noqa: E402
 
@@ -118,6 +121,59 @@ def summarize(entries: list[dict], generate: bool) -> dict:
                                         "denominator": len(out_of_scope),
                                         "measured": generate}
 
+    # A wrongly refused in-scope question is a failure: keep it in the
+    # denominator instead of letting it shrink and flatter the format metrics.
+    wrong_refusals = sum(
+        1 for e in in_scope
+        if (e.get("answer") or "").strip() == OUT_OF_SCOPE_SENTINEL
+    )
+    summary["in_scope_wrong_refusals"] = {"count": wrong_refusals,
+                                          "denominator": len(in_scope),
+                                          "measured": generate}
+
+    # Week 6: the imposed (a)-(d) format, on every in-scope question
+    # (26 of the 30 test questions in the normal case).
+    denominator = len(in_scope)
+
+    if generate:
+        in_abcd = sum(1 for e in in_scope
+                      if (e.get("sections") or {}).get("complete") is True)
+        levels = Counter((e.get("sections") or {}).get("confidence_level")
+                         for e in in_scope)
+        with_citation_in_c = sum(
+            1 for e in in_scope
+            if ((e.get("sections") or {}).get("citations") or "").strip()
+        )
+
+        summary["answers_in_abcd_format"] = {"count": in_abcd,
+                                             "denominator": denominator}
+        summary["confidence_levels"] = {
+            level: levels.get(level, 0)
+            for level in ("elevee", "moyenne", "faible")
+        }
+        summary["confidence_levels"]["missing"] = sum(
+            1 for e in in_scope
+            if (e.get("sections") or {}).get("confidence_level")
+            not in ("elevee", "moyenne", "faible")
+        )
+        summary["confidence_levels"]["denominator"] = denominator
+        summary["answers_with_citation_in_c"] = {
+            "count": with_citation_in_c,
+            "denominator": denominator,
+        }
+    else:
+        note = "no LLM answer: nothing to check (--no-llm)"
+        summary["answers_in_abcd_format"] = {"count": None,
+                                             "denominator": denominator,
+                                             "measured": False, "note": note}
+        summary["confidence_levels"] = {"elevee": None, "moyenne": None,
+                                        "faible": None, "missing": None,
+                                        "denominator": denominator,
+                                        "measured": False, "note": note}
+        summary["answers_with_citation_in_c"] = {"count": None,
+                                                 "denominator": denominator,
+                                                 "measured": False, "note": note}
+
     complete = sum(1 for e in entries if is_complete(e))
     summary["complete_traces"] = {
         "count": complete,
@@ -156,32 +212,92 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
                         help="run_traced(generate=False): no Groq call, no answer")
     parser.add_argument("--limit", type=int, default=None,
                         help="only the first N questions (dry checks)")
+    parser.add_argument("--cache", choices=("use", "refresh", "only"),
+                        default="use",
+                        help="LLM cache mode: use (default), refresh or only "
+                             "(offline replay, no API)")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="replace an existing --out file (default: refuse)")
     parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     return parser.parse_args(argv)
+
+
+def _ratio(metric: dict) -> str:
+    """count/denominator, or "non mesuré" when the run could not measure it."""
+    if metric.get("measured") is False or metric.get("count") is None:
+        return "non mesuré"
+    return f"{metric['count']}/{metric['denominator']}"
+
+
+def markdown_table(summary: dict, run_meta: dict) -> str:
+    """Short Markdown version of the summary: one line per metric, count/denominator."""
+    lines = [
+        f"# Résultats — {run_meta['date']}",
+        "",
+        f"{run_meta['questions']} questions, cache `{run_meta['cache_mode']}`, "
+        f"prompt `{run_meta['prompt_version']}`.",
+        "",
+        "| Métrique | Valeur |",
+        "|---|---|",
+    ]
+
+    rows = (
+        ("Réponses dans le périmètre", "in_scope_answers"),
+        ("Réponses hors périmètre", "out_of_scope_answers"),
+        ("Erreurs", "errors"),
+        ("Réponses avec citation", "answers_with_citation"),
+        ("Références au format fixe", "answers_with_fixed_format"),
+        ("Format (a)-(d) complet", "answers_in_abcd_format"),
+        ("Citation en (c)", "answers_with_citation_in_c"),
+        ("Refus hors périmètre", "out_of_scope_refusals"),
+        ("Refus à tort (dans le périmètre)", "in_scope_wrong_refusals"),
+        ("Traces complètes", "complete_traces"),
+        ("Réponses coupées", "answers_cut_off"),
+    )
+    for label, key in rows:
+        metric = summary.get(key)
+        if isinstance(metric, dict):
+            lines.append(f"| {label} | {_ratio(metric)} |")
+
+    confidence = summary.get("confidence_levels") or {}
+    if confidence.get("measured") is False:
+        lines.append("| Confiance (élevée/moyenne/faible/absente) | non mesuré |")
+    else:
+        denominator = confidence.get("denominator", 0)
+        for label, key in (("élevée", "elevee"), ("moyenne", "moyenne"),
+                           ("faible", "faible"), ("absente", "missing")):
+            lines.append(f"| Confiance {label} | "
+                         f"{confidence.get(key, 0)}/{denominator} |")
+
+    lines.append(f"| Appels API | {run_meta['api_calls']} |")
+    lines.append(f"| Hits de cache | {run_meta['cache_hits']} |")
+    return "\n".join(lines) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     generate = not args.no_llm
 
-    if args.out.exists():
+    if args.out.exists() and not args.overwrite:
         print(f"Refusing to overwrite {args.out}. "
-              "Move it away or give another --out path.", file=sys.stderr)
+              "Move it away, give another --out path, or pass --overwrite.",
+              file=sys.stderr)
         return 1
 
     questions = json.loads(args.questions.read_text(encoding="utf-8"))
     if args.limit is not None:
         questions = questions[:args.limit]
 
-    print(f"{len(questions)} questions | generate={generate} | out={args.out}",
+    print(f"{len(questions)} questions | generate={generate} | "
+          f"cache={args.cache} | out={args.out}",
           file=sys.stderr, flush=True)
 
     # LegalRAGPipeline prints its loading steps; keep stdout for the summary.
     loading = io.StringIO()
     try:
         with contextlib.redirect_stdout(loading):
-            pipeline = LegalRAGPipeline()
+            pipeline = LegalRAGPipeline(cache_mode=args.cache)
     except Exception as error:
         print(loading.getvalue(), file=sys.stderr)
         print(f"Pipeline initialization failed: {error}", file=sys.stderr)
@@ -224,14 +340,24 @@ def main(argv: list[str] | None = None) -> int:
             "answer": result["answer"],
             "finish_reason": result["finish_reason"],
             "verification_warning": result["verification_warning"],
+            "sections": result.get("sections"),
             "checker": trace.get("checker") or {},
             "trace": trace,
         })
+
+    cache_stats = {}
+    stats = getattr(getattr(pipeline, "llm_cache", None), "stats", None)
+    if callable(stats):
+        cache_stats = stats()
 
     run_meta = {
         "date": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "generate": generate,
         "model": pipeline.model_name,
+        "prompt_version": answer_format.PROMPT_VERSION,
+        "cache_mode": args.cache,
+        "api_calls": cache_stats.get("api_calls", 0),
+        "cache_hits": cache_stats.get("hits", 0),
         "questions_file": str(args.questions),
         "questions": len(entries),
         "limit": args.limit,
@@ -251,8 +377,12 @@ def main(argv: list[str] | None = None) -> int:
     write_payload(args.out, {"run": run_meta, "summary": summary,
                              "traces": entries})
 
+    md_path = args.out.with_suffix(".md")
+    md_path.write_text(markdown_table(summary, run_meta), encoding="utf-8")
+
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
-    print(f"\nSaved {len(entries)} traces to {args.out}", file=sys.stderr, flush=True)
+    print(f"\nSaved {len(entries)} traces to {args.out} "
+          f"and the table to {md_path}", file=sys.stderr, flush=True)
     return 0
 
 
