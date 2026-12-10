@@ -434,12 +434,12 @@ def _deduplicate_relations(
     return deduplicated
 
 
-def build_graph_context(
+def build_graph_context_with_trace(
     question: str,
     top_chunks: list[dict],
     relations: list[dict],
     versions: list[dict],
-) -> str:
+) -> dict:
     """Build focused graph context using law/article anchors and two hops."""
     q_laws = set(extract_law_numbers_from_text(question))
     q_articles = set(extract_article_numbers_from_text(question))
@@ -653,10 +653,68 @@ def build_graph_context(
             if evidence:
                 lines.append(f"  Preuve : {evidence[:240]}")
 
-    if not lines:
-        return "(aucun contexte de graphe trouvé pour cette question)"
+    text = (
+        "\n".join(lines)
+        if lines
+        else "(aucun contexte de graphe trouvé pour cette question)"
+    )
 
-    return "\n".join(lines)
+    anchor_trace = [
+        {"law": law, "article": article}
+        for law, article in sorted(hop0_anchors)
+    ]
+    relation_trace = []
+    for hop, selected_relations in (
+        (1, hop1_relations),
+        (2, hop2_relations),
+    ):
+        for relation in selected_relations:
+            relation_trace.append({
+                "source_law": relation.get("source_law") or "?",
+                "source_article": relation.get("source_article") or "?",
+                "relation": relation.get("relation") or "?",
+                "target_law": relation.get("target_law") or "?",
+                "target_articles": relation.get("target_articles") or "?",
+                "evidence": str(relation.get("evidence", "")).strip(),
+                "hop": hop,
+            })
+
+    versions_used = [dict(version) for version in relevant_versions]
+    for divergence in load_divergences():
+        law = str(divergence.get("law", "")).strip()
+        article = _normalize_article_number(
+            divergence.get("article", "")
+        )
+        if any(
+            anchor_law == law
+            and _article_reference_matches(anchor_article, article)
+            for anchor_law, anchor_article in hop0_anchors
+        ) and divergence_warning:
+            divergence_trace = dict(divergence)
+            divergence_trace["divergence_ar_fr"] = "true"
+            versions_used.append(divergence_trace)
+
+    return {
+        "text": text,
+        "anchors": anchor_trace,
+        "relations_used": relation_trace,
+        "versions_used": versions_used,
+    }
+
+
+def build_graph_context(
+    question: str,
+    top_chunks: list[dict],
+    relations: list[dict],
+    versions: list[dict],
+) -> str:
+    """Compatibility wrapper returning the formatted graph context text."""
+    return build_graph_context_with_trace(
+        question,
+        top_chunks,
+        relations,
+        versions,
+    )["text"]
 
 
 # ---------------------------------------------------------------------------
@@ -1067,13 +1125,22 @@ def run_comparison(
         # Explicit gold labels prevent irrelevant retrieval context from being
         # presented for the benchmark's known out-of-scope questions.
         out_of_scope = expected_law == OUT_OF_SCOPE_SENTINEL
-        graph_context = (
-            "(question annotée hors périmètre; contexte juridique ignoré)"
-            if out_of_scope
-            else build_graph_context(question, top_chunks, relations, versions)
-        )
         if out_of_scope:
+            graph_context = (
+                "(question annotée hors périmètre; "
+                "contexte juridique ignoré)"
+            )
+            graph_relations_used = []
             print("  Scope: hors périmètre (question explicitement annotée)")
+        else:
+            graph_trace = build_graph_context_with_trace(
+                question,
+                top_chunks,
+                relations,
+                versions,
+            )
+            graph_context = graph_trace["text"]
+            graph_relations_used = graph_trace["relations_used"]
         ctx_lines = graph_context.split("\n")
         print(f"\n  Graph context ({len(graph_context)} chars):")
         for line in ctx_lines[:20]:
@@ -1269,6 +1336,7 @@ def run_comparison(
                 for e in retrieved_top
             ],
             "graph_context": graph_context,
+            "graph_relations_used": graph_relations_used,
             "rag_prompt_prepared": True,
             "graphrag_prompt_prepared": True,
             "rules_graphrag_prompt_prepared": True,
