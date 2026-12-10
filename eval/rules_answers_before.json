@@ -321,7 +321,7 @@
     "answer_with_rules": "Les sources disponibles ne contiennent pas d’information suffisante sur les amendes prévues par la loi de finances pour 2018 en cas d’infraction aux règles d’hygiène, de sécurité et de médecine du travail.",
     "finish_reason_with_rules": "stop",
     "judgment": "identical",
-    "explanation": "Les deux réponses reconnaissent que les passages récupérés ne contiennent pas les montants des amendes demandées et évitent de fournir une information non étayée."
+    "explanation": "Les deux reponses sont fausses de la meme facon : elles affirment que les passages ne contiennent pas les montants, alors que le passage 1 (loi 17-11, art. 98) les donne (10.000 a 20.000 DA ; 40.000 a 50.000 DA en cas de recidive). Cause : generation, le modele ne relie pas « loi de finances pour 2018 » a la loi 17-11."
   },
   {
     "question_id": 16,
@@ -431,7 +431,7 @@
     "finish_reason_without_rules": "stop",
     "answer_with_rules": "نعم، يجب عرض كل خلاف فردي خاص بالعمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة.  \n\n- **المادة 19 من القانون 90‑04** تنص على أن «يجب أن يكون كل خلاف فردى خاص بالعمل موضوع محاولة للصلح أمام مكتب المصالحة قبل مباشرة إلى دعوى قضائية».  \n- كما تُكمل **المادة 36 من القانون 90‑04** القول بأنه «في حالة عدم المصالحة، يرفع الطرف الذي له مصلحة دعوى أمام المحكمة الفاصلة في المسائل الاجتماعية».  \n\nإذن، لا يجوز اللجوء إلى المحكمة إلا بعد محاولة المصالحة أولاً (مع استثناءات محدودة مثل حالة وجود المدعى عليه خارج التراب الوطني أو حالة الإفلاس أو تسوية قضائية من قبل صاحب العمل، وكذلك استثناء الخلافات التي يختص بها الموظفون والاعوان الخاضعون للقانون الأساسي للمؤسسات والادارات العمومية).",
     "finish_reason_with_rules": "stop",
-     "judgment": "identical",
+    "judgment": "identical",
     "explanation": "Les deux réponses confirment l'obligation de tenter une conciliation devant le bureau de conciliation avant de saisir le tribunal, conformément à l'article 19 de la loi 90-04. Elles mentionnent également les principales exceptions et la possibilité de saisir le tribunal en cas d'échec de la conciliation."
   },
   {
@@ -449,7 +449,7 @@
     "finish_reason_without_rules": "stop",
     "answer_with_rules": "الحقوق الأساسية للعامل **في إطار علاقة العمل** تُحدد في **المادة 6 من القانون 90‑11** كما يلي :\n\n- التشغيل الفعلي.  \n- احترام السلامة البدنية والمعنوية وكرامته.  \n- الحماية من أي تمييز في شغل منصب عمل غير المنصب القائم على أهليته واستحقاقه.  \n- التكوين المهني والترقية في العمل.  \n- الدفع المنتظم للأجر المستحق.  \n- الخدمات الاجتماعية.  \n- كل المنافع المرتبطة بعدد العمل ارتباطاً نوعياً.  \n\n**المصدر:** loi 90‑11, article 6.",
     "finish_reason_with_rules": "stop",
-     "judgment": "degraded",
+    "judgment": "degraded",
     "explanation": "La réponse sans règles présente les droits mentionnés aux articles 5 et 6 de la loi 90-11. La réponse avec règles se limite à l'article 6 et omet plusieurs droits pertinents mentionnés à l'article 5, notamment le droit syndical, la négociation collective, la sécurité sociale, la retraite et le droit de grève. Elle est donc moins complète."
   },
   {
@@ -470,7 +470,7 @@
     "finish_reason_without_rules": "stop",
     "answer_with_rules": "مدة العمل القانونية الأسبوعية في الجزائر هي **أربعون (40) ساعة** تُوزَّع على **خمسة أيام عمل على الأقل**، وذلك وفقًا لـ **المادة 2 من الأمر رقم 97‑03**. [loi 97‑03, article 2]",
     "finish_reason_with_rules": "stop",
-     "judgment": "improved",
+    "judgment": "improved",
     "explanation": "Sans règles, le système présente simultanément les durées de 44 heures et de 40 heures sans résoudre leur contradiction. Avec les règles, il identifie l'abrogation de l'article 22 de la loi 90-11 par l'ordonnance 97-03 et retient correctement la durée légale de 40 heures par semaine."
   },
   {
