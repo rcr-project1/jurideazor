@@ -39,8 +39,8 @@ def test_load_versions_preserves_real_entries():
     versions = load_versions()
     articles = {entry["article"] for entry in versions}
 
-    assert len(versions) == 76
-    assert sum(len(entry["versions"]) for entry in versions) == 132
+    assert len(versions) == 79
+    assert sum(len(entry["versions"]) for entry in versions) == 138
     assert "73" in articles
     assert "73-4" in articles
 

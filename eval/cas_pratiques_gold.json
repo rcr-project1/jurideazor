@@ -42,14 +42,16 @@
     "Art. 18 de la loi 90-11"
   ],
   "steps": [
-    "1. La version française de l’article 18 indique un plafond général de dix (10) mois.",
-    "2. La version arabe officielle indique six (06) mois pour un poste qui n’est pas de haute qualification.",
-    "3. Les deux versions officielles divergent ; cet échantillon ne permet donc pas de fixer une réponse juridique unique sans vérification ou interprétation faisant autorité."
-  ],
-  "answer": "La réponse est indéterminée dans cet échantillon en raison d’une divergence entre les versions officielles : dix (10) mois dans le texte français et six (06) mois dans le texte arabe. Il faut signaler cette divergence et demander une vérification juridique faisant autorité.",
-  "source": "Art. 18 de la loi 90-11, JORADP n° 17 de 1990 : https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf ; consulter aussi la version arabe officielle du même numéro."
-  },
-  {
+  "1. Édition arabe (langue officielle du JORADP), JO n° 17 de 1990, p. 564 : six (06) mois.",
+  "2. Édition française, même numéro, p. 490 : dix (10) mois.",
+  "3. Les deux éditions concordent sur douze (12) mois pour les postes de haute qualification.",
+  "4. Écart constaté entre les deux éditions : le système répond selon l'édition arabe, cite les deux valeurs et indique une confiance réduite ; il ne choisit pas en silence."
+],
+"answer": "Selon l'édition arabe du JORADP (langue officielle), la période d'essai ne peut excéder six (06) mois, et peut être portée à douze (12) mois pour les postes de haute qualification. Attention : écart constaté avec l'édition française, qui indique dix (10) mois (JO n° 17 de 1990 : p. 564 en arabe, p. 490 en français). Confiance réduite.",
+"source": "Art. 18 de la loi 90-11, JORADP n° 17 du 25 avril 1990 : p. 564 (édition arabe, https://www.joradp.dz/FTP/Jo-Arabe/1990/A1990017.pdf) et p. 490 (édition française, https://www.joradp.dz/FTP/Jo-Francais/1990/F1990017.pdf)."
+ 
+},
+{
     "id": 4,
     "question": "Le tribunal constate qu’un licenciement viole l’article 73. La réintégration est refusée par l’une des parties. Le salaire mensuel du travailleur est de 50 000 DA. Quel est le montant minimal de la compensation prévue par l’article 73-4 ?",
     "type": "calculation",

@@ -53,7 +53,7 @@ Developed the legal reasoning engine (`src/search/engine.py`) and integrated it 
 **Focus:** Handle versions/conflicts, show the trace, build the web interface (Streamlit).
 
 - **Nouha HAROUDI:**
-- **Hadil BOUKHALFA:**
+- **Hadil BOUKHALFA:**corrected gold case 3 (art. 18: AR 6 months p. 564 vs FR 10 months p. 490, gap signalled, reduced confidence); added loi 88-07 art. 37–39 with their 1988 and 2017 (loi 17-11 art. 98) versions to article_versions.json (76 → 79 entries, checked against the JO PDFs) »
 - **Rania Halima BENZERAFA:**
 - **Malak ALIOUAT:**
 
