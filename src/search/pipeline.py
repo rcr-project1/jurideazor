@@ -42,6 +42,7 @@ from src.search import search_compare
 from src.search import graph_rag_compare
 from src.search import engine as rules_engine
 from src.search import answer_format
+from src.search import llm_cache
 from src.search.answer_trace import Trace
 
 NO_PASSAGE_ANSWER = "Information non disponible dans les passages fournis."
@@ -80,12 +81,18 @@ class LegalRAGPipeline:
         self,
         top_k: int = 5,
         model_name: str | None = None,
+        cache_mode: str = "use",
+        cache_path=None,
     ):
         self.top_k = top_k
 
         self.model_name = (
             model_name or graph_rag_compare.DEFAULT_MODEL
         )
+
+        # Week 6: responses are cached on disk; run_traced() goes through it.
+        # cache_path is only overridden by tests, to keep the committed cache clean.
+        self.llm_cache = llm_cache.LLMCache(path=cache_path, mode=cache_mode)
 
         print("Loading chunks...")
         self.chunks = search_compare.load_chunks()
@@ -503,15 +510,17 @@ class LegalRAGPipeline:
                    messages=len(messages), lang=lang)
 
         # STEP 5: model, keeping finish_reason (proof no answer is cut off).
-        answer, finish_reason = None, None
+        # The cache counts calls and can replay them offline (--cache only).
+        answer, finish_reason, cache_hit = None, None, None
         if generate:
-            answer, finish_reason = graph_rag_compare.call_llm(
-                messages=messages,
-                model=self.model_name,
+            answer, finish_reason, cache_hit = self.llm_cache.call(
+                messages, self.model_name, graph_rag_compare.call_llm
             )
             trace.set("model", {"name": self.model_name,
-                                "finish_reason": finish_reason})
-            trace.step("llm", finish_reason=finish_reason)
+                                "finish_reason": finish_reason,
+                                "cache": "hit" if cache_hit else "miss"})
+            trace.step("llm", finish_reason=finish_reason,
+                       cache="hit" if cache_hit else "miss")
         else:
             trace.step("llm", status="skipped")
 
@@ -570,6 +579,7 @@ class LegalRAGPipeline:
             "finish_reason": finish_reason,
             "verification_warning": verification_warning,
             "sections": sections,
+            "cache_stats": self.llm_cache.stats(),
             "trace": trace,
         }
 
@@ -682,17 +692,24 @@ def print_result(result: dict[str, Any]) -> None:
         print(result["verification_warning"])
         print("-" * 60)
 
+    stats = result.get("cache_stats")
+    if stats:
+        print(f"CACHE : mode {stats['mode']}, {stats['hits']} hit(s), "
+              f"{stats['api_calls']} appel(s) API")
+        print("-" * 60)
+
     print(result["answer"] or "(LLM generation skipped)")
 
 
-def parse_cli(argv: list[str]) -> tuple[list[str], bool, str | None]:
-    """Split argv into (question words, generate, trace path).
+def parse_cli(argv: list[str]) -> tuple[list[str], bool, str | None, str]:
+    """Split argv into (question words, generate, trace path, cache mode).
 
     Unknown --flags are ignored, as before, so existing calls keep working.
     """
     positional: list[str] = []
     no_llm = False
     trace_path = None
+    cache_mode = "use"
 
     index = 0
     while index < len(argv):
@@ -706,11 +723,23 @@ def parse_cli(argv: list[str]) -> tuple[list[str], bool, str | None]:
             trace_path = argv[index]
         elif arg.startswith("--trace="):
             trace_path = arg.split("=", 1)[1]
+        elif arg == "--cache":
+            index += 1
+            if index >= len(argv):
+                raise SystemExit("--cache requires a mode: use, refresh or only")
+            cache_mode = argv[index]
+        elif arg.startswith("--cache="):
+            cache_mode = arg.split("=", 1)[1]
         elif not arg.startswith("--"):
             positional.append(arg)
         index += 1
 
-    return positional, not no_llm, trace_path
+    if cache_mode not in llm_cache.MODES:
+        raise SystemExit(
+            f"unknown cache mode {cache_mode!r}: expected use, refresh or only"
+        )
+
+    return positional, not no_llm, trace_path, cache_mode
 
 
 def run_question(pipeline, question, generate, trace_path):
@@ -733,9 +762,12 @@ def run_question(pipeline, question, generate, trace_path):
 
 def main():
 
-    positional, generate, trace_path = parse_cli(sys.argv[1:])
+    positional, generate, trace_path, cache_mode = parse_cli(sys.argv[1:])
 
-    pipeline = LegalRAGPipeline()
+    if cache_mode != "use" and trace_path is None:
+        print("Note: --cache applies to run_traced only; add --trace to use it.")
+
+    pipeline = LegalRAGPipeline(cache_mode=cache_mode)
 
     # One-shot mode: python src/search/pipeline.py "question"
     if positional:

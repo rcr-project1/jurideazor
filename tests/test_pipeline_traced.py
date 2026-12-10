@@ -39,8 +39,11 @@ except Exception:
 
 
 @pytest.fixture(scope="module")
-def pipeline():
-    return LegalRAGPipeline()
+def pipeline(tmp_path_factory):
+    # Temp cache: tests must never write into the committed data/llm_cache/.
+    return LegalRAGPipeline(
+        cache_path=tmp_path_factory.mktemp("cache") / "responses.jsonl"
+    )
 
 
 @pytest.fixture(scope="module")
@@ -263,11 +266,21 @@ def test_checker_result_fills_the_checker_part(pipeline, monkeypatch):
 
 
 def test_trace_flag_is_not_part_of_the_question():
-    positional, generate, trace_path = parse_cli(
+    positional, generate, trace_path, cache_mode = parse_cli(
         ["--trace", "/tmp/t.json", "--no-llm", "Quelle loi ?"]
     )
-    assert (positional, generate, trace_path) == (["Quelle loi ?"], False, "/tmp/t.json")
+    assert (positional, generate, trace_path, cache_mode) == (
+        ["Quelle loi ?"], False, "/tmp/t.json", "use"
+    )
 
 
 def test_cli_without_trace_is_unchanged():
-    assert parse_cli(["--no-llm", "question"]) == (["question"], False, None)
+    assert parse_cli(["--no-llm", "question"]) == (["question"], False, None, "use")
+
+
+def test_cache_flag_is_parsed_in_both_forms():
+    assert parse_cli(["--cache", "only", "q"])[3] == "only"
+    assert parse_cli(["--cache=refresh", "q"])[3] == "refresh"
+
+    with pytest.raises(SystemExit):
+        parse_cli(["--cache", "sometimes", "q"])

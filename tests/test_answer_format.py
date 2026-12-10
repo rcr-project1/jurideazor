@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "src" / "search"))
 import answer_format  # noqa: E402
 import engine  # noqa: E402
 from src.search import graph_rag_compare  # noqa: E402
+from src.search import llm_cache  # noqa: E402
 from src.search import pipeline as pipeline_module  # noqa: E402
 from src.search.pipeline import LegalRAGPipeline  # noqa: E402
 
@@ -92,8 +93,20 @@ VERSIONS = [
 
 
 @pytest.fixture(scope="module")
-def pipeline():
-    return LegalRAGPipeline()
+def pipeline(tmp_path_factory):
+    # Temp cache: tests must never write into the committed data/llm_cache/.
+    return LegalRAGPipeline(
+        cache_path=tmp_path_factory.mktemp("cache") / "responses.jsonl"
+    )
+
+
+@pytest.fixture
+def fresh_cache(pipeline, tmp_path):
+    """A fake answer must reach the model: no hit from an earlier answer."""
+    pipeline.llm_cache = llm_cache.LLMCache(
+        tmp_path / "responses.jsonl", mode="refresh"
+    )
+    return pipeline
 
 
 def fake_llm(answer):
@@ -285,8 +298,9 @@ def test_run_traced_parses_sections_and_prompts_them(pipeline, monkeypatch):
     assert "format" not in trace["missing_parts"]
 
 
-def test_out_of_scope_answer_gets_no_verification_warning(pipeline, monkeypatch):
+def test_out_of_scope_answer_gets_no_verification_warning(fresh_cache, monkeypatch):
     """Decision 2: valid=0 on __HORS_CONTEXTE__ must not produce a citation warning."""
+    pipeline = fresh_cache
     class FakeChecker:
         @staticmethod
         def check_citations(answer, allowed, passages):
@@ -307,8 +321,9 @@ def test_out_of_scope_answer_gets_no_verification_warning(pipeline, monkeypatch)
     assert result["trace"].to_dict()["checker"]["valid"] == 0
 
 
-def test_a_normal_answer_with_zero_valid_citations_is_warned(pipeline, monkeypatch):
+def test_a_normal_answer_with_zero_valid_citations_is_warned(fresh_cache, monkeypatch):
     """The other side of decision 2: the warning still fires for a real answer."""
+    pipeline = fresh_cache
     class FakeChecker:
         @staticmethod
         def check_citations(answer, allowed, passages):
