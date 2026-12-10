@@ -45,7 +45,7 @@ DATA_DIR = ROOT / "data" / "processed"
 VERSIONS_PATH = DATA_DIR / "article_versions.json"
 RELATIONS_PATH = DATA_DIR / "relations.json"
 RULES_PATH = Path(__file__).parent / "rules.json"
-
+DIVERGENCES_PATH = DATA_DIR / "divergences_ar_fr.json"
 # Shared vocabularies (used by R1, R3 and the chunk labelling).
 REPEALED_STATUSES = ("repealed", "abrogated", "abrogé", "abroge")
 REPEAL_ACTIONS = (
@@ -73,10 +73,11 @@ def load_json(path):
 
 
 def load_data():
-    """Load legal versions, relations and rules configuration."""
+    """Load legal versions, relations, divergences and rules configuration."""
 
     article_versions = load_json(VERSIONS_PATH)
     relations = load_json(RELATIONS_PATH)
+    divergences = load_json(DIVERGENCES_PATH)
 
     rules = (
         load_json(RULES_PATH)
@@ -85,23 +86,21 @@ def load_data():
     )
 
     if not isinstance(article_versions, list):
-        raise ValueError(
-            "article_versions.json must contain a list."
-        )
+        raise ValueError("article_versions.json must contain a list.")
 
     if not isinstance(relations, list):
-        raise ValueError(
-            "relations.json must contain a list."
-        )
+        raise ValueError("relations.json must contain a list.")
+
+    if not isinstance(divergences, list):
+        raise ValueError("divergences_ar_fr.json must contain a list.")
 
     if not isinstance(rules, (dict, list)):
-        raise ValueError(
-            "rules.json must contain a JSON object or list."
-        )
+        raise ValueError("rules.json must contain a JSON object or list.")
 
     return {
         "article_versions": article_versions,
         "relations": relations,
+        "divergences": divergences,
         "rules": rules,
     }
 
@@ -1358,6 +1357,151 @@ def apply_r10(
         },
     )
 
+# ============================================================
+# 11. OVERTIME CALCULATION — CODE, NOT LLM
+# ============================================================
+
+LEGAL_WEEKLY_HOURS = 40
+OVERTIME_MAX_RATIO = 0.20
+OVERTIME_MIN_MAJORATION = 0.50
+
+
+def overtime_pay(hours_worked, hourly_wage, legal_hours=LEGAL_WEEKLY_HOURS):
+    """Calculate minimum overtime pay for one week."""
+
+    if hours_worked < 0 or hourly_wage < 0:
+        raise ValueError("hours_worked and hourly_wage must be >= 0")
+
+    overtime_hours = max(0, hours_worked - legal_hours)
+    base = overtime_hours * hourly_wage
+    majoration = base * OVERTIME_MIN_MAJORATION
+
+    return {
+        "hours_worked": hours_worked,
+        "legal_hours": legal_hours,
+        "overtime_hours": overtime_hours,
+        "base": base,
+        "majoration_min": majoration,
+        "total_min": base + majoration,
+        "max_overtime_hours": legal_hours * OVERTIME_MAX_RATIO,
+        "exceeds_legal_cap": (
+            overtime_hours > legal_hours * OVERTIME_MAX_RATIO
+        ),
+    }
+
+
+def _number(value):
+    """Convert a French-formatted number to float."""
+    return float(value.replace(" ", "").replace(",", "."))
+
+
+HOURS_RE = re.compile(
+    r"(\d+(?:[.,]\d+)?)\s*(?:heures|h\b|ساعة)",
+    re.IGNORECASE,
+)
+
+WAGE_RE = re.compile(
+    r"(\d[\d\s]*(?:[.,]\d+)?)\s*(?:DA|DZD|دج)",
+    re.IGNORECASE,
+)
+
+
+def parse_overtime_question(question):
+    """Extract explicit hours and hourly wage; never guess missing values."""
+
+    hours_match = HOURS_RE.search(question)
+    wage_match = WAGE_RE.search(question)
+
+    if not hours_match or not wage_match:
+        return None
+
+    return (
+        _number(hours_match.group(1)),
+        _number(wage_match.group(1)),
+    )
+
+
+def apply_r11(question, results):
+    """Apply R11 only when both required numeric values are explicit."""
+
+    parsed = parse_overtime_question(question)
+
+    if parsed is None:
+        return
+
+    hours_worked, hourly_wage = parsed
+    calculation = overtime_pay(hours_worked, hourly_wage)
+
+    if calculation["overtime_hours"] == 0:
+        message = (
+            f"Calcul effectué par le moteur : {hours_worked:g} h "
+            f"≤ durée légale de {calculation['legal_hours']} h ; "
+            "aucune heure supplémentaire."
+        )
+    else:
+        message = (
+            "Calcul effectué par le moteur (ordonnance 97-03, art. 2 ; "
+            "loi 90-11, art. 31-32) : "
+            f"{hours_worked:g} h - {calculation['legal_hours']} h = "
+            f"{calculation['overtime_hours']:g} heures supplémentaires ; "
+            f"{calculation['overtime_hours']:g} × {hourly_wage:g} DA = "
+            f"{calculation['base']:g} DA ; majoration minimale de 50 % = "
+            f"{calculation['majoration_min']:g} DA ; "
+            f"montant minimal dû = {calculation['total_min']:g} DA."
+        )
+
+        if calculation["exceeds_legal_cap"]:
+            message += (
+                f" Attention : dépassement du plafond ordinaire de "
+                f"{calculation['max_overtime_hours']:g} heures."
+            )
+
+    add_result(
+        results,
+        "R11",
+        message,
+        details=calculation,
+    )
+def apply_r12(article_data, divergences, results):
+    """Detect known divergences between official Arabic and French editions."""
+
+    law = normalize_law(article_data.get("law"))
+    article = normalize_article(article_data.get("article"))
+
+    for entry in divergences:
+        if (
+            normalize_law(entry.get("law")) != law
+            or normalize_article(entry.get("article")) != article
+        ):
+            continue
+
+        reference_edition = entry.get("reference_edition", "ar")
+
+        if reference_edition == "ar":
+            preferred_edition = "l'édition arabe (langue officielle)"
+        else:
+            preferred_edition = (
+                f"l'édition de référence « {reference_edition} »"
+            )
+
+        message = (
+            "Écart constaté entre les éditions officielles pour "
+            f"l'article {article} de la loi {law}, concernant "
+            f"{entry.get('topic_fr')} : "
+            f"édition arabe « {entry.get('value_ar')} » "
+            f"({entry.get('ref_ar')}) / "
+            f"édition française « {entry.get('value_fr')} » "
+            f"({entry.get('ref_fr')}). "
+            f"Répondre selon {preferred_edition}, citer les deux valeurs "
+            "et indiquer une confiance réduite. Ne jamais choisir en silence."
+        )
+
+        add_result(
+            results,
+            "R12",
+            message,
+            details=entry,
+        )
 
 # ============================================================
 # 11. ENRICHED CONTEXT BUILDER
@@ -1595,7 +1739,144 @@ def build_enriched_context(
 
     return "\n".join(sections)
 
+# ============================================================
+# 12b. VERSIONS ET CONFLITS (semaine 5)
+# ============================================================
 
+def load_divergences(path=DIVERGENCES_PATH):
+    """Load AR/FR divergences. Return an empty list if unavailable."""
+    return load_json(path) if Path(path).exists() else []
+
+
+def summarize_versions_conflicts(
+    question,
+    notes,
+    article_versions,
+    divergences=None,
+):
+    """
+    Build a structured summary of versions and conflicts.
+    Does not modify any rule.
+    """
+    divergences = divergences or []
+    year = extract_year(question)
+
+    # 1. Collect every article seen by the engine.
+    seen = []
+    for note in notes:
+        d = note.get("details") or {}
+        law = d.get("law")
+        art = d.get("article") or d.get("parent_article")
+
+        if law and art:
+            key = (normalize_law(law), normalize_article(art))
+            if key not in seen:
+                seen.append(key)
+
+    summary = []
+
+    for law, art in seen:
+        data = get_article_data(
+            {"law": law, "article": art},
+            article_versions,
+        )
+        versions = get_versions(data)
+
+        entry = {
+            "law": law,
+            "article": art,
+            "version": None,
+            "date": None,
+            "source": None,
+            "status": "no_history",
+            "rule": None,
+            "conflict": None,
+        }
+
+        if versions:
+            chosen = versions[-1]
+
+            if year:
+                dated = [
+                    v for v in versions
+                    if version_date(v)[0]
+                    and version_date(v)[0].year <= year
+                ]
+                chosen = dated[-1] if dated else None
+
+            entry["status"] = get_article_status(data) or "unknown"
+            entry["rule"] = (
+                "R9" if year
+                else ("R1" if len(versions) > 1 else None)
+            )
+
+            if chosen:
+                d, _ = version_date(chosen)
+                entry.update(
+                    version=version_label_of(chosen),
+                    date=d.isoformat() if d else None,
+                    source=chosen.get("source"),
+                )
+
+            if entry["status"] in REPEALED_STATUSES:
+                entry["conflict"] = "repealed"
+                entry["rule"] = "R3"
+
+        # 2. AR/FR divergence (R12).
+        for divergence in divergences:
+            if (
+                normalize_law(divergence.get("law")) == law
+                and normalize_article(divergence.get("article")) == art
+            ):
+                entry["conflict"] = "divergence_ar_fr"
+                entry["rule"] = "R12"
+                entry["values"] = {
+                    "ar": divergence.get("value_ar"),
+                    "fr": divergence.get("value_fr"),
+                }
+                entry["reference_edition"] = divergence.get(
+                    "reference_edition"
+                )
+
+        summary.append(entry)
+
+    return summary
+
+
+def collect_rule_refs(notes):
+    """Collect unique (law, article) references from rule details."""
+    refs = []
+
+    for note in notes:
+        d = note.get("details") or {}
+        law = d.get("law")
+
+        if not law:
+            continue
+
+        arts = [
+            d.get("article"),
+            d.get("parent_article"),
+            d.get("parent"),
+        ]
+
+        arts += d.get("children") or []
+        arts += [
+            c.get("article")
+            for c in d.get("structural_children") or []
+            if isinstance(c, dict)
+        ]
+
+        for article in arts:
+            if article:
+                ref = [
+                    normalize_law(law),
+                    normalize_article(article),
+                ]
+                if ref not in refs:
+                    refs.append(ref)
+
+    return refs
 # ============================================================
 # 12. MAIN API
 # ============================================================
@@ -1606,7 +1887,9 @@ def apply_rules(
     article_versions=None,
     relations=None,
     rules_config=None,
-):
+    divergences=None,
+   
+   ):
     """
     Main Rules Engine API.
 
@@ -1633,6 +1916,7 @@ def apply_rules(
         article_versions is None
         or relations is None
         or rules_config is None
+        or divergences is None
     ):
 
         loaded = load_data()
@@ -1645,6 +1929,9 @@ def apply_rules(
 
     if rules_config is None:
         rules_config = loaded["rules"]
+
+    if divergences is None:
+       divergences = loaded["divergences"]
 
     if articles is None:
         articles = []
@@ -1686,6 +1973,15 @@ def apply_rules(
             )
 
             continue
+        # R12: detect divergence even if article_versions has no entry.
+        apply_r12(
+            {
+                "law": law,
+                "article": number,
+            },
+            divergences,
+            results,
+        )
 
         article_data = get_article_data(
             {
@@ -1819,6 +2115,8 @@ def apply_rules(
             results,
         )
 
+    # R11: overtime calculation (code, not LLM).
+    apply_r11(question, results)
     enriched_context = build_enriched_context(
         question,
         top_chunks,
@@ -1841,6 +2139,10 @@ def apply_rules(
         "enriched_context": enriched_context,
         "context": enriched_context,
         "rules_config_loaded": bool(rules_config),
+        "versions_conflicts": summarize_versions_conflicts(
+            question, results, article_versions, load_divergences()
+        ),
+        "rule_refs": collect_rule_refs(results),
     }
 
 

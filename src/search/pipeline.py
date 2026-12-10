@@ -169,7 +169,7 @@ class LegalRAGPipeline:
         question: str,
         retrieved_chunks: list[dict],
         rules_result: dict,
-    ) -> str:
+    ) -> tuple[str, str | None]:
 
         if not os.getenv("GROQ_API_KEY"):
             raise EnvironmentError(
@@ -194,6 +194,8 @@ class LegalRAGPipeline:
             "par le moteur juridique engine.py.\n"
             "Respecte les versions et relations juridiques "
             "indiquées par ce moteur.\n"
+            "Si le moteur a effectué un calcul, utilise ce résultat "
+            "tel quel et explique-le ; ne refais pas le calcul.\n"
             "Ne réponds jamais à partir d'un article marqué "
             "ABROGÉ ; appuie-toi sur le texte de la loi "
             "abrogeante indiquée par le moteur.\n"
@@ -209,12 +211,12 @@ class LegalRAGPipeline:
             + rules_context
         )
 
-        answer, _finish_reason = graph_rag_compare.call_llm(
+        answer, finish_reason = graph_rag_compare.call_llm(
             messages=messages,
             model=self.model_name,
         )
 
-        return answer
+        return answer, finish_reason
 
     # ------------------------------------------------------------------
     # Week 5: one answer, one trace (answer_trace.Trace)
@@ -566,6 +568,7 @@ class LegalRAGPipeline:
                     "Information non disponible dans "
                     "les passages fournis."
                 ),
+                "finish_reason": None,
                 "chunks_found": 0,
                 "retrieved_chunks": [],
                 "rules_applied": [],
@@ -593,11 +596,12 @@ class LegalRAGPipeline:
 
         # STEP 3: Groq LLM
         answer = None
+        finish_reason = None
 
         if generate:
             print("\n[3/4] Generating answer with Groq...")
 
-            answer = self.generate_answer(
+            answer, finish_reason = self.generate_answer(
                 question,
                 retrieved_chunks,
                 rules_result,
@@ -611,6 +615,7 @@ class LegalRAGPipeline:
         return {
             "question": question,
             "answer": answer,
+            "finish_reason": finish_reason,
             "chunks_found": len(retrieved_chunks),
             "retrieved_chunks": retrieved_chunks,
             "rules_applied": rules_result["rules_applied"],

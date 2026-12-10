@@ -1,0 +1,512 @@
+[
+  {
+    "question_id": 0,
+    "question": "Quelle est la durée légale normale du travail en Algérie ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_22",
+      "fr_ordonnance-97-03_2",
+      "fr_loi-90-04_12",
+      "fr_loi-90-11_42",
+      "fr_loi-90-11_24"
+    ],
+    "rules_applied": [
+      "R3",
+      "R4",
+      "R1"
+    ],
+    "answer_without_rules": "La durée légale normale du travail en Algérie est fixée :\n\n- à **quarante‑quatre (44) heures par semaine** dans les conditions normales de travail, selon la loi 90‑11, article 22 : « La durée légale de travail est fixée à quarante‑quatre (44) heures par semaine… »【Passage 1】.  \n- à **quarante (40) heures par semaine** dans les conditions normales de travail, selon la loi 97‑03, article 2 : « La durée légale hebdomadaire du travail est fixée à quarante (40) heures… »【Passage 2】.  \n\nAinsi, deux textes législatifs prévoient respectivement 44 h et 40 h hebdomadaires comme durée légale normale du travail.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "La durée légale normale du travail en Algérie est fixée à **quarante (40) heures par semaine**, réparties au minimum sur **cinq (5) jours ouvrables**.  \n\n*Source :* ordonnance n° 97‑03, article 2 (qui a abrogé l’article 22 de la loi 90‑11).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "Sans règles, la réponse présente 44 h et 40 h comme deux durées applicables sans résoudre le conflit. Avec les règles, elle retient correctement les 40 h de l’ordonnance 97-03, qui a abrogé l’article 22 de la loi 90-11."
+  },
+  {
+    "question_id": 1,
+    "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_31",
+      "fr_loi-90-11_32",
+      "fr_loi-90-11_36",
+      "fr_loi-90-11_120",
+      "fr_ordonnance-15-01_59"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "answer_without_rules": "**Conditions de recours aux heures supplémentaires**\n\n- L’employeur ne peut recourir aux heures supplémentaires que lorsqu’il existe une **nécessité absolue de service** et que le recours revêt un **caractère exceptionnel** ; les heures supplémentaires ainsi demandées ne doivent pas dépasser **20 % de la durée légale de travail** (loi 90‑11, art. 31).  \n- Ce plafond peut être dépassé uniquement dans les cas prévus expressément, à savoir :  \n  1. **Prévenir des accidents imminents** ou réparer les dommages qui en résultent,  \n  2. **Achever des travaux** dont l’interruption risque, du fait de leur nature, d’engendrer des dommages.  \n  Dans ces situations, les modalités de dépassement sont déterminées par les **conventions ou accords collectifs** (loi 90‑11, art. 31).  \n\n**Taux minimal de majoration**\n\n- Toute heure supplémentaire doit être rémunérée avec une **majoration d’au moins 50 % du salaire horaire normal** (loi 90‑11, art. 32).  \n\n**Références**  \n- Loi 90‑11, article 31.  \n- Loi 90‑11, article 32.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Conditions de recours aux heures supplémentaires**\n\n- L’employeur ne peut recourir aux heures supplémentaires que lorsqu’il doit répondre à une **nécessité absolue de service** et que le recours revêt un **caractère exceptionnel**.  \n- Dans ce cadre, il peut demander à tout travailleur d’effectuer des heures supplémentaires au‑delà de la durée légale, **sans que ces heures n’excèdent 20 % de la durée légale** (loi 90‑11, art. 31).  \n- **Dérogations** : les limites de 20 % peuvent être dépassées dans les cas expressément prévus, à savoir :  \n  1. prévenir des accidents imminents ou réparer les dommages résultant d’accidents,  \n  2. achever des travaux dont l’interruption risque d’engendrer des dommages.  \n  Dans ces situations, les dépassements sont possibles **dans les conditions déterminées par les conventions et accords collectifs**, les représentants des travailleurs doivent être consultés et l’inspecteur du travail compétent doit être informé (loi 90‑11, art. 31).\n\n**Taux minimal de majoration**\n\n- Toute heure supplémentaire doit être rémunérée avec une **majoration d’au moins 50 % du salaire horaire normal** (loi 90‑11, art. 32).\n\n**Références**  \n- Loi n° 90‑11, article 31.  \n- Loi n° 90‑11, article 32.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "Les deux réponses donnent correctement les conditions de recours aux heures supplémentaires, le plafond de 20 % et la majoration minimale de 50 %. Avec les règles, la réponse ajoute les garanties procédurales relatives à la consultation des représentants des travailleurs et à l'information de l'inspecteur du travail."
+  },
+  {
+    "question_id": 2,
+    "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-88-07_3",
+      "fr_loi-88-07_26",
+      "fr_loi-88-07_1_dup_2",
+      "fr_loi-88-07_6",
+      "fr_loi-88-07_10"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "L’employeur algérien a plusieurs obligations légales en matière d’hygiène, de sécurité et de mise à disposition d’équipements de protection individuelle :\n\n1. **Assurer l’hygiène et la sécurité** au sein de l’entreprise :  \n   - *Loi 88‑07, art. 3* : « L’organisme employeur est tenu d’assurer l’hygiène et la sécurité aux travailleurs. »\n\n2. **Intégrer la sécurité dans l’organisation du travail** et veiller à ce que les moyens de travail soient adaptés et entretenus :  \n   - *Loi 88‑07, art. 1* : l’employeur doit intégrer la sécurité dans le choix des techniques, technologies et l’organisation du travail, veiller à ce que les installations, machines, outils, etc., soient appropriés aux travaux et à la prévention des risques, et les soumettre à des vérifications périodiques et à un entretien permettant de garantir leur bon état de fonctionnement.\n\n3. **Créer, le cas échéant, un service d’hygiène et de sécurité** lorsqu’il est imposé par l’importance ou la nature de l’activité :  \n   - *Loi 88‑07, art. 26* : lorsqu’il est requis, l’employeur doit obligatoirement créer un service d’hygiène et de sécurité, placé sous la responsabilité d’un personnel formé adéquatement, selon les modalités fixées par règlement.\n\n4. **Fournir aux travailleurs des vêtements spéciaux, équipements et dispositifs individuels de protection** d’efficacité reconnue, adaptés aux risques de l’activité :  \n   - *Loi 88‑07, art. 6* : « En fonction de la nature de l’activité et des risques, le travailleur doit bénéficier des vêtements spéciaux, équipements et dispositifs individuels de protection d’une efficacité reconnue. »\n\n5. **Respecter les exigences relatives aux substances dangereuses** en informant les autorités compétentes avant leur mise sur le marché, afin de protéger la santé des travailleurs :  \n   - *Loi 88‑07, art. 10* : les employeurs (fabricants, importateurs) doivent fournir aux institutions compétentes les informations nécessaires à l’appréciation des risques présentés par les substances ou préparations dangereuses.\n\nEn résumé, l’employeur doit garantir un environnement de travail sûr et hygiénique, adapter et entretenir les équipements, mettre en place un service dédié à la sécurité lorsque cela est requis, et fournir aux salariés des équipements de protection individuelle conformes aux risques identifiés. Toutes ces obligations sont prévues par les articles cités de la loi 88‑07.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Obligations de l’employeur en matière d’hygiène, de sécurité et de mise à disposition des équipements de protection individuelle (EPI)**  \n\n1. **Assurer l’hygiène et la sécurité**  \n   - L’employeur doit garantir l’hygiène et la sécurité des travailleurs.  \n   - *Loi 88‑07, art. 3*  \n\n2. **Créer un service d’hygiène et de sécurité lorsque la taille ou la nature de l’activité l’exige**  \n   - Un service d’hygiène et de sécurité doit être institué obligatoirement dès que l’importance de l’organisme ou la nature de ses activités le requièrent.  \n   - Ce service doit, autant que possible, être placé sous la responsabilité d’un personnel formé adéquatement dans le domaine.  \n   - Les modalités de création, d’organisation, de fonctionnement et les attributions du service sont fixées par voie réglementaire.  \n   - *Loi 88‑07, art. 26*  \n\n3. **Intégrer la sécurité dans le choix des techniques, technologies et l’organisation du travail**  \n   - L’employeur doit choisir des installations, machines, outils, engins et tous moyens de travail adaptés aux tâches et à la prévention des risques.  \n   - Ces moyens doivent faire l’objet de vérifications périodiques et d’opérations d’entretien afin de rester en bon état de fonctionnement, garantissant ainsi la sécurité du travail.  \n   - Les modalités d’application sont précisées par voie réglementaire.  \n   - *Loi 88‑07, art. 1*  \n\n4. **Fournir des vêtements spéciaux, équipements et dispositifs individuels de protection (EPI) efficaces**  \n   - En fonction de la nature de l’activité et des risques, le travailleur doit bénéficier de vêtements spéciaux, d’équipements et de dispositifs de protection individuelle reconnus comme efficaces.  \n   - *Loi 88‑07, art. 6*  \n\n5. **Respecter les exigences relatives aux substances, produits ou préparations dangereuses**  \n   - L’employeur, notamment lorsqu’il fabrique ou importe, doit fournir aux autorités compétentes (notamment l’organisme national d’hygiène et de sécurité) toutes les informations nécessaires à l’évaluation des risques avant toute mise sur le marché.  \n   - Cette obligation vise à prévenir les dangers pour la santé des travailleurs.  \n   - *Loi 88‑07, art. 10*  \n\n**En résumé**, l’employeur algérien est tenu de :\n\n- Garantir l’hygiène et la sécurité (art. 3).  \n- Mettre en place, le cas échéant, un service dédié d’hygiène et de sécurité (art. 26).  \n- Intégrer la sécurité dans le choix et l’entretien des équipements de travail (art. 1).  \n- Fournir des EPI adaptés et efficaces selon les risques (art. 6).  \n- Assurer la traçabilité et la communication des risques liés aux substances dangereuses (art. 10).  \n\nToutes ces obligations sont encadrées et détaillées par des textes réglementaires complémentaires.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "Les deux réponses couvrent les mêmes obligations et citent les mêmes articles de la loi 88-07. Avec les règles, la réponse améliore la structuration et précise davantage les modalités relatives au service d'hygiène et de sécurité ainsi qu'à la prévention des risques liés aux substances dangereuses, sans modifier le fond juridique."
+  },
+  {
+    "question_id": 3,
+    "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-03_9",
+      "fr_loi-90-03_7",
+      "fr_loi-90-03_1",
+      "fr_loi-88-07_31",
+      "fr_loi-90-11_138"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "Les missions de l’inspection du travail sont définies par la loi 90‑03 article 1, qui précise que la loi a pour objet « de déterminer les missions et compétences de l’inspection du travail ainsi que les attributions des inspecteurs du travail » (Lo 90‑03, art. 1).  \n\nEn matière d’hygiène, de sécurité et de médecine du travail, le contrôle de l’application de la législation revient à l’inspection du travail : « Le contrôle de l'application de la législation en matière d'hygiène, de sécurité et de médecine du travail est dévolu à l'inspection du travail » (Lo 88‑07, art. 31).  \n\nLorsque le salarié signale des infractions, les inspecteurs du travail ont les pouvoirs suivants :\n\n* **Constater et relever les infractions** : « Les inspecteurs du travail constatent et relèvent les infractions aux dispositions de la présente loi » (Lo 90‑11, art. 138).  \n* **Émettre des actes d’instruction** : ils peuvent procéder à des observations écrites, des mises en demeure, des procès‑verbaux d’infraction, ainsi que des procès‑verbaux de conciliation ou de non‑conciliation (Lo 90‑03, art. 7, al. a‑d).  \n* **Mettre l’employeur en demeure** : lorsqu’une violation est constatée, « l’inspecteur du travail met l’employeur en demeure de se conformer aux prescriptions » (Lo 90‑03, art. 9) et, de même, « l’inspecteur du travail met le responsable de l'organisme employeur en demeure de se conformer aux prescriptions prévues par la loi et la réglementation en vigueur » (Lo 88‑07, art. 31).  \n* **Fixer un délai** pour que l’employeur remédie aux manquements ou violations constatés (Lo 90‑03, art. 9 ; Lo 88‑07, art. 31).  \n\nAinsi, dès qu’un salarié signale une infraction, l’inspection du travail a pour mission de vérifier la conformité de l’employeur à la législation du travail et, le cas échéant, d’utiliser ses pouvoirs d’enquête, de mise en demeure et de fixation de délais pour contraindre l’employeur à se mettre en conformité.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Missions de l’inspection du travail**\n\n- La loi 90‑03, art. 1 précise que la loi a pour objet « de déterminer les missions et compétences de l’inspection du travail ainsi que les attributions des inspecteurs du travail ».  \n- La loi 88‑07, art. 31 confie à l’inspection du travail le **contrôle de l’application de la législation en matière d’hygiène, de sécurité et de médecine du travail**.  \n- La loi 90‑11, art. 138 indique que les inspecteurs du travail **constatent et relèvent les infractions** aux dispositions de la loi du travail.\n\n**Pouvoirs de l’inspection du travail lorsqu’une infraction est signalée (par un salarié ou autrement)**  \n\n- Selon la loi 90‑03, art. 7, les inspecteurs du travail, en tant qu’agents assermentés, sont habilités à procéder, dans le cadre de leur mission, aux actes suivants :  \n  a) **observations écrites** ;  \n  b) **mises en demeure** ;  \n  c) **procès‑verbaux d’infraction** ;  \n  d) **procès‑verbaux de conciliation et de non‑conciliation** au titre de la prévention et du règlement des différends collectifs de travail.  \n\n- Lorsque des manquements ou violations sont constatés, la loi 90‑03, art. 9 dispose que **l’inspecteur du travail met l’employeur en demeure de se conformer aux prescriptions** et **fixe un délai** à l’employeur pour mettre fin auxdits manquements ou violations.  \n\n- De façon similaire, la loi 88‑07, art. 31 prévoit que, **lorsque des infractions sont constatées, l’inspecteur du travail met le responsable de l’organisme employeur en demeure** et **fixe un délai** pour faire cesser les infractions.\n\n**Synthèse**\n\nAinsi, dès qu’un salarié signale une infraction, l’inspection du travail a pour mission de **contrôler l’application du droit du travail**, de **constater et relever l’infraction**, puis d’exercer ses pouvoirs : rédiger des observations écrites, établir des mises en demeure, dresser des procès‑verbaux d’infraction ou de conciliation, et imposer à l’employeur un délai pour se conformer aux prescriptions légales.  \n\n*Sources : loi 90‑03, art. 1, art. 7, art. 9 ; loi 88‑07, art. 31 ; loi 90‑11, art. 138.*",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "La réponse avec règles présente plus clairement les missions et les pouvoirs de l'inspection du travail, notamment les actes prévus à l'article 7 et les procédures applicables après le signalement d'une infraction."
+  },
+  {
+    "question_id": 4,
+    "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_73-1",
+      "fr_loi-91-29_3",
+      "fr_loi-90-11_73",
+      "fr_loi-90-11_73-5",
+      "fr_loi-91-29_2"
+    ],
+    "rules_applied": [
+      "R4",
+      "R6",
+      "R10",
+      "R1"
+    ],
+    "answer_without_rules": "**Conditions pour licencier pour faute grave**\n\n1. **Existence d’une faute grave**  \n   - La faute doit être « grave » au sens de la loi : elle doit être caractérisée par la nature de l’acte, son étendue, son degré de gravité et le préjudice qu’elle cause à l’employeur ; l’employeur doit également tenir compte de la conduite du travailleur jusqu’à la date de la faute .  \n   - *Loi n° 90‑11, art. 73‑1* : « Dans la détermination et la qualification de la faute grave commise par le travailleur, l’employeur devra tenir compte, notamment des circonstances dans lesquelles la faute s’est produite, de son étendue et de son degré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patrimoine de son organisme employeur ».  \n\n2. **Typologie des faits considérés comme faute grave**  \n   - Refus sans motif valable d’exécuter les instructions liées aux obligations professionnelles ou celles dont l’inexécution pourrait porter préjudice à l’entreprise, lorsqu’elles émanent de la hiérarchie désignée par l’employeur.  \n   - Divulgation d’informations professionnelles (techniques, technologies, processus de fabrication, modes d’organisation, documents internes, etc.).  \n   - Toute autre faute grave sanctionnée par la législation pénale et commise à l’occasion du travail.  \n   - *Loi n° 90‑11, art. 73* et *Loi n° 91‑29, art. 2* (modification de l’art. 73) énumèrent ces actes comme fautes graves susceptibles d’entraîner le licenciement sans délai‑congé ni indemnités.  \n\n**Garanties et procédures à respecter**\n\n1. **Respect du règlement intérieur**  \n   - Le licenciement doit être prononcé conformément aux procédures fixées par le règlement intérieur de l’entreprise.  \n   - *Loi n° 91‑29, art. 73‑2* : « Le licenciement prévu à l’article 73 ci‑above est prononcé dans le respect des procédures fixées par le règlement intérieur. Celles‑ci prévoient obligatoirement la notification écrite de la décision de licenciement, l’audition par l’employé ».  \n\n2. **Notification écrite**  \n   - L’employeur doit notifier par écrit la décision de licenciement au salarié.  \n\n3. **Audition du salarié**  \n   - Avant de prononcer le licenciement, le salarié doit être entendu (audition) afin de lui permettre de présenter ses observations.  \n\n4. **Absence de délai‑congé et d’indemnités**  \n   - Lorsque la faute est qualifiée de grave, le licenciement s’opère sans délai‑congé ni indemnités ; le droit à un délai‑congé ne s’applique que lorsque aucune faute grave n’est retenue.  \n   - *Loi n° 90‑11, art. 73‑5* : « Le licenciement ouvre droit, pour le travailleur qui n’a pas commis de faute grave, à un délai‑congé dont la durée minimale est fixée dans les accords ou conventions collectives ».  \n\n**Synthèse**  \nUn employeur peut licencier un salarié pour faute grave uniquement lorsque l’acte reproché répond aux critères de gravité définis à l’art. 73‑1 (circonstances, étendue, préjudice, conduite) et correspond à l’une des catégories d’actes énumérées à l’art. 73 (refus d’exécuter des instructions, divulgation d’informations professionnelles, etc.). Le licenciement doit être réalisé dans le cadre des procédures prévues par le règlement intérieur : notification écrite, audition du salarié, et il s’effectue sans délai‑congé ni indemnités, conformément aux dispositions sus‑citées.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**1. Conditions pour licencier un salarié pour faute grave**\n\n- **Définition de la faute grave**  \n  La faute grave est caractérisée, selon la version modifiée de l’article 73 de la loi n° 90‑11 (modifiée par la loi n° 91‑29, art. 2), par les actes suivants :  \n  - Refus, sans motif valable, d’exécuter les instructions liées aux obligations professionnelles ou susceptibles de porter préjudice à l’entreprise ;  \n  - Divulgation d’informations professionnelles (techniques, technologies, processus, modes d’organisation, documents internes) non autorisée ;  \n  - Participation à un arrêt collectif de travail en violation de la législation ;  \n  - Actes de violence ;  \n  - Dégâts matériels intentionnels aux biens de l’entreprise ;  \n  - Refus d’exécuter un ordre de réquisition légal ;  \n  - Consommation d’alcool ou de drogue sur le lieu de travail.  \n  *(Loi 90‑11, art. 73 – version v2, modifiée par loi 91‑29, art. 2)*  \n\n- **Critères de qualification de la faute grave**  \n  Lors de la détermination de la faute grave, l’employeur doit tenir compte :  \n  - des circonstances dans lesquelles la faute s’est produite,  \n  - de son étendue et de son degré de gravité,  \n  - du préjudice causé,  \n  - de la conduite du travailleur jusqu’à la date de la faute, notamment vis‑à‑vis du patrimoine de l’organisme employeur.  \n  *(Loi 90‑11, art. 73‑1 – complété par loi 91‑29, art. 3)*  \n\n**2. Garanties et procédures à respecter**\n\n- **Respect du règlement intérieur**  \n  Le licenciement pour faute grave doit être prononcé « dans le respect des procédures fixées par le règlement intérieur ».  \n  *(Loi 90‑11, art. 73‑2 – complété par loi 91‑29, art. 3)*  \n\n- **Notification écrite**  \n  Le règlement intérieur impose obligatoirement la notification écrite de la décision de licenciement.  \n\n- **Audition du salarié**  \n  Avant la décision, le salarié doit être entendu par l’employeur. Il peut se faire assister d’un travailleur de son choix appartenant à l’organisme employeur.  \n  *(Loi 90‑11, art. 73‑2 – complété par loi 91‑29, art. 3)*  \n\n- **Présomption d’abus**  \n  Tout licenciement individuel intervenu en violation des dispositions de la loi est présumé abusif, à charge pour l’employeur d’apporter la preuve du contraire.  \n  *(Loi 90‑11, art. 73‑3 – complété par loi 91‑29, art. 3)*  \n\n- **Recours du salarié**  \n  En cas de licenciement présumé abusif ou effectué en violation des procédures légales ou conventionnelles obligatoires, le salarié peut introduire une demande d’annulation de la décision de licenciement et/ou de dommages‑intérêts devant la juridiction compétente, qui statue en premier et dernier ressort.  \n  *(Loi 90‑11, art. 73‑4 – complété par loi 91‑29, art. 3)*  \n\n- **Délai‑congé (pour les salariés n’ayant pas commis de faute grave)**  \n  Si le salarié n’a pas commis de faute grave, le licenciement ouvre droit à un délai‑congé dont la durée minimale est fixée par les accords ou conventions collectives.  \n  *(Loi 90‑11, art. 73‑5)*  \n\n**Résumé**  \nUn employeur ne peut licencier pour faute grave que si le comportement du salarié correspond à l’une des catégories énumérées à l’article 73 (modifié par loi 91‑29, art. 2) et si, lors de la qualification, il a pris en compte les critères de l’article 73‑1. Le licenciement doit suivre les procédures du règlement intérieur : notification écrite, audition du salarié avec droit d’assistance (art. 73‑2). Le non‑respect de ces exigences entraîne une présomption d’abus (art. 73‑3) et ouvre la voie à un recours judiciaire (art. 73‑4). Si aucune faute grave n’est retenue, le salarié bénéficie d’un délai‑congé (art. 73‑5).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "La réponse avec règles ajoute des garanties importantes : le droit à l'assistance du travailleur lors de son audition, la présomption de licenciement abusif et les recours judiciaires prévus aux articles 73-3 et 73-4."
+  },
+  {
+    "question_id": 5,
+    "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-04_2",
+      "fr_loi-90-04_19",
+      "fr_loi-90-04_3",
+      "fr_loi-90-04_5",
+      "fr_loi-90-04_1"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "Selon la loi algérienne n° 90‑04 relative aux conflits individuels de travail, la procédure à suivre par un salarié qui souhaite contester son licenciement est la suivante :\n\n1. **Identifier le différend comme un conflit individuel de travail**  \n   - *Loi 90‑04, art. 2* : « Constitue un conflit individuel de travail… tout différend de travail opposant un travailleur salarié et un employeur… ».\n\n2. **Recourir aux procédures internes de règlement prévues par l’employeur**  \n   - *Loi 90‑04, art. 3* : « Les procédures internes de règlement de conflits individuels de travail au sein de l’organisme employeur peuvent être fixées dans les conventions et accords collectifs de travail. »\n\n3. **Après épuisement des procédures internes, saisir le bureau de conciliation**  \n   - *Loi 90‑04, art. 19* : « Tout différend individuel de travail doit, avant toute action judiciaire, faire l’objet d’une tentative de conciliation devant le bureau de conciliation… ».  \n   - Cette étape est obligatoire sauf dans les cas d’exonération prévus (défendeur résidant à l’étranger, faillite ou règlement judiciaire de l’employeur, ou lorsque les parties sont des fonctionnaires régis par un statut spécial).\n\n4. **En cas d’échec de la conciliation ou d’exonération, saisir l’inspecteur du travail**  \n   - *Loi 90‑04, art. 5* : « Après épuisement des procédures de règlement interne des conflits individuels de travail au sein de l’organisme employeur, le travailleur peut saisir l’inspecteur du travail conformément aux procédures fixées par la présente loi. »\n\n5. **Si la conciliation n’aboutit pas, engager une action judiciaire**  \n   - La loi prévoit que la tentative de conciliation doit précéder toute action judiciaire (art. 19). Après le refus ou l’échec de la conciliation, le salarié peut alors porter le litige devant les tribunaux compétents en matière sociale.\n\nEn résumé, le salarié doit :  \n- Vérifier que son litige relève d’un conflit individuel de travail (art. 2) ;  \n- Utiliser les voies de règlement interne prévues par les conventions ou accords collectifs (art. 3) ;  \n- Faire une demande de conciliation auprès du bureau de conciliation (art. 19) ;  \n- Le cas échéant, saisir l’inspecteur du travail après épuisement des procédures internes (art. 5) ;  \n- Enfin, si la conciliation échoue, engager une procédure judiciaire.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Procédure à suivre :**\n\n1. **Vérifier les procédures internes de l’entreprise**  \n   - Selon l’article 3 de la loi 90‑04, les procédures internes de règlement des conflits individuels de travail peuvent être prévues dans les conventions ou accords collectifs de travail. Le salarié doit donc d’abord tenter de résoudre le différend (licenciement) en suivant ces procédures internes, le cas échéant.  \n   *« Art. 3 — Les procédures internes de règlement de conflits individuels de travail au sein de l’organisme employeur peuvent être fixées dans les conventions et accords collectifs de travail. »* (loi 90‑04, art. 3)\n\n2. **Saisir l’inspecteur du travail après épuisement des voies internes**  \n   - Si le conflit n’est pas réglé par les procédures internes, l’article 5 prévoit que le travailleur peut saisir l’inspecteur du travail conformément aux dispositions de la loi.  \n   *« Art. 5 — Après épuisement des procédures de règlement interne des conflits individuels de travail au sein de l’organisme employeur, le travailleur peut saisir l’inspecteur du travail conformément aux procédures fixées par la présente loi. »* (loi 90‑04, art. 5)\n\n3. **Tentative de conciliation devant le bureau de conciliation**  \n   - Avant toute action judiciaire, l’article 19 impose une tentative de conciliation devant le bureau de conciliation. Cette étape est obligatoire sauf dans les cas d’exception (défendeur résidant à l’étranger, faillite ou règlement judiciaire de l’employeur).  \n   *« Art. 19 — Tout différend individuel de travail doit, avant toute action judiciaire, faire l’objet d’une tentative de conciliation devant le bureau de conciliation. […] Sont exclus du champ de compétence des bureaux de conciliation les différends individuels de travail auxquels sont parties les fonctionnaires et agents régis par le statut applicable aux institutions et administrations publiques. »* (loi 90‑04, art. 19)\n\n4. **Définition du conflit** (pour rappel)  \n   - L’article 2 définit le « conflit individuel de travail » comme tout différend entre un travailleur salarié et son employeur portant sur l’exécution du contrat de travail, non résolu par les procédures internes.  \n   *« Art. 2 — Constitue un conflit individuel de travail… tout différend de travail opposant un travailleur salarié et un employeur… si ce différend n’est pas résolu dans le cadre des procédures de règlement au sein des organismes employeurs. »* (loi 90‑04, art. 2)\n\n**Synthèse**  \nLe salarié doit d’abord recourir aux éventuelles procédures internes prévues par les conventions ou accords collectifs (art. 3). Si le licenciement n’est pas résolu, il saisit l’inspecteur du travail (art. 5). Ensuite, il doit demander une conciliation devant le bureau de conciliation avant d’engager toute action judiciaire (art. 19), sauf si l’une des exceptions prévues s’applique.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "La réponse avec règles présente plus clairement l'ordre des démarches : procédures internes, saisine de l'inspecteur du travail, puis tentative de conciliation obligatoire avant toute action judiciaire, sous réserve des exceptions légales."
+  },
+  {
+    "question_id": 6,
+    "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_8",
+      "fr_loi-90-11_11",
+      "fr_loi-90-11_14",
+      "fr_loi-90-11_137",
+      "fr_loi-90-11_9"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "Oui, un contrat de travail peut être valable même s’il n’est pas établi par écrit.\n\n- **Loi 90‑11, article 8** : « La relation de travail prend naissance par le contrat écrit ou non écrit. »  \n  → La relation de travail existe dès que le salarié travaille pour le compte d’un employeur, que le contrat soit écrit ou non.\n\n- **Loi 90‑11, article 11** : « Lorsqu’il n’existe pas un contrat de travail écrit, la relation de travail est présumée établie pour une durée indéterminée. »  \n  → En l’absence de forme écrite, le contrat est présumé à durée indéterminée, ce qui confirme sa validité.\n\n- **Loi 90‑11, article 9** : « Le contrat de travail est établi dans les formes qu’il convient aux parties contractantes d’adopter. »  \n  → Les parties peuvent choisir la forme (écrite ou autre) qui convient, sans que cela rende le contrat nul.\n\nAinsi, le droit du travail algérien reconnaît la validité d’un contrat de travail même lorsqu’il n’est pas rédigé par écrit, sous réserve qu’il respecte les dispositions légales et les droits des travailleurs.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Oui. Selon le droit du travail algérien, un contrat de travail n’a pas besoin d’être rédigé par écrit pour être valable :\n\n- **Loi 90‑11, article 8** : « La relation de travail prend naissance par le contrat **écrit ou non écrit**… » – la relation de travail peut donc être constituée d’un contrat oral.  \n- **Loi 90‑11, article 11** : « Lorsqu’il n’existe pas un contrat de travail **écrit**, la relation de travail est présumée établie pour une durée indéterminée. » – l’absence d’écrit n’entraîne pas la nullité du contrat, elle entraîne simplement la présomption d’une durée indéterminée.  \n- **Loi 90‑11, article 9** : « Le contrat de travail est établi dans les **formes qu’il convient aux parties contractantes d’adopter**. » – les parties sont libres de choisir la forme du contrat, y compris une forme orale.\n\nCes dispositions montrent que le contrat de travail est valable même lorsqu’il n’est pas établi par écrit, sous réserve qu’il respecte les autres exigences légales (contenu, droits des travailleurs, etc.).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses donnent la même conclusion juridique et s'appuient sur les mêmes dispositions des articles 8, 9 et 11 de la loi 90-11."
+  },
+  {
+    "question_id": 7,
+    "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_12",
+      "fr_loi-90-04_12",
+      "fr_loi-90-11_31",
+      "fr_loi-90-11_13",
+      "fr_ordonnance-96-21_2"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R10"
+    ],
+    "answer_without_rules": "Non. En droit algérien, l’employeur ne peut pas recourir librement à un contrat de travail à durée déterminée (CDD). Le CDD ne peut être conclu que dans les cas expressément prévus par la loi :\n\n- **Lorsque le travailleur est recruté pour l’exécution d’un travail lié à des contrats de travaux ou de prestations non renouvelables** ;  \n- **Lorsque le CDD sert à remplacer le titulaire d’un poste qui s’absente temporairement, l’employeur étant tenu de conserver le poste de travail** ;  \n- **Lorsque l’organisme employeur doit effectuer des travaux périodiques à caractère discontinu** ;  \n- **Lorsque le recours est justifié par un surcroît de travail ou par des motifs saisonniers** ;  \n- **Lorsque l’activité ou l’emploi est à durée limitée ou, par nature, temporaire**.  \n\nCes conditions sont énoncées dans **loi n° 90‑11, article 12** :  \n\n> « Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci‑après : … (énumération ci‑dessus) … Dans l’ensemble des cas, le contrat de travail précisera la durée de la relation de travail. » [Passage 1]\n\nLe **décret n° 96‑21, article 2** précise que l’inspecteur du travail doit vérifier que le CDD a bien été conclu pour l’un des cas cités à l’article 12 de la loi 90‑11 et que la durée prévue correspond à l’activité pour laquelle le travailleur a été recruté :  \n\n> « … l’inspecteur du travail territorialement compétent s’assure que le contrat de travail à durée déterminée est conclu pour l’un des cas expressément cités par l’article 12 de la présente loi, et que la durée prévue au contrat correspond à l’activité pour laquelle le travailleur a été recruté. » [Passage 5]\n\nAinsi, le recours au CDD est strictement limité aux situations prévues par la législation et ne peut être utilisé de façon libre ou arbitraire.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Non. En Algérie, l’employeur ne peut pas recourir librement à un contrat de travail à durée déterminée ; son usage est strictement limité aux cas prévus par la législation.\n\n**Cas où le contrat à durée déterminée est autorisé**\n\n- **Exécution d’un travail lié à des contrats de travaux ou de prestations non renouvelables** ;  \n- **Remplacement d’un titulaire d’un poste qui s’absente temporairement**, l’employeur devant conserver le poste ;  \n- **Réalisation de travaux périodiques à caractère discontinu** ;  \n- **Surcroît de travail ou motifs saisonniers** ;  \n- **Activités ou emplois à durée limitée ou qui sont par nature temporaires**.\n\nCes conditions sont énoncées dans :\n\n- **Loi n° 90‑11 du 21 avril 1990, article 12** (version v2, complétée par l’ordonnance 96‑21 du 9 juillet 1996) : « Le contrat de travail peut être conclu pour une durée déterminée… dans les cas expressément prévus ci‑après : … » (voir le texte du *Chunk 1*).  \n\n- **Loi n° 96‑21 du 10 juillet 1996, article 2**, qui complète l’article 12 de la loi 90‑11 en rappelant notamment le critère « activités ou emplois à durée limitée ou qui sont par nature temporaires » (voir le *Chunk 5*).\n\nPar ailleurs, l’article 12 bis introduit par la même ordonnance précise que l’inspecteur du travail doit vérifier que le contrat à durée déterminée a bien été conclu pour l’un des cas cités ci‑dessus et que la durée prévue correspond à l’activité pour laquelle le travailleur a été recruté (voir *Chunk 5*).\n\nEn résumé, le recours à un contrat à durée déterminée n’est autorisé que lorsqu’il répond à l’une des situations listées ci‑dessus ; en dehors de ces cas, le contrat doit être à durée indéterminée.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "La réponse avec règles précise le contrôle exercé par l'inspecteur du travail et mentionne l'article 12 bis. Elle conserve les cinq cas légaux autorisant le recours au CDD. La référence à l'ordonnance 96-21 doit toutefois être vérifiée dans la citation."
+  },
+  {
+    "question_id": 8,
+    "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_41",
+      "fr_loi-90-11_39",
+      "fr_loi-90-11_42",
+      "fr_loi-90-11_73-6",
+      "fr_loi-90-11_46"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4",
+      "R6",
+      "R10"
+    ],
+    "answer_without_rules": "Oui. Selon la législation algérienne du travail, tout travailleur a droit à un congé annuel rémunéré :\n\n- **Loi 90‑11, article 39** : « Tout travailleur a droit à un congé annuel rémunéré par l’employeur. Toute renonciation par le travailleur à tout ou partie de son congé est nulle et de nul effet. »\n\nLa durée de ce congé est fixée ainsi :\n\n- **Loi 90‑11, article 41** : « Le congé rémunéré est calculé à raison de deux jours et demi par mois de travail sans que la durée globale ne puisse excéder trente jours calendaires par année de travail. »\n\nAinsi, le salarié bénéficie d’un congé annuel payé calculé à **2,5 jours** de congé pour chaque mois effectivement travaillé, avec un **plafond de 30 jours calendaires** pour une année de travail.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Oui. Selon la législation algérienne du travail, tout travailleur a droit à un congé annuel rémunéré :\n\n- **Loi 90‑11, article 39** : « Tout travailleur a droit à un congé annuel rémunéré par l’employeur. Toute renonciation par le travailleur à tout ou partie de son congé est nulle et de nul effet. »\n\nLa durée de ce congé est fixée comme suit :\n\n- **Loi 90‑11, article 41** : « Le congé rémunéré est calculé à raison de deux jours et demi par mois de travail sans que la durée globale ne puisse excéder trente jours calendaires par année de travail. »\n\nAinsi, un salarié bénéficie d’un congé annuel payé, calculé à raison de **2,5 jours** pour chaque mois effectivement travaillé, avec un **plafond de 30 jours calendaires** au cours d’une même année de travail. (Article 46 précise les périodes prises en compte pour le calcul, mais la règle de calcul principale est celle de l’article 41.)",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "Les deux réponses donnent correctement le droit au congé annuel rémunéré et la règle de calcul de 2,5 jours par mois, dans la limite de 30 jours. La réponse avec règles signale également le rôle de l'article 46 dans le calcul."
+  },
+  {
+    "question_id": 9,
+    "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_63",
+      "fr_loi-90-11_74",
+      "fr_loi-90-11_136",
+      "fr_loi-90-11_62",
+      "fr_loi-90-11_31"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "answer_without_rules": "**Oui, l’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.**  \n\n- **Accord mutuel requis** : l’article 63 de la loi 90‑11 dispose que « les clauses et la mesure du contrat de travail peuvent être modifiées **par la volonté commune du travailleur et de l’employeur** ». Ainsi, toute modification doit résulter d’un accord entre les deux parties ; l’employeur ne peut pas imposer seul une modification. 【Passage 1】  \n\n- **Principe de faveur du salarié** : l’article 62 précise que le contrat n’est modifié « lorsque la loi, la réglementation, les conventions ou accords collectifs énoncent des règles **plus favorables aux travailleurs** que celles qui y sont stipulées ». Donc, même avec l’accord du salarié, la modification ne peut pas être moins avantageuse que le régime légal ou conventionnel. 【Passage 4】  \n\n- **Nullité des clauses contraires à la loi** : l’article 136 stipule que « toute clause d’un contrat de travail, contraire aux dispositions législatives et réglementaires, est **nulle et de nul effet** et remplacée de plein droit par les dispositions de la présente loi ». Une modification qui violerait la législation (durée du travail, rémunération, etc.) serait donc automatiquement annulée. 【Passage 3】  \n\n- **Modification en cas de changement d’employeur** : l’article 74 prévoit que, si l’organisme employeur change juridiquement, « toutes les relations de travail en cours subsistent entre le nouvel employeur et les travailleurs » et que « toute modification éventuelle… ne peut intervenir que **par voie de négociation collective** ». Cela confirme que le pouvoir de modification reste encadré et ne peut être exercé de façon unilatérale. 【Passage 2】  \n\n### Limites juridiques du pouvoir de modification de l’employeur  \n\n1. **Nécessité d’un accord commun** (art. 63).  \n2. **Respect du principe de faveur** : la modification doit être au moins aussi favorable que les dispositions légales ou conventionnelles (art. 62).  \n3. **Conformité aux normes légales et réglementaires** : toute clause contraire est nulle (art. 136).  \n4. **Recours à la négociation collective** lorsqu’il s’agit de changements liés à la situation juridique de l’employeur (art. 74).  \n\n### Droits du salarié  \n\n- **Refuser une modification unilatérale** qui ne repose pas sur un accord mutuel.  \n- **Exiger le respect du principe de faveur** : aucune modification ne peut le désavantager par rapport aux dispositions légales ou aux conventions collectives.  \n- **Faire déclarer nulle toute clause ou modification illégale** (art. 136) et demander son remplacement par les dispositions légales applicables.  \n- **Faire valoir le maintien de son contrat** en cas de changement d’employeur, sauf si la modification est négociée collectivement conformément à l’art. 74.  \n\nEn résumé, le pouvoir de l’employeur de modifier le contrat de travail est strictement limité : il ne peut le faire que d’un commun accord, dans le respect du principe de faveur et des règles légales, sous peine de nullité de la clause modifiée. Le salarié conserve le droit de refuser toute modification unilatérale, de contester les clauses illégales et de faire appliquer les dispositions protectrices prévues par la loi.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Oui, l’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.**  \n\nLes seules possibilités de modification sont strictement encadrées par la loi 90‑11 :\n\n| Limite juridique | Disposition légale |\n|------------------|--------------------|\n| **Consentement mutuel** – Les clauses du contrat ne peuvent être modifiées que « par la volonté commune du travailleur et de l’employeur » (art. 63, loi 90‑11). | *loi 90‑11, art. 63* |\n| **Modification imposée par la loi ou les conventions** – Le contrat est modifié uniquement lorsque « la loi, la réglementation, les conventions ou accords collectifs énoncent des règles plus favorables aux travailleurs » (art. 62, loi 90‑11). | *loi 90‑11, art. 62* |\n| **Respect des normes législatives et réglementaires** – Toute clause contraire aux dispositions législatives et réglementaires est nulle et remplacée de plein droit par les dispositions de la loi (art. 136, loi 90‑11). | *loi 90‑11, art. 136* |\n| **Changement de l’employeur** – En cas de modification de la situation juridique de l’organisme employeur, les relations de travail subsistent avec le nouvel employeur et aucune modification ne peut intervenir que « par voie de négociation collective » (art. 74, loi 90‑11). | *loi 90‑11, art. 74* |\n\n### Conséquences pour le salarié\n\n1. **Droit de refuser une modification unilatérale** : si l’employeur impose une clause qui n’est pas le fruit d’un accord commun, qui n’est pas prévue par la loi ou par un accord collectif plus favorable, le salarié peut s’y opposer et maintenir les termes initiaux du contrat.  \n\n2. **Protection contre les clauses illégales** : toute clause introduite qui contrevient aux dispositions législatives ou réglementaires est nulle (art. 136) et le salarié continue de bénéficier des dispositions légales applicables.  \n\n3. **Recours à la négociation collective** : lorsqu’une modification nécessite l’intervention d’un accord collectif (ex. : changement d’employeur, modification des conditions de travail), le salarié est protégé par le droit de négociation collective et par la consultation des représentants du personnel (art. 74).  \n\n4. **Principe de faveur** : les modifications imposées par la loi ou les accords collectifs doivent être **plus favorables** aux travailleurs que les dispositions antérieures (art. 62) ; ainsi, le salarié ne peut être désavantagé par une modification unilatérale.  \n\nEn résumé, l’employeur ne peut modifier les clauses essentielles du contrat de travail que **avec l’accord du salarié**, ou **dans le cadre d’une disposition légale ou d’un accord collectif plus favorable** aux travailleurs. Toute modification unilatérale contraire à ces exigences est nulle (art. 136) et le salarié conserve ses droits tels que prévus par la loi 90‑11.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses exposent le principe du consentement mutuel, les limites légales à la modification du contrat et les droits du salarié. La différence porte principalement sur la présentation."
+  },
+  {
+    "question_id": 10,
+    "question": "Que doit faire l'inspecteur du travail lorsqu'il constate une violation flagrante de la législation par l'employeur, et de quel délai l'employeur dispose-t-il pour se mettre en conformité ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-03_12",
+      "fr_loi-90-03_9",
+      "fr_loi-88-07_31",
+      "fr_loi-90-03_11",
+      "fr_loi-90-11_134"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "answer_without_rules": "Selon l’article 12 de la loi 90‑03 :\n\n- **Obligation de l’inspecteur** : lorsqu’il constate une violation flagrante de dispositions impératives, il impose à l’employeur de se conformer à la législation.  \n- **Délai accordé à l’employeur** : l’inspecteur fixe un délai qui ne peut excéder **huit (8) jours** pour que l’employeur exécute cette obligation.  \n- **Conséquence en cas de non‑respect** : si l’employeur ne s’y conforme pas dans ce délai, l’inspecteur dresse un procès‑verbal et saisit la juridiction compétente, qui statue dès la première audience par une décision exécutoire (loi 90‑03, art. 12).",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Lorsque l’inspecteur du travail constate une violation flagrante de dispositions impératives des lois et règlements, il doit **imposer à l’employeur l’obligation de se conformer** à ces dispositions. Il fixe alors à l’employeur un **délai maximal de huit (8) jours** pour mettre en conformité l’entreprise ; à défaut d’exécution dans ce délai, l’inspecteur dresse un procès‑verbal et saisit la juridiction compétente (loi n° 90‑03, art. 12).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses indiquent correctement l'obligation de mise en conformité, le délai maximal de huit jours et la procédure à suivre en cas de non-respect."
+  },
+  {
+    "question_id": 11,
+    "question": "Comment est composé le bureau de conciliation et qui en assure la présidence ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-04_6",
+      "fr_loi-90-04_9",
+      "fr_loi-90-04_14",
+      "fr_loi-90-04_11",
+      "fr_loi-90-04_7"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "Le bureau de conciliation est composé de **deux (2) membres représentant les travailleurs et de deux (2) membres représentant les employeurs**.  \nLa présidence du bureau est assurée **alternativement, par période de six (6) mois, d’abord par un membre parmi les travailleurs, puis par un membre parmi les employeurs**.  \n\n*Source : loi 90‑04, article 6.*",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Le bureau de conciliation est **composé de deux (2) membres représentant les travailleurs et de deux (2) membres représentant les employeurs**.  \n\nLa **présidence du bureau** est assurée **alternativement, par période de six (6) mois**, d’abord par un membre parmi les travailleurs, puis par un membre parmi les employeurs.  \n\n*Source : loi 90‑04, article 6.*",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses donnent exactement la même composition du bureau de conciliation et la même règle de présidence alternée tous les six mois."
+  },
+  {
+    "question_id": 12,
+    "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-88-07_13",
+      "fr_loi-88-07_16",
+      "fr_loi-88-07_14",
+      "fr_loi-90-11_7",
+      "fr_loi-88-07_11"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "**Obligations de l’employeur en matière de médecine du travail :**\n\n1. **Assurer la prise en charge de la médecine du travail**  \n   - *Loi n° 88‑07, art. 13* : « La médecine du travail constitue une obligation de l’organisme employeur. Elle est à la charge de celui‑ci. »\n\n2. **Mettre en place un service de médecine du travail conforme aux normes réglementaires**  \n   - *Loi n° 88‑07, art. 14* : « En application des dispositions de l’article 13 ci‑above, l’organisme employeur est tenu de mettre en place un service de médecine du travail, conformément à des normes fixées par voie réglementaire. »\n\n3. **Lorsque les normes ne l’obligent pas à créer son propre service, l’employeur doit** :  \n   - *Loi n° 88‑07, art. 14* :  \n     - « Soit créer ou participer à la création, sur une base territoriale, d’un service inter‑organismes de médecine du travail ; »  \n     - « Soit établir, selon une convention type, une convention avec le secteur sanitaire. »\n\n4. **Faire appel à la réglementation en vigueur (loi n° 85‑05 du 16 janvier 1985) pour l’exercice de la médecine du travail**  \n   - *Loi n° 88‑07, art. 16* indique que « L'exercice de la médecine du travail est soumis aux dispositions législatives en vigueur, notamment la loi n° 85‑05… », ce qui implique que l’employeur doit se conformer à ces dispositions lorsqu’il organise la médecine du travail.\n\nEn résumé, l’employeur doit financer la médecine du travail, créer ou garantir l’existence d’un service de médecine du travail conforme aux normes, et, le cas échéant, s’associer à un service inter‑organismes ou conclure une convention avec le secteur sanitaire, le tout dans le respect de la législation applicable.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Obligations de l’employeur en matière de médecine du travail :**\n\n1. **Mettre en place la médecine du travail et en assurer le financement**  \n   - *Loi 88‑07, art. 13* : « La médecine du travail constitue une obligation de l’organisme employeur. Elle est à la charge de celui‑ci. »\n\n2. **Organiser le service de médecine du travail conformément aux normes réglementaires**  \n   - *Loi 88‑07, art. 14* : l’employeur doit créer un service de médecine du travail selon les normes fixées par voie réglementaire.  \n\n3. **Lorsque les normes ne l’obligent pas à créer son propre service, l’employeur doit :**  \n   - **a.** Créer ou participer à la création, sur une base territoriale, d’un service inter‑organismes de médecine du travail ;  \n   - **b.** Ou établir, selon une convention type, une convention avec le secteur sanitaire.  \n   (Loi 88‑07, art. 14)\n\n4. **Si le secteur sanitaire ne peut répondre ou ne s’acquitte pas de ses obligations, l’employeur doit conclure une convention, selon le modèle type, avec :**  \n   - Toute structure compétente en médecine du travail ou tout médecin habilité.  \n   (Loi 88‑07, art. 14)\n\n5. **Associer les représentants des travailleurs à toute décision relative à la mise en place de la médecine du travail**  \n   - (Loi 88‑07, art. 14)\n\n6. **Veiller, au-delà des dispositions législatives, à ce que les travaux confiés aux femmes, aux travailleurs mineurs et aux travailleurs handicapés n’exigent pas un effort excédant leur force**  \n   - *Loi 88‑07, art. 11* : « Outre les dispositions législatives en vigueur, l’organisme employeur doit s’assurer que les travaux confiés… n’exigent pas un effort excédant leur force. »\n\nCes dispositions constituent l’ensemble des obligations de l’employeur en matière de médecine du travail telles que prévues par les articles cités de la loi 88‑07 (et l’article 11 relatif à la protection des groupes vulnérables).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "La réponse avec règles ajoute des précisions sur les solutions alternatives d'organisation du service de médecine du travail et sur l'association des représentants des travailleurs. Elle inclut aussi l'article 11, qui concerne plus largement la protection de certains travailleurs."
+  },
+  {
+    "question_id": 13,
+    "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_66",
+      "fr_loi-90-11_64",
+      "fr_loi-90-11_67",
+      "fr_loi-90-11_135",
+      "fr_loi-22-16_3"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "answer_without_rules": "Les motifs légaux de cessation de la relation de travail sont énoncés à l’article 66 de la loi n° 90‑11 du 21 avril 1990 :\n\n- la nullité ou l’abrogation légale du contrat de travail ;  \n- l’arrivée à terme du contrat de travail à durée déterminée ;  \n- la démission ;  \n- le licenciement ;  \n- l’incapacité totale de travail, telle que définie par la législation ;  \n- le licenciement pour compression d’effectifs ;  \n- la cessation d’activité légale de l’organisme employeur ;  \n- la retraite ;  \n- le décès.  \n\n(Lois 90‑11, article 66)",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Les motifs légaux de cessation de la relation de travail sont :\n\n- la nullité ou l’abrogation légale du contrat de travail ;  \n- l’arrivée à terme du contrat de travail à durée déterminée ;  \n- la démission ;  \n- le licenciement ;  \n- l’incapacité totale de travail, telle que définie par la législation ;  \n- le licenciement pour compression d’effectifs ;  \n- la cessation d’activité légale de l’organisme employeur ;  \n- la retraite ;  \n- le décès.  \n\n**Source :** loi 90‑11, article 66.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses reprennent la même liste des motifs de cessation de la relation de travail prévue par l'article 66 de la loi 90-11."
+  },
+  {
+    "question_id": 14,
+    "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-90-11_114",
+      "fr_loi-90-11_115",
+      "fr_ordonnance-96-21_17",
+      "fr_loi-90-11_121",
+      "fr_loi-90-11_116"
+    ],
+    "rules_applied": [
+      "R1",
+      "R4"
+    ],
+    "answer_without_rules": "**Définition**\n\n- **Convention collective** : « un accord écrit sur l’ensemble des conditions d’emploi et de travail pour une ou plusieurs catégories professionnelles » (loi n° 90‑11, art. 114) ; la même définition est reprise dans la modification apportée par la loi n° 96‑21, art. 17 (qui renvoie à l’art. 114 de la loi 90‑11)【Passage 1】【Passage 3】.  \n\n- Elle se distingue de l’**accord collectif**, qui porte uniquement sur un ou plusieurs aspects déterminés des conditions d’emploi et de travail, mais les deux peuvent être liés (art. 114)【Passage 1】【Passage 3】.  \n\n**Champ d’application**\n\n- La convention (ou l’accord) collectif détermine son **champ d’application professionnel et territorial** et peut concerner une ou plusieurs catégories socioprofessionnelles, un ou plusieurs organismes employeurs, avec un caractère **local, régional ou national** (loi n° 90‑11, art. 115)【Passage 2】.  \n\n**Rôle dans la réglementation des conditions de travail**\n\n1. **Fixation des conditions d’emploi et de travail** – en tant qu’accord écrit, elle établit les règles applicables aux salariés (salaires, durée du travail, congés, sécurité, etc.) pour les catégories concernées (art. 114).  \n\n2. **Lien contractuel entre employeur et représentants syndicaux** – les conventions sont conclues entre l’employeur et les représentants syndicaux des travailleurs, ou entre un groupe d’employeurs et les organisations syndicales représentatives des travailleurs (art. 114)【Passage 1】【Passage 3】.  \n\n3. **Portée hiérarchique** – chaque organisme employeur peut disposer d’une convention (ou d’un accord) **d’entreprise** ou être partie prenante d’une convention d’un rang supérieur (art. 121)【Passage 4】.  \n\n4. **Engagement des employeurs multiples** – lorsqu’une convention collective concerne plusieurs employeurs, ceux‑ci ne sont engagés que si les représentants des travailleurs et des employeurs de tous les organismes sont parties prenantes ou y adhèrent d’un commun accord (art. 116)【Passage 5】.  \n\nEn résumé, la convention collective est un accord écrit qui définit l’ensemble des conditions d’emploi et de travail pour des catégories professionnelles déterminées, et elle constitue le principal instrument juridique permettant de réglementer ces conditions au niveau de l’entreprise, du secteur ou de la nation, en liant juridiquement employeurs et représentants des salariés.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**Définition**\n\nUne convention collective est « un accord écrit sur l’ensemble des conditions d’emploi et de travail pour une ou plusieurs catégories professionnelles » ; elle peut être complétée ou modifiée par un accord collectif qui porte sur des aspects déterminés des mêmes conditions de travail. (Loi n° 90‑11, art. 114 – version modifiée par l’ordonnance n° 96‑21, art. 17)\n\n**Rôle dans la réglementation des conditions de travail**\n\n1. **Détermination du champ d’application** – La convention collective (ou l’accord collectif) précise son champ d’application professionnel et territorial ; elle peut concerner une ou plusieurs catégories socioprofessionnelles, un ou plusieurs organismes employeurs et revêtir un caractère local, régional ou national. (Loi n° 90‑11, art. 115 – version modifiée par l’ordonnance n° 96‑21)\n\n2. **Mise en place de règles communes** – En fixant par écrit l’ensemble des conditions d’emploi et de travail (horaires, rémunération, sécurité, formation, etc.), la convention collective constitue le cadre juridique qui régit les relations entre l’employeur et les travailleurs concernés.\n\n3. **Lien juridique entre les parties** – Elle lie les employeurs et les représentants syndicaux des travailleurs qui ont participé à la négociation ; lorsqu’elle concerne plusieurs employeurs, elle n’engage ces derniers que si les représentants des travailleurs et des employeurs de chaque organisme en sont parties prenantes ou y adhèrent d’un commun accord. (Loi n° 90‑11, art. 116)\n\n4. **Possibilité d’extension ou d’avenant** – La convention collective peut être complétée par un accord collectif (avenant) qui précise ou ajuste certains aspects des conditions de travail. (Loi n° 90‑11, art. 114)\n\nAinsi, la convention collective constitue l’instrument principal par lequel les conditions d’emploi et de travail sont négociées, définies et appliquées de façon uniforme au sein des catégories professionnelles ou des secteurs concernés.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "degraded",
+    "explanation": "La réponse avec règles améliore la présentation de la définition et du rôle de la convention collective, mais omet la précision sur les conventions d'entreprise et les conventions de rang supérieur mentionnée à l'article 121 dans la réponse sans règles."
+  },
+  {
+    "question_id": 15,
+    "question": "Quelles amendes la loi de finances pour 2018 prévoit-elle en cas d'infraction aux règles d'hygiène, de sécurité et de médecine du travail ?",
+    "retrieved_chunk_ids": [
+      "fr_loi-17-11_98",
+      "fr_loi-88-07_37",
+      "fr_loi-90-11_141",
+      "fr_loi-90-11_147",
+      "fr_loi-90-11_145"
+    ],
+    "rules_applied": [
+      "R9",
+      "R4"
+    ],
+    "answer_without_rules": "Les passages fournis ne comportent aucune disposition relative à la loi de finances pour 2018 ; ils traitent uniquement des articles des lois 88‑07 et 90‑11 ainsi que de leurs modifications par la loi 17‑11. Par conséquent, les sources disponibles ne contiennent pas assez d’informations pour répondre à la question.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "Les sources disponibles ne contiennent pas d’information suffisante sur les amendes prévues par la loi de finances pour 2018 en cas d’infraction aux règles d’hygiène, de sécurité et de médecine du travail.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux reponses sont fausses de la meme facon : elles affirment que les passages ne contiennent pas les montants, alors que le passage 1 (loi 17-11, art. 98) les donne (10.000 a 20.000 DA ; 40.000 a 50.000 DA en cas de recidive). Cause : generation, le modele ne relie pas « loi de finances pour 2018 » a la loi 17-11."
+  },
+  {
+    "question_id": 16,
+    "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-90-11_157",
+      "ar_loi-91-29_preambule",
+      "ar_ordonnance-96-21_preambule",
+      "ar_loi-90-11_preambule",
+      "ar_ordonnance-97-02_preambule"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "القانون الأساسي الذي ينظم علاقات العمل في الجزائر هو **القانون رقم 90‑11 المتعلق بعلاقات العمل**.  \nصدر هذا القانون في **26 رمضان عام 1410 هجرياً، الموافق 21 أبريل 1990 ميلادياً**【Passage 4】.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "القانون الأساسي الذي ينظم علاقات العمل في الجزائر هو **القانون رقم 90‑11 المتعلق بعلاقات العمل**.  \nصدر هذا القانون في **26 رمضان عام 1410 هـ الموافق 21 أبريل 1990**.  \n\n**المصدر:** loi 90‑11, article préambule (Passage 4).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses identifient correctement la loi 90-11 relative aux relations de travail et donnent la même date de promulgation."
+  },
+  {
+    "question_id": 17,
+    "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+    "retrieved_chunk_ids": [
+      "ar_ordonnance-96-21_11",
+      "ar_ordonnance-96-21_10",
+      "ar_loi-91-29_1",
+      "ar_ordonnance-96-21_19",
+      "ar_loi-91-29_2"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "القانون رقم 91‑29 يهدف إلى تعديل وإتمام المادة 73 من القانون رقم 90‑11 المتعلق بعلاقات العمل (المادة الأولى) [Passage 3]، كما يذكر النص أن المادة 2 من هذا القانون «تعدل المادة 73 من القانون رقم 90‑11 … كما يلي» [Passage 5].  \n\nمع ذلك، لا تتضمن المصادر المتوفرة نصّ التعديلات الفعليّة التي أُدخلت على المادة 73، لذا لا يمكن تحديد مضمون هذه التعديلات من المعلومات المتاحة.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "القانون رقم 91‑29 يُدخل تعديلًا على القانون رقم 90‑11، وتحديدًا على المادة 73 منه.  \n\n- **المادة الأولى** من القانون رقم 91‑29 تنص على أن هدف هذا القانون هو تعديل وإتمام المادة 73 من القانون رقم 90‑11 المتعلق بعلاقات العمل. (قانون 91‑29، المادة 1)  \n- **المادة الثانية** من القانون رقم 91‑29 تُعيد صياغة المادة 73 من القانون رقم 90‑11 وتُعدلها كما يأتي. (قانون 91‑29، المادة 2)  \n\nالمصادر لا تتضمن نصّ التعديل الفعلي للمادة 73، لذا لا يمكن تحديد تفاصيل ما تم تغييره بالضبط. ما هو متوفر هو أن القانون 91‑29 يهدف إلى تعديل وإكمال المادة 73 من القانون 90‑11.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses identifient correctement l'objectif de la loi 91-29 : modifier et compléter l'article 73 de la loi 90-11. Cependant, aucune ne présente le contenu réel des modifications, faute d'informations suffisantes dans les passages récupérés. La réponse avec règles n'apporte donc pas d'amélioration substantielle."
+  },
+  {
+    "question_id": 18,
+    "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-90-11_22",
+      "ar_ordonnance-97-03_2",
+      "ar_ordonnance-97-03_1",
+      "ar_loi-90-11_33",
+      "ar_ordonnance-97-03_8"
+    ],
+    "rules_applied": [
+      "R3",
+      "R4"
+    ],
+    "answer_without_rules": "وفقًا للمادة 2 من الأمر رقم 97‑03 تُحدَّد المدة القانونية الأسبوعية للعمل بأربعين (40) ساعة في ظروف العمل العادية وتوزَّع على خمسة أيام عمل على الأقل【Passage 2】. وهذا يُغيّر المدة التي نصّ عليها المادة 22 من القانون رقم 90‑11 والتي كانت تُحدِّد أربعًا وأربعين (44) ساعة أسبوعيًا【Passage 1】.\n\nوبالإضافة إلى ذلك، تنص المادة 8 من الأمر رقم 97‑03 على إلغاء جميع الأحكام المخالفة لهذا الأمر، لاسيما المواد من 22 إلى 26 من القانون رقم 90‑11【Passage 5】. وبالتالي فإن الأمر رقم 97‑03 لا يقتصر على تقليل مدة العمل الأسبوعية إلى 40 ساعة فحسب، بل يُلغي أيضاً المواد 22‑26 من القانون 90‑11 التي كانت تنظم تلك المدة وغيرها من الأحكام المتعلقة بها.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "الأمر رقم 97‑03 غيّر نظام مدة العمل الأسبوعية في الجزائر كما يلي :\n\n1. **تحديد مدة العمل الأسبوعية بـ 40 ساعة**  \n   - نصّ المادة 2 من الأمر رقم 97‑03 يحدد أن «المدة القانونية الأسبوعية للعمل بأربعين (40) ساعة في ظروف العمل العادية، وتوزع هذه المدة على خمسة (5) أيام عمل على الأقل»【Passage 2】【Chunk 2】. وبالتالي يُستبدل النظام السابق الذي كان يحدّد 44 ساعة أسبوعياً بالنظام الجديد الذي يحدّد 40 ساعة.\n\n2. **إلغاء المواد 22 إلى 26 من القانون رقم 90‑11**  \n   - نصّ المادة 8 من الأمر رقم 97‑03 ينص على «إلغاء جميع الأحكام المخالفة لهذا الأمر، لاسيما المواد من 22 إلى 26 من القانون رقم 90‑11…»【Passage 5】【Chunk 5】.  \n   - وهذا يعني أن المادة 22 (التي كانت تنص على مدة 44 ساعة أسبوعياً) وغيرها من المواد 23‑26 من قانون 90‑11 لم تعد سارية المفعول. كما يؤكد محرك القواعد القانونية أن المادة 22 من قانون 90‑11 أُلغيت بموجب المادة 8 من الأمر 97‑03【R3】.\n\n3. **تأثير الإلغاء على النظام السابق**  \n   - بما أن المواد 22‑26 من قانون 90‑11 أُلغيت، فإن النصّ السابق المتعلق بـ«44 ساعة أسبوعياً» (المادة 22) لا يُطبّق بعد صدور الأمر 97‑03. يُطبق الآن النصّ الجديد في المادة 2 من الأمر 97‑03 الذي يحدد 40 ساعة أسبوعياً.  \n\n**ملخص الأثر**  \nالأمر رقم 97‑03 خفض مدة العمل القانونية من 44 ساعة إلى 40 ساعة أسبوعياً في ظروف العمل العادية، وألغى المواد 22‑26 من قانون 90‑11 التي كانت تنظم هذه المدة وغيرها من الأحكام المتعلقة بها.  \n\n*المصادر:*  \n- loi 97‑03, article 2 (Passage 2, Chunk 2)  \n- loi 97‑03, article 8 (Passage 5, Chunk 5)  \n- loi 90‑11, article 22 (abrogé) – إشارة إلى إلغائه بموجب article 8 من ordonnance 97‑03 (R3).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses indiquent correctement la réduction de la durée légale hebdomadaire de 44 à 40 heures et l'abrogation des articles 22 à 26 de la loi 90-11 par l'article 8 de l'ordonnance 97-03. La réponse avec règles est plus détaillée, mais le contenu juridique essentiel est déjà présent dans la réponse sans règles."
+  },
+  {
+    "question_id": 19,
+    "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-22-16_1",
+      "ar_ordonnance-96-21_2",
+      "ar_ordonnance-96-21_11",
+      "ar_ordonnance-96-21_16",
+      "ar_ordonnance-96-21_6"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "- **المادة التي أضافها القانون رقم 22‑16 إلى القانون 90‑11** : المادة الأولى (المادة 1) ؛ حيث يذكر نصّها في **قانون 22‑16، المادة 1** أن هدف هذا القانون هو **تتميم أحكام القانون رقم 90‑11**.  \n\n- **الموضوع الذي تتناوله** : تتعلق المادة الأولى (وبالتالي القانون 22‑16) **بإكمال وتعديل أحكام القانون رقم 90‑11 المتعلق بعلاقات العمل** (أي تنظيم علاقات العمل بين العامل وصاحب العمل).  \n\n**المصدر** : [Passage 1] loi 22‑16, article 1.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "وفقًا للمادة الأولى من القانون رقم 22‑16 (المادة 1 – قانون 22‑16) :\n\n> « المادّة الأولى : يهدف هذا القانون إلى تتميم أحكام القانون رقم 90‑11 المؤرخ في 26 رمضان عام 1410 الموافق 21 أبريل سنة 1990 والمتعلق بعلاقات العمل، المعدل والمتمم. »  \n\n**المادة 1 – قانون 22‑16**  \n\nوبالتالي، فإن القانون رقم 22‑16 يضيف مواد إلى القانون رقم 90‑11 بهدف **تكميل (تتميم) أحكامه** المتعلقة **بعلاقات العمل**.  \n\nالمصادر المتوفرة لا تُحدّد أرقام المواد التي أضيفت بالتحديد، ولا توضح مضمون كل مادة مضافة. لذا لا يمكن استخراج قائمة بالمواد المضافة من النصوص المتاحة. ما يمكن استنتاجه هو أن موضوع الإضافة هو **تعديل وتكميل القانون المتعلق بعلاقات العمل**.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "La réponse sans règles présente à tort l'article 1 de la loi 22-16 comme un article ajouté à la loi 90-11. La réponse avec règles précise que l'article 1 indique seulement l'objectif de compléter la loi et reconnaît que les passages disponibles ne permettent pas d'identifier les numéros des articles ajoutés. Elle évite ainsi une affirmation non justifiée."
+  },
+  {
+    "question_id": 20,
+    "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+    "retrieved_chunk_ids": [
+      "ar_ordonnance-96-21_73-4",
+      "ar_loi-90-11_72",
+      "ar_loi-91-29_73-4",
+      "ar_loi-90-11_69",
+      "ar_loi-91-29_73"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "**حقوق العامل في حالة التسريح التعسفي وفقاً للنصوص القانونية المتوفرة**\n\n1. **طلب إلغاء قرار التسريح**  \n   - يحق للعامل أن يقدم طلباً أمام الجهة القضائية المختصة لإلغاء قرار التسريح إذا كان التسريح مخالفاً للإجراءات القانونية أو للاتفاقية الملزمة (قانون 96‑21، المادة 73‑4).  \n   - كذلك ينص قانون 91‑29 على إمكانية طلب إلغاء القرار أو طلب تعويض عن الضرر أمام المحكمة المختصة (قانون 91‑29، المادة 73‑4).\n\n2. **إعادة الإدماج**  \n   - إذا ألغت المحكمة قرار التسريح، فإنها قد تقرر إما **إعادة إدماج العامل في المؤسسة مع الحفاظ على امتيازاته المكتسبة** (قانون 96‑21، المادة 73‑4).\n\n3. **التعويض المالي في حال رفض أحد الطرفين**  \n   - في حالة رفض أحد الطرفين (العامل أو صاحب العمل) إعادة الإدماج، يلزم صاحب العمل **بدفع تعويض مالي لا يقل عن أجر العامل لمدة ستة (6) أشهر** (قانون 96‑21، المادة 73‑4).\n\n4. **تعويض إضافي وفقاً لقانون 90‑11**  \n   - للعامل المتعاقد بمدة غير محددة الحق في **تعويض عن التسريح** يُحسب على أساس **شهر واحد عن كل سنة خدمة** في المؤسسة، بحد أقصى **خمسة عشر (15) شهراً**، وذلك بعد استنفاد حق الإجازة السنوية المدفوعة (قانون 90‑11، المادة 72).  \n   - يُحسب مبلغ هذا التعويض على أساس **المتوسط الشهري الأفضل للأجور المقبوضة خلال إحدى السنوات الثلاث الأخيرة** (قانون 90‑11، المادة 72).\n\n5. **إمكانية الطعن**  \n   - الحكم الصادر في هذه القضايا **قابل للطعن بالنقض** (قانون 96‑21، المادة 73‑4).\n\n**ملخص**: في حالة التسريح التعسفي يملك العامل الحق في طلب إلغاء القرار أمام المحكمة، وإعادة إدماجه مع الحفاظ على حقوقه، أو الحصول على تعويض لا يقل عن أجر ستة أشهر، بالإضافة إلى التعويض المنصوص عليه في قانون 90‑11 (شهر عن كل سنة خدمة بحد أقصى 15 شهراً). جميع هذه الحقوق قابلة للطعن بالنقض.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**حقوق العامل في حالة التسريح التعسفي وفقاً للنصوص القانونية المتوفرة**\n\n1. **إلغاء قرار التسريح وإعادة الإدماج أو التعويض**  \n   - وفقاً للمادة 73‑4 من قانون 96‑21، إذا كان التسريح مخالفاً للإجراءات القانونية أو للاتفاقية الملزمة، تُلغى المحكمة المختصة (ابتدائيًا ونهائيًا) قرار التسريح.  \n   - تُلزم المحكمة المستخدم إما بـ *إعادة إدماج العامل في المؤسسة مع الحفاظ على امتيازاته المكتسبة*، أو إذا رفض أحد الطرفين ذلك، تُمنح للعامل **تعويض مالي لا يقل عن أجره لمدة ستة (6) أشهر** من العمل، مع عدم الإخلال بأي تعويضات محتملة أخرى.  \n   - الحكم الصادر في هذا الشأن **قابل للطعن بالنقض**.  \n   - **المصدر:** loi 96‑21, article 73‑4.\n\n2. **تعويض إضافي على أساس سنوات الخدمة**  \n   - المادة 72 من قانون 90‑11 تمنح العامل (الموظف بعقد غير محدد) حقًا في **تعويض عن التسريح**، يُحسب على أساس **شهر واحد عن كل سنة خدمة** في الهيئة المستخدمة، بحد أقصى **خمسة عشر (15) شهرًا**، بعد استنفاد حق العطلة السنوية المدفوعة الأجر.  \n   - يُحسب مبلغ هذا التعويض على أساس **المتوسط الشهري الأفضل للأجور المقبوضة خلال إحدى السنوات الثلاث الأخيرة**.  \n   - **المصدر:** loi 90‑11, article 72.\n\n3. **الحق في طلب إلغاء القرار و/أو طلب تعويض عن الضرر**  \n   - وفقاً للمادة 73‑4 من قانون 91‑29، يحق للعامل في حالة التسريح المعتبر تعسيفيًا أو المخالف للإجراءات القانونية أو الاتفاقية اللازمة أن **يقدم طلبًا لإلغاء قرار التسريح** و/أو **يطالب بتعويض عن الضرر الحاصل** أمام الجهة القضائية المختصة، حيث تُثبت المحكمة ذلك بحكم ابتدائي ونهائي.  \n   - **المصدر:** loi 91‑29, article 73‑4.\n\n**ملخص الحقوق:**  \n- إلغاء التسريح غير القانوني.  \n- إما إعادة العامل إلى عمله مع الحفاظ على جميع الامتيازات، أو تعويض لا يقل عن أجر ستة أشهر.  \n- تعويض إضافي يساوي شهرًا عن كل سنة خدمة (حد أقصى 15 شهرًا) محسوبًا على أساس متوسط الأجر الشهري الأفضل للسنوات الثلاث الأخيرة.  \n- إمكانية رفع دعوى أمام المحكمة لإلغاء القرار وطلب تعويض عن الأضرار.  \n\nهذه هي الحقوق المتاحة للعامل وفقاً للنصوص القانونية المذكورة أعلاه.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses présentent les principaux droits du travailleur en cas de licenciement abusif : annulation de la décision, réintégration ou indemnisation d'au moins six mois de salaire, ainsi que l'indemnité prévue à l'article 72 de la loi 90-11. La réponse avec règles améliore surtout l'organisation et la présentation, sans changement substantiel du contenu."
+  },
+  {
+    "question_id": 21,
+    "question": "هل يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-90-04_19",
+      "ar_loi-90-04_28",
+      "ar_loi-90-04_36",
+      "ar_loi-90-04_30",
+      "ar_loi-90-04_5"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "نعم. وفقًا للفقرة الأولى من **المادة 19** من **القانون 90‑04** يجب أن يُعرض كل خلاف فردي خاص بالعمل على مكتب المصالحة في محاولة للصلح قبل أن يُرفع دعوى قضائية أمام المحكمة.  \n\n> «المادة 19: يجب أن يكون كل خلاف فردى خاص بالعمل موضوع محاولة للصلح أمام مكتب المصالحة قبل مباشرة الى دعوى قضائية.»  \n\nتُستثنى من هذا المبدأ الحالات التي يكون فيها المدعى عليه خارج التراب الوطني، أو حالة الإفلاس، أو تسوية قضائية من قبل صاحب العمل، وكذلك الخلافات التي يشارك فيها الموظفون والاعوان الخاضعون للقانون الأساسي للمؤسسات والادارات العمومية.  \n\nوبعد فشل المصالحة (أو استيفاء الاستثناءات) يجوز للطرف المتضرر رفع الدعوى أمام المحكمة الفاصلة في المسائل الاجتماعية وفقًا **المادة 36** من نفس القانون.  \n\n**المراجع:**  \n- loi 90‑04, article 19 (ar)  \n- loi 90‑04, article 36 (ar)",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "نعم، يجب عرض كل خلاف فردي خاص بالعمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة.  \n\n- **المادة 19 من القانون 90‑04** تنص على أن «يجب أن يكون كل خلاف فردى خاص بالعمل موضوع محاولة للصلح أمام مكتب المصالحة قبل مباشرة إلى دعوى قضائية».  \n- كما تُكمل **المادة 36 من القانون 90‑04** القول بأنه «في حالة عدم المصالحة، يرفع الطرف الذي له مصلحة دعوى أمام المحكمة الفاصلة في المسائل الاجتماعية».  \n\nإذن، لا يجوز اللجوء إلى المحكمة إلا بعد محاولة المصالحة أولاً (مع استثناءات محدودة مثل حالة وجود المدعى عليه خارج التراب الوطني أو حالة الإفلاس أو تسوية قضائية من قبل صاحب العمل، وكذلك استثناء الخلافات التي يختص بها الموظفون والاعوان الخاضعون للقانون الأساسي للمؤسسات والادارات العمومية).",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses confirment l'obligation de tenter une conciliation devant le bureau de conciliation avant de saisir le tribunal, conformément à l'article 19 de la loi 90-04. Elles mentionnent également les principales exceptions et la possibilité de saisir le tribunal en cas d'échec de la conciliation."
+  },
+  {
+    "question_id": 22,
+    "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-90-11_6",
+      "ar_loi-90-11_5",
+      "ar_loi-90-11_67",
+      "ar_loi-90-11_63",
+      "ar_loi-90-11_7"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "**حسب القانون رقم 90‑11** :\n\n- **المادة 6** تُحدد الحقوق التي يحق للعمال التمتع بها في إطار علاقة العمل، وهي :\n  1. التشغيل الفعلي.  \n  2. احترام السلامة البدنية والمعنوية وكرامتهم.  \n  3. الحماية من أي تمييز في شغل المنصب بناءً على الأهلية والاستحقاق.  \n  4. التكوين المهني والترقية في العمل.  \n  5. الدفع المنتظم للأجر المستحق.  \n  6. الخدمات الاجتماعية.  \n  7. جميع المنافع المرتبطة بعدد العمل ارتباطاً نوعياً.  \n  *(loi 90‑11, article 6)*  \n\n- **المادة 5** تُذكر مجموعة من الحقوق الأساسية للعمال، وهي :\n  1. ممارسة الحق النقابي.  \n  2. التفاوض الجماعي.  \n  3. المشاركة في الهيئة المستخدمة.  \n  4. الضمان الاجتماعي والتقاعد.  \n  5. الوقاية الصحية والأمن وطب العمل.  \n  6. الراحة.  \n  7. المساهمة في الوقاية من نزاعات العمل وتسويتها.  \n  8. اللجوء إلى الإضراب.  \n  *(loi 90‑11, article 5)*  \n\nإذن، تُلخّص هاتان المادتان الحقوق الأساسية للعامل في إطار علاقة العمل في القانون الجزائري.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "الحقوق الأساسية للعامل **في إطار علاقة العمل** تُحدد في **المادة 6 من القانون 90‑11** كما يلي :\n\n- التشغيل الفعلي.  \n- احترام السلامة البدنية والمعنوية وكرامته.  \n- الحماية من أي تمييز في شغل منصب عمل غير المنصب القائم على أهليته واستحقاقه.  \n- التكوين المهني والترقية في العمل.  \n- الدفع المنتظم للأجر المستحق.  \n- الخدمات الاجتماعية.  \n- كل المنافع المرتبطة بعدد العمل ارتباطاً نوعياً.  \n\n**المصدر:** loi 90‑11, article 6.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "degraded",
+    "explanation": "La réponse sans règles présente les droits mentionnés aux articles 5 et 6 de la loi 90-11. La réponse avec règles se limite à l'article 6 et omet plusieurs droits pertinents mentionnés à l'article 5, notamment le droit syndical, la négociation collective, la sécurité sociale, la retraite et le droit de grève. Elle est donc moins complète."
+  },
+  {
+    "question_id": 23,
+    "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+    "retrieved_chunk_ids": [
+      "ar_ordonnance-97-03_2",
+      "ar_loi-90-11_22",
+      "ar_loi-90-11_43",
+      "ar_ordonnance-97-03_7",
+      "ar_loi-90-11_33"
+    ],
+    "rules_applied": [
+      "R3",
+      "R4"
+    ],
+    "answer_without_rules": "حسب النصوص المتوفرة:\n\n- في **القانون 97‑03، المادة 2**: تُحدَّد المدة القانونية الأسبوعية للعمل بأربعين (40) ساعة في ظروف العمل العادية، وتوزَّع على خمسة (5) أيام عمل على الأقل.  \n  *(loi 97-03, article 2)*  \n\n- في **القانون 90‑11، المادة 22**: المدة القانونية للعمل أربع وأربعون (44) ساعة في الأسبوع أثناء ظروف العمل العادية، وتوزَّع هذه الساعات على خمسة أيام كاملة على الأقل.  \n  *(loi 90-11, article 22)*  \n\nإذن النصوص القانونية المتاحة تشير إلى أن المدة القانونية الأسبوعية للعمل في الجزائر تُحدَّد إما بـ 40 ساعة وفقًا للقانون 97‑03 أو بـ 44 ساعة وفقًا للقانون 90‑11.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "مدة العمل القانونية الأسبوعية في الجزائر هي **أربعون (40) ساعة** تُوزَّع على **خمسة أيام عمل على الأقل**، وذلك وفقًا لـ **المادة 2 من الأمر رقم 97‑03**. [loi 97‑03, article 2]",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "Sans règles, le système présente simultanément les durées de 44 heures et de 40 heures sans résoudre leur contradiction. Avec les règles, il identifie l'abrogation de l'article 22 de la loi 90-11 par l'ordonnance 97-03 et retient correctement la durée légale de 40 heures par semaine."
+  },
+  {
+    "question_id": 24,
+    "question": "ما المواد التي أضافها الأمر رقم 97-02 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-91-29_3",
+      "ar_ordonnance-96-21_13_dup_2",
+      "ar_ordonnance-97-02_3",
+      "ar_ordonnance-96-21_11",
+      "ar_ordonnance-97-02_1"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "الأمر رقم 97‑02 أضاف إلى قانون 90‑11 المادة **52 مكرر 2**. وتتعلق هذه المادة بـ «تغطية النفقات المتعلقة بتسيير العطلة المذكورة في المادة 52 مكرر أعلاه، وكذلك مصاريف التسيير بواسطة اشتراك على عائق الهيئات المستخدمة دون سواها، وتحديد نسبة هذا الاشتراك وكيفية تحصيله عن طريق التنظيم»【Passage 3】.  \n\nكما يذكر الأمر في مادته الأولى أنه «يتمم هذا الأمر أحكام القانون رقم 90‑11 … المتعلق بعلاقات العمل»، ما يؤكد أن الإضافة هي ضمن إطار تنظيم علاقات العمل【Passage 5】.",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "**المواد التي أضافها الأمر رقم 97‑02 إلى القانون 90‑11**\n\n- **المادة 52 مكرر 2** – أُدرجت ضمن القانون رقم 90‑11 بموجب **المادة 3 من الأمر 97‑02**. نصّها هو:  \n  > «المادة 52 مكرر 2: تغطي النفقات المتعلقة بتسيير العطلة المذكورة في المادة 52 مكرر أعلاه، وكذا مصاريف التسيير بواسطة اشتراك على عائق الهيئات المستخدمة دون سواها. تُحدَد نسبة هذا الاشتراك وكيفيّات تحصيله عن طريق التنظيم.»  \n  *(قانون 97‑02، المادة 3)*  \n\n- **المادة الأولى** من الأمر 97‑02 تؤكد أن هذا الأمر **يُكمِل أحكام القانون رقم 90‑11 المتعلق بعلاقات العمل**.  \n  *(قانون 97‑02، المادة 1)*  \n\n**الموضوع الذي تتناوله المادة المضافة**\n\nالمادة 52 مكرر 2 تتناول **تمويل وتغطية النفقات المتعلقة بتسيير العطلة** (العطلة السنوية أو الإجازة) **وتحديد نسبة الاشتراك وآلية تحصيله** من خلال التنظيم المناسب. وبالتالي، فإن الأمر 97‑02 يضيف إلى القانون 90‑11 نصاً يخص **إدارة مصاريف العطلة وتحصيل المساهمات الخاصة بها**.",
+    "finish_reason_with_rules": "stop",
+    "judgment": "improved",
+    "explanation": "Les deux réponses identifient l'article 52 bis 2 comme disposition ajoutée par l'article 3 de l'ordonnance 97-02. La réponse avec règles explique plus clairement son contenu, notamment la couverture des frais de gestion des congés et les modalités de financement par cotisation."
+  },
+  {
+    "question_id": 25,
+    "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+    "retrieved_chunk_ids": [
+      "ar_loi-90-03_1",
+      "ar_loi-90-03_2",
+      "ar_loi-90-03_4",
+      "ar_loi-88-07_31",
+      "ar_loi-90-03_6"
+    ],
+    "rules_applied": [],
+    "answer_without_rules": "**المهام واختصاصات مفتشية العمل** :\n\n- **المادة الأولى** من قانون 90‑03 تُحدِّد أن هذه المادة تُعرِّف مهام مفتشية العمل واختصاصاتها وصلاحيات مفتشي العمل. (قانون 90‑03، المادة 1)\n\n- **المادة الثانية** من نفس القانون تُفصِّل ما تُختص به المفتشية، وهي :\n  1. مراقبة تطبيق الأحكام التشريعية والتنظيمية المتعلقة بعلاقات العمل الفردية والجماعية، وظروف العمل، والوقاية الصحية، وأمن العمل. (قانون 90‑03، المادة 2)  \n  2. تقديم المعلومات والإرشادات للعمال ومُستخدميهم بخصوص حقوقهم وواجباتهم والوسائل الملائمة لتطبيق الأحكام القانونية والتنظيمية والعقدية والقرارات التحكيمية. (قانون 90‑03، المادة 2)  \n  3. مساعدة العمال ومُستخدميهم في إعداد الاتفاقيات أو العقود الجماعية في العمل. (قانون 90‑03، المادة 2)  \n  4. إجراء المصالحة لتفادي الخلافات الجماعية وتسويتها. (قانون 90‑03، المادة 2)  \n  5. توضيح النصوص التشريعية والتنظيمية المتعلقة بالعمل للعمال ومُستخدميهم. (قانون 90‑03، المادة 2)  \n  6. إعلام الجماعات المحلية بظروف العمل داخل المؤسسات التابعة لاختصاصها الإقليمي. (قانون 90‑03، المادة 2)  \n  7. إعلام الإدارة المركزية للعمل بمدى تطبيق النصوص التشريعية والتنظيمية المتعلقة بالعمل واقتراح التدابير الضرورية لتكييفها وتعديلها. (قانون 90‑03، المادة 2)",
+    "finish_reason_without_rules": "stop",
+    "answer_with_rules": "تحدد **قانون 90‑03** مهام واختصاصات مفتشية العمل في المادة 2، حيث تختص المفتشية بما يلي :\n\n1. **مراقبة تطبيق الأحكام التشريعية والتنظيمية** المتعلقة بعلاقات العمل الفردية والجماعية، وظروف العمل، والوقاية الصحية، وأمن العمل.  \n2. **تقديم المعلومات والإرشادات** للعمال ومستخدميهم بشأن حقوقهم وواجباتهم، والوسائل الملائمة لتطبيق الأحكام القانونية والتنظيمية والعقود والقرارات التحكيمية.  \n3. **مساعدة العمال ومستخدميهم** في إعداد الاتفاقيات أو العقود الجماعية في العمل.  \n4. **إجراء المصالحة** بهدف تجنب الخلافات الجماعية وتسويتها.  \n5. **تبيين وتوضيح النصوص التشريعية والتنظيمية** المتعلقة بالعمل للعمال ومستخدميهم.  \n6. **إعلام الجماعات المحلية** بظروف العمل داخل المؤسسات التابعة لاختصاصها الإقليمي.  \n7. **إعلام الإدارة المركزية للعمل** بمدى تطبيق النصوص التشريعية والتنظيمية المتعلقة بالعمل، واقتراح التدابير الضرورية لتكييفها وتعديلها.\n\n*(قانون 90‑03، المادة 2)*  \n\nكما يذكر القانون في **المادة 1** أنه يحدد مهام مفتشية العمل واختصاصاتها وصلاحيات مفتشي العمل.  \n*(قانون 90‑03، المادة 1)*",
+    "finish_reason_with_rules": "stop",
+    "judgment": "identical",
+    "explanation": "Les deux réponses présentent les sept missions principales de l'inspection du travail prévues à l'article 2 de la loi 90-03. La réponse avec règles améliore légèrement la structure et rappelle également l'objet de l'article 1, sans apporter de nouvelle mission substantielle."
+  }
+]

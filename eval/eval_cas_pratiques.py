@@ -55,16 +55,21 @@ def main():
             "case_id": case_id,
             "question": question,
             "gold_answer": case["answer"],
+            "articles_needed": case.get("articles_needed", []),
+            "retrieved_chunk_ids": [
+                c["chunk_id"] for c in result["retrieved_chunks"]
+            ],
             "system_answer": result["answer"],
+            "finish_reason": result.get("finish_reason"),
             "rules_applied": result["rules_applied"],
             "correct": "",
+            "cause": "",
             "explanation": ""
         }
-
         results.append(entry)
 
         print("Rules applied:", result["rules_applied"])
-
+        print("Finish reason:", result.get("finish_reason"))
     # Save evaluation results
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(
@@ -77,7 +82,7 @@ def main():
     print("\nÉvaluation terminée.")
     print(f"Fichier généré : {OUTPUT_PATH}")
     print(f"Nombre de cas évalués : {len(results)}")
-    print("Remplis ensuite 'correct' et 'explanation' manuellement.")
+    print("Remplis ensuite 'correct', 'cause' et 'explanation' manuellement.")
 
 
 if __name__ == "__main__":
