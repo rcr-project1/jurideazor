@@ -41,6 +41,7 @@ for _stream in (sys.stdout, sys.stderr):
 from src.search import search_compare
 from src.search import graph_rag_compare
 from src.search import engine as rules_engine
+from src.search import answer_format
 from src.search.answer_trace import Trace
 
 NO_PASSAGE_ANSWER = "Information non disponible dans les passages fournis."
@@ -332,16 +333,26 @@ class LegalRAGPipeline:
         references: list[str],
         rules_result: dict,
     ) -> list[dict]:
-        """Step 4: GraphRAG messages + citation references + rules context."""
+        """Step 4: GraphRAG messages + citation references + versions + rules context."""
         messages = graph_rag_compare.build_graphrag_messages(
             question, retrieved_chunks, graph_text
         )
 
+        lang = graph_rag_compare.detect_lang(question)
+
         messages[0]["content"] += "\n\n" + CITATION_INSTRUCTION
+        messages[0]["content"] += "\n\n" + answer_format.format_instruction(lang)
 
         messages[1]["content"] += (
             "\n\nRéférences des passages :\n" + "\n".join(references)
         )
+
+        # Safeguard: versions_conflicts is present since PR #70, .get keeps older
+        # engine results (or a partial rules step) from breaking the run.
+        versions_block = answer_format.format_versions_block(
+            rules_result.get("versions_conflicts") or []
+        )
+        messages[1]["content"] += "\n\nVersions des articles :\n" + versions_block
 
         rules_context = (rules_result.get("enriched_context") or "").strip()
         if rules_context:
@@ -469,6 +480,7 @@ class LegalRAGPipeline:
                 "relations_used": [],
                 "finish_reason": None,
                 "verification_warning": None,
+                "sections": None,
                 "trace": trace,
             }
 
@@ -503,6 +515,20 @@ class LegalRAGPipeline:
         else:
             trace.step("llm", status="skipped")
 
+        # STEP 5b: the answer format (a)-(d), parsed and traced.
+        sections = None
+        if generate:
+            sections = answer_format.parse_answer_sections(answer)
+            trace.set("format", {
+                "prompt_version": answer_format.PROMPT_VERSION,
+                "complete": sections.get("complete", False),
+                "missing": sections.get("missing", []),
+                "confidence_level": sections.get("confidence_level"),
+                "out_of_scope": sections.get("out_of_scope", False),
+            })
+            trace.step("format", complete=sections.get("complete", False),
+                       missing=sections.get("missing", []))
+
         # STEP 6: citation checker tool.
         if generate:
             checker = self._run_citation_checker(
@@ -514,8 +540,12 @@ class LegalRAGPipeline:
             trace.step("checker", status="skipped")
 
         # STEP 7: act, with a visible warning instead of hiding a bad citation.
+        # An out-of-scope answer has no citation by design: never warn on it.
+        out_of_scope_answer = bool(sections and sections.get("out_of_scope"))
         verification_warning = None
-        if checker and (checker.get("valid", 0) == 0 or checker.get("outside", 0) > 0):
+        if checker and not out_of_scope_answer and (
+            checker.get("valid", 0) == 0 or checker.get("outside", 0) > 0
+        ):
             verification_warning = VERIFICATION_WARNING
             trace.step("act", status="warning",
                        valid=checker.get("valid", 0),
@@ -539,6 +569,7 @@ class LegalRAGPipeline:
             "relations_used": relations_used,
             "finish_reason": finish_reason,
             "verification_warning": verification_warning,
+            "sections": sections,
             "trace": trace,
         }
 
