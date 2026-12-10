@@ -1,0 +1,1458 @@
+{
+  "summary": {
+    "in_scope_questions": 26,
+    "with_named_version": 12,
+    "with_reported_conflict": 3,
+    "conflicts_by_kind": {
+      "repealed": 4
+    }
+  },
+  "questions": [
+    {
+      "question_id": 0,
+      "question": "Quelle est la durée légale normale du travail en Algérie ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "22",
+          "version": "v2",
+          "date": "1997-01-11",
+          "source": "ordonnance-97-03",
+          "status": "repealed",
+          "rule": "R3",
+          "conflict": "repealed"
+        },
+        {
+          "law": "97-03",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "12",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "42",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "modified",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "24",
+          "version": "v2",
+          "date": "1997-01-11",
+          "source": "ordonnance-97-03",
+          "status": "repealed",
+          "rule": "R3",
+          "conflict": "repealed"
+        }
+      ]
+    },
+    {
+      "question_id": 1,
+      "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "31",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "32",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "36",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "120",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "15-01",
+          "article": "59",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 2,
+      "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+      "versions_conflicts": [
+        {
+          "law": "88-07",
+          "article": "3",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "26",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "6",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "10",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 3,
+      "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+      "versions_conflicts": [
+        {
+          "law": "90-03",
+          "article": "9",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "7",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "31",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "138",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 4,
+      "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "73-1",
+          "version": "v1",
+          "date": "1991-12-21",
+          "source": "loi-91-29",
+          "status": "in_force",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "3",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "73",
+          "version": "v2",
+          "date": "1991-12-21",
+          "source": "loi-91-29",
+          "status": "modified",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "73-5",
+          "version": "v1",
+          "date": "1991-12-21",
+          "source": "loi-91-29",
+          "status": "in_force",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 5,
+      "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+      "versions_conflicts": [
+        {
+          "law": "90-04",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "19",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "3",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "5",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 6,
+      "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "8",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "14",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "137",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "9",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 7,
+      "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "12",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "12",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "31",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 8,
+      "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "41",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "39",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "42",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "modified",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "73-6",
+          "version": "v1",
+          "date": "1991-12-21",
+          "source": "loi-91-29",
+          "status": "in_force",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "46",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 9,
+      "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "63",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "74",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "136",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "62",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "31",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 10,
+      "question": "Que doit faire l'inspecteur du travail lorsqu'il constate une violation flagrante de la législation par l'employeur, et de quel délai l'employeur dispose-t-il pour se mettre en conformité ?",
+      "versions_conflicts": [
+        {
+          "law": "90-03",
+          "article": "12",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "9",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "31",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "134",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "modified",
+          "rule": "R1",
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 11,
+      "question": "Comment est composé le bureau de conciliation et qui en assure la présidence ?",
+      "versions_conflicts": [
+        {
+          "law": "90-04",
+          "article": "6",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "9",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "14",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "7",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 12,
+      "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+      "versions_conflicts": [
+        {
+          "law": "88-07",
+          "article": "13",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "16",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "14",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "7",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 13,
+      "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "66",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "64",
+          "version": "v2",
+          "date": "2022-07-20",
+          "source": "loi-22-16",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "67",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "135",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "22-16",
+          "article": "3",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 14,
+      "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "114",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "modified",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "115",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "17",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "121",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "116",
+          "version": "v2",
+          "date": "1996-07-09",
+          "source": "ordonnance-96-21",
+          "status": "completed",
+          "rule": "R1",
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 15,
+      "question": "Quelles amendes la loi de finances pour 2018 prévoit-elle en cas d'infraction aux règles d'hygiène, de sécurité et de médecine du travail ?",
+      "versions_conflicts": [
+        {
+          "law": "17-11",
+          "article": "98",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "37",
+          "version": "v2",
+          "date": "2017-12-27",
+          "source": "loi-17-11",
+          "status": "modified",
+          "rule": "R9",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "141",
+          "version": "v2",
+          "date": "2017-12-27",
+          "source": "loi-17-11",
+          "status": "modified",
+          "rule": "R9",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "147",
+          "version": "v2",
+          "date": "2017-12-27",
+          "source": "loi-17-11",
+          "status": "modified",
+          "rule": "R9",
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "145",
+          "version": "v2",
+          "date": "2017-12-27",
+          "source": "loi-17-11",
+          "status": "modified",
+          "rule": "R9",
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 16,
+      "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "157",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "preambule",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "preambule",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "preambule",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "97-02",
+          "article": "preambule",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 17,
+      "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+      "versions_conflicts": [
+        {
+          "law": "96-21",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "10",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "19",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 18,
+      "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "22",
+          "version": "v2",
+          "date": "1997-01-11",
+          "source": "ordonnance-97-03",
+          "status": "repealed",
+          "rule": "R3",
+          "conflict": "repealed"
+        },
+        {
+          "law": "97-03",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "97-03",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "33",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "97-03",
+          "article": "8",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 19,
+      "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "versions_conflicts": [
+        {
+          "law": "22-16",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "16",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "6",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 20,
+      "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+      "versions_conflicts": [
+        {
+          "law": "96-21",
+          "article": "73-4",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "72",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "73-4",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "69",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "91-29",
+          "article": "73",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 21,
+      "question": "هل يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة؟",
+      "versions_conflicts": [
+        {
+          "law": "90-04",
+          "article": "19",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "28",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "36",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "30",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-04",
+          "article": "5",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 22,
+      "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+      "versions_conflicts": [
+        {
+          "law": "90-11",
+          "article": "6",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "5",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "67",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "63",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "7",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 23,
+      "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+      "versions_conflicts": [
+        {
+          "law": "97-03",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "22",
+          "version": "v2",
+          "date": "1997-01-11",
+          "source": "ordonnance-97-03",
+          "status": "repealed",
+          "rule": "R3",
+          "conflict": "repealed"
+        },
+        {
+          "law": "90-11",
+          "article": "43",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "97-03",
+          "article": "7",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-11",
+          "article": "33",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 24,
+      "question": "ما المواد التي أضافها الأمر رقم 97-02 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "versions_conflicts": [
+        {
+          "law": "91-29",
+          "article": "3",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "13",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "97-02",
+          "article": "3",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "96-21",
+          "article": "11",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "97-02",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    },
+    {
+      "question_id": 25,
+      "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+      "versions_conflicts": [
+        {
+          "law": "90-03",
+          "article": "1",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "2",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "4",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "88-07",
+          "article": "31",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        },
+        {
+          "law": "90-03",
+          "article": "6",
+          "version": null,
+          "date": null,
+          "source": null,
+          "status": "no_history",
+          "rule": null,
+          "conflict": null
+        }
+      ]
+    }
+  ]
+}
