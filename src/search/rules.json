@@ -121,5 +121,29 @@
     "action": "Lister les articles complémentaires à inclure pour une réponse complète",
     "uses": ["article_versions.json", "relations.json"],
     "example": "Art. 64 complété par loi 22-16 (9e cas de suspension). Art. 12 + 12 bis (ajouté par 96-21) pour les CDD"
-  }
+  },
+  {
+    "id": "R11_overtime_calculation",
+    "family": "calcul",
+    "name_fr": "Calcul des heures supplémentaires",
+    "description_fr": "Calculer automatiquement le montant minimal dû pour les heures supplémentaires à partir des heures travaillées et du salaire horaire explicitement fournis",
+    "description_ar": "حساب الحد الأدنى لمستحقات الساعات الإضافية آلياً انطلاقاً من عدد ساعات العمل والأجر بالساعة المذكورين صراحةً",
+    "logic": "Calculer les heures dépassant la durée légale hebdomadaire de 40 heures, puis appliquer une majoration minimale de 50 %",
+    "trigger": "La question contient explicitement le nombre d'heures travaillées et le salaire horaire",
+    "action": "Calculer le nombre d'heures supplémentaires, le montant de base, la majoration minimale et le montant total minimal. Signaler le dépassement du plafond ordinaire si nécessaire",
+    "uses": [],
+    "example": "45 heures travaillées et 600 DA par heure : 5 heures supplémentaires, 3000 DA de base + 1500 DA de majoration = 4500 DA"
+  },
+  {
+    "id": "R12_ar_fr_divergence",
+    "family": "consistency",
+    "name_fr": "Détection des divergences entre éditions officielles",
+    "description_fr": "Détecter les divergences entre les éditions arabe et française d'un même article.",
+    "description_ar": "كشف الاختلافات بين النسختين العربية والفرنسية للمادة القانونية نفسها.",
+    "logic": "Comparer les valeurs des éditions officielles à partir de divergences_ar_fr.json et privilégier l'édition arabe lorsqu'elle est désignée comme référence.",
+    "trigger": "Un article traité figure dans divergences_ar_fr.json.",
+    "action": "Présenter les deux valeurs et leurs références, privilégier l'édition arabe comme langue officielle et signaler une confiance réduite.",
+    "uses": ["divergences_ar_fr.json"],
+    "example": "Article 18 de la loi 90-11 : signaler les valeurs divergentes des deux éditions sans choisir silencieusement."
+}
 ]
