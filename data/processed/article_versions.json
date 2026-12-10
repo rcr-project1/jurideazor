@@ -1679,5 +1679,83 @@
         "source_ref": "Loi n° 90-11 du 21 avril 1990 relative aux relations de travail, article 3 (texte original)"
       }
     ]
+  },
+    {
+    "article": "37",
+    "law": "88-07",
+    "current_status": "modified",
+    "versions": [
+      {
+        "version": 1,
+        "date": "1988-01-26",
+        "source": "loi-88-07",
+        "action": "original",
+        "summary_fr": "Les violations des articles 8, 10 et 34 sont punies d'une amende de 1.000 à 2.000 DA. En cas de récidive, elles entraînent un emprisonnement de deux à six mois et une amende de 4.000 à 6.000 DA, ou l'une de ces deux peines seulement. L'amende peut être appliquée autant de fois qu'il y a de travailleurs exposés au danger.",
+        "summary_ar": "يعاقب مخالفو المواد 8 و10 و34 بغرامة من 1.000 إلى 2.000 دج. عند العود، يكون الحبس من شهرين إلى ستة أشهر والغرامة من 4.000 إلى 6.000 دج، أو إحدى العقوبتين. ويمكن تطبيق الغرامة بعدد العمال المعرضين للخطر.",
+        "source_ref": "JORA n° 4 du 27 janvier 1988, p. 89 (édition française) et p. 124 (édition arabe), art. 37."
+      },
+      {
+        "version": 2,
+        "date": "2017-12-27",
+        "source": "loi-17-11",
+        "source_article": "98",
+        "action": "modified",
+        "summary_fr": "Les amendes sont relevées à 10.000–20.000 DA et, en cas de récidive, à 40.000–50.000 DA. La peine d'emprisonnement en cas de récidive reste de deux à six mois. Le reste de l'article demeure inchangé.",
+        "summary_ar": "رُفعت الغرامة إلى 10.000–20.000 دج، وإلى 40.000–50.000 دج عند العود. ويبقى الحبس عند العود من شهرين إلى ستة أشهر، وباقي المادة دون تغيير.",
+        "source_ref": "JORA n° 76 du 28 décembre 2017, p. 44 (édition française) et p. 43 (édition arabe), loi n° 17-11, art. 98."
+      }
+    ]
+  },
+  {
+    "article": "38",
+    "law": "88-07",
+    "current_status": "modified",
+    "versions": [
+      {
+        "version": 1,
+        "date": "1988-01-26",
+        "source": "loi-88-07",
+        "action": "original",
+        "summary_fr": "Les violations des articles 3, 5, 6, 7, 11, 13, 14, 17, 23, 24, 25, 26 et 28 sont punies d'une amende de 500 à 1.500 DA. En cas de récidive, l'emprisonnement ne peut dépasser trois mois et l'amende est de 2.000 à 4.000 DA, ou l'une de ces deux peines seulement.",
+        "summary_ar": "يعاقب مخالفو المواد 3 و5 و6 و7 و11 و13 و14 و17 و23 و24 و25 و26 و28 بغرامة من 500 إلى 1.500 دج. عند العود، لا يتجاوز الحبس ثلاثة أشهر والغرامة من 2.000 إلى 4.000 دج، أو إحدى العقوبتين.",
+        "source_ref": "JORA n° 4 du 27 janvier 1988, p. 89 (édition française) et p. 124 (édition arabe), art. 38."
+      },
+      {
+        "version": 2,
+        "date": "2017-12-27",
+        "source": "loi-17-11",
+        "source_article": "98",
+        "action": "modified",
+        "summary_fr": "La liste des articles concernés ne comprend plus les articles 3 et 24. L'amende passe à 10.000–20.000 DA. En cas de récidive, l'emprisonnement est de trois à six mois et l'amende de 40.000 à 50.000 DA, ou l'une de ces deux peines seulement.",
+        "summary_ar": "حُذفت المادتان 3 و24 من قائمة المواد المعنية. رُفعت الغرامة إلى 10.000–20.000 دج. عند العود، يكون الحبس من ثلاثة إلى ستة أشهر والغرامة من 40.000 إلى 50.000 دج، أو إحدى العقوبتين.",
+        "source_ref": "JORA n° 76 du 28 décembre 2017, p. 44 (édition française) et p. 43 (édition arabe), loi n° 17-11, art. 98."
+      }
+    ]
+  },
+  {
+    "article": "39",
+    "law": "88-07",
+    "current_status": "modified",
+    "versions": [
+      {
+        "version": 1,
+        "date": "1988-01-26",
+        "source": "loi-88-07",
+        "action": "original",
+        "summary_fr": "Les violations des articles 21 et 22 sont punies d'une amende de 500 à 1.500 DA. En cas de récidive, l'amende est de 2.000 à 4.000 DA.",
+        "summary_ar": "يعاقب مخالفو المادتين 21 و22 بغرامة من 500 إلى 1.500 دج. عند العود، تكون الغرامة من 2.000 إلى 4.000 دج.",
+        "source_ref": "JORA n° 4 du 27 janvier 1988, p. 89 (édition française) et p. 124 (édition arabe), art. 39."
+      },
+      {
+        "version": 2,
+        "date": "2017-12-27",
+        "source": "loi-17-11",
+        "source_article": "98",
+        "action": "modified",
+        "summary_fr": "L'amende passe à 10.000–20.000 DA. En cas de récidive, elle est de 40.000 à 50.000 DA.",
+        "summary_ar": "رُفعت الغرامة إلى 10.000–20.000 دج، وإلى 40.000–50.000 دج عند العود.",
+        "source_ref": "JORA n° 76 du 28 décembre 2017, p. 44 (édition française) et p. 43 (édition arabe), loi n° 17-11, art. 98."
+      }
+    ]
   }
 ]
