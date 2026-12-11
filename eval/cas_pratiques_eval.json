@@ -71,9 +71,9 @@
       "R1",
       "R4"
     ],
-    "correct": "yes",
-    "cause": "—",
-    "explanation": "Conforme au gold : édition arabe 6 mois, édition française 10 mois et confiance réduite grâce à R12."
+    "correct": "partial",
+    "cause": "generation",
+    "explanation": "Donne les deux valeurs et une confiance réduite (R12), mais commence par « ne peut excéder dix (10) mois » (édition française) et ne dit pas que l'édition arabe (6 mois) fait foi, contrairement au gold et à la consigne du professeur."
   },
   {
     "case_id": 4,
