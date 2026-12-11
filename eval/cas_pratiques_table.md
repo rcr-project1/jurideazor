@@ -5,10 +5,10 @@
 | Run | Cases evaluated | Correct | Partial | Incorrect | Score |
 |---|---:|---:|---:|---:|---:|
 | Run 1 | 5 | 5 | 0 | 0 | 5/5 |
-| Run 2 | 5 | 5 | 0 | 0 | 5/5 |
-| Total | 10 | 10 | 0 | 0 | 10/10 |
+| Run 2 | 5 | 4 | 1 | 0 | 4/5 |
+| Total | 10 | 9 | 1 | 0 | 9/10 |
 
-All five cases were manually reviewed. Each answer was judged correct (`yes`), with no error cause (`—`).
+All five cases were manually reviewed. Run 1: all five answers judged correct (`yes`). Run 2: four correct; case 3 judged partial (cause: generation) because the answer starts with the French value (10 months) and does not say that the Arabic edition (6 months) is the reference.
 
 ## Case-by-case results
 
@@ -16,7 +16,7 @@ All five cases were manually reviewed. Each answer was judged correct (`yes`), w
 |---|---|---|---|
 | 1 — Overtime pay | 5 overtime hours; minimum 4,500 DA with 50% increase | Yes | Yes |
 | 2 — Annual leave | 2.5 days × 6 months = 15 calendar days | Yes | Yes |
-| 3 — Arabic/French divergence | Arabic edition: 6 months; French edition: 10 months; reduced confidence | Yes | Yes |
+| 3 — Arabic/French divergence | Arabic edition: 6 months; French edition: 10 months; reduced confidence | Yes | Partial |
 | 4 — Compensation | 6 × 50,000 DA = 300,000 DA minimum | Yes | Yes |
 | 5 — Missing work duration | Exact leave days cannot be calculated without months worked | Yes | Yes |
 
