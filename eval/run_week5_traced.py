@@ -195,7 +195,7 @@ def summarize(entries: list[dict], generate: bool) -> dict:
                 1 for e in in_scope for c in checker_of(e).get("citations", [])
                 if c.get("status") == "valid" and c.get("origin") == origin
             ), "denominator": valid}
-            for origin in ("passage", "graph", "rule")
+            for origin in ("passage", "modified_by_passage", "graph", "rule")
         }
     else:
         # No LLM: no answer, so nothing can be checked. Report it as not measured
@@ -212,7 +212,7 @@ def summarize(entries: list[dict], generate: bool) -> dict:
                                 "measured": False, "note": note}
         summary["valid_citations_by_origin"] = {
             origin: {"count": None, "denominator": None}
-            for origin in ("passage", "graph", "rule")
+            for origin in ("passage", "modified_by_passage", "graph", "rule")
         }
 
     refusals = sum(1 for e in out_of_scope if answer_format.is_refusal(e.get("answer")))

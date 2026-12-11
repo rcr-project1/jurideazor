@@ -18,7 +18,7 @@ PARTS = ("documents", "relations", "rules", "tools", "model", "checker")
 class Trace:
     def __init__(self, question: str):
         self.data = {"question": question, "steps": [], "documents": [], "relations": [],
-                     "rules": {}, "tools": [], "model": {}, "checker": {}, "format": {},
+                     "rules": {}, "tools": [], "model": {}, "checker": {}, "format": {}, "question_date": {},
                      "answer": None}
         self._t0 = time.perf_counter()
 

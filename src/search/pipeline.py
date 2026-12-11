@@ -44,10 +44,35 @@ from src.search import engine as rules_engine
 from src.search import answer_format
 from src.search import llm_cache
 from src.search.answer_trace import Trace
+from src.search import get_version as version_lookup
+from src.search.question_date import extract_question_date, articles_named_in_question
 
 NO_PASSAGE_ANSWER = "Information non disponible dans les passages fournis."
 
 VERIFICATION_WARNING = "Vérification : citations hors des sources fournies"
+
+def expand_target_articles(value):
+    """"73-1, 73-2" -> ["73-1", "73-2"]; "37, 38 et 39" -> 3 articles; "22 à 26" -> 22 to 26."""
+    import re
+    out = []
+    for part in re.split(r",|\s+et\s+|\s+و\s*", str(value or "")):
+        part = part.strip()
+        span = re.fullmatch(r"(\d+)\s*(?:à|a|-|إلى)\s*(\d+)", part)
+        if span and int(span.group(1)) < int(span.group(2)) <= int(span.group(1)) + 50 and "-" not in part:
+            out += [str(n) for n in range(int(span.group(1)), int(span.group(2)) + 1)]
+        elif span and "-" not in part.replace(" - ", "-"):
+            out.append(part)
+        elif part:
+            out.append(part)
+    return out
+
+
+DATED_QUESTION_INSTRUCTION = (
+    "Une date des faits est donnee (bloc « Date des faits demandee ») : reponds selon les versions "
+    "en vigueur a cette date, pas selon le texte actuel. Cite ces versions en (c). Si un article a "
+    "change pendant l'annee demandee, dis-le et demande la date exacte. Si un article n'existait pas "
+    "encore a cette date, dis-le."
+)
 
 # Out-of-scope gate (week 6): below this best E5 score the question is refused
 # before the LLM. Chosen on calibration questions only (eval/calibrate_scope.py).
@@ -415,6 +440,17 @@ class LegalRAGPipeline:
             if isinstance(ref, (list, tuple)) and len(ref) == 2:
                 allowed.setdefault((ref[0], str(ref[1])), "rule")
 
+        # An article modified, completed or inserted by a passage: the passage contains its
+        # text (e.g. loi 22-16 art. 2 inserts 90-11 art. 56 bis to 56 bis 6). Own origin, so
+        # it is never mixed with the passages themselves.
+        given = {(law, article) for law, article in passages if law}
+        for relation in self.legal_data.get("relations") or []:
+            source = (relation.get("source_law"), str(relation.get("source_article")))
+            if source not in given:
+                continue
+            for target in expand_target_articles(relation.get("target_articles")):
+                allowed.setdefault((relation.get("target_law"), target), "modified_by_passage")
+
         return allowed, passages
 
     def _run_citation_checker(
@@ -549,10 +585,25 @@ class LegalRAGPipeline:
         rules_part = self._trace_rules(question, rules_result, trace)
         trace.set("rules", rules_part)
 
+        # STEP 3b: date of the facts. Without a date, nothing changes (same prompt, same cache key).
+        question_date = extract_question_date(question)
+        dated_versions = []
+        if question_date:
+            dated_versions = self._versions_at_date(
+                question_date, rules_part["versions_conflicts"], articles_named_in_question(question))
+            trace.set("question_date", {**question_date, "versions": dated_versions})
+            trace.step("date", date=question_date["date"], precision=question_date["precision"],
+                       articles=len(dated_versions),
+                       changed_during_year=[f"{v['law']} art. {v['article']}" for v in dated_versions
+                                            if v["changed_during_year"]])
+
         # STEP 4: prompt (GraphRAG messages + references + rules context).
         messages = self._build_traced_messages(
             question, retrieved_chunks, graph_text, references, rules_result
         )
+        if question_date:
+            messages[0]["content"] += "\n\n" + DATED_QUESTION_INSTRUCTION
+            messages[1]["content"] += "\n\n" + self._dated_versions_block(question_date, dated_versions)
         trace.step("prompt", chars=sum(len(m["content"]) for m in messages),
                    messages=len(messages), lang=lang)
 
@@ -627,8 +678,61 @@ class LegalRAGPipeline:
             "verification_warning": verification_warning,
             "sections": sections,
             "cache_stats": self.llm_cache.stats(),
+            "question_date": question_date,
+            "dated_versions": dated_versions,
             "trace": trace,
         }
+
+    @staticmethod
+    def _versions_at_date(question_date, versions_conflicts, named=()):
+        """Version in force at the date of the facts, for each article the rules engine saw
+        and each article named in the question (law 90-11 when the question names no law and
+        that article has a history in loi 90-11; never a guessed law)."""
+        history = {(str(e.get("law", "90-11")), str(e.get("article"))): e.get("versions", [])
+                   for e in version_lookup.load_versions()}
+        year = question_date["date"][:4]
+        pairs = [(str(e.get("law")), str(e.get("article"))) for e in versions_conflicts or []]
+        for law, article in named:
+            law = law or ("90-11" if ("90-11", article) in history else None)
+            if law and (law, article) not in pairs:
+                pairs.append((law, article))
+        out = []
+        for law, article in pairs:
+            version = version_lookup.get_version(article, question_date["date"], law=law)
+            changed = [v["date"] for v in history.get((law, article), []) if str(v.get("date", ""))[:4] == year]
+            out.append({
+                "law": law, "article": article,
+                "version": None if version is None else version.get("version"),
+                "version_date": None if version is None else version.get("date"),
+                "source": None if version is None else version.get("source"),
+                "summary_fr": None if version is None else version.get("summary_fr"),
+                "has_history": (law, article) in history,
+                "changed_during_year": question_date["precision"] == "year" and bool(changed),
+                "change_dates": changed,
+            })
+        return out
+
+    @staticmethod
+    def _dated_versions_block(question_date, dated_versions):
+        """Prompt block: the version of each article at the date of the facts."""
+        day = question_date["date"]
+        when = (f"{day[8:10]}/{day[5:7]}/{day[:4]}" if question_date["precision"] == "day"
+                else f"annee {day[:4]} : version en vigueur au 31/12/{day[:4]}")
+        lines = [f"Date des faits demandee : {when} (« {question_date['raw']} »).", "Versions a cette date :"]
+        for v in dated_versions:
+            name = f"loi {v['law']}, art. {v['article']}"
+            if not v["has_history"]:
+                lines.append(f"{name} : historique non suivi dans le corpus ; seul le texte actuel est connu")
+            elif v["version"] is None:
+                lines.append(f"{name} : aucune version a cette date (article cree apres cette date)")
+            else:
+                lines.append(f"{name} : version du {v['version_date']} ({v['source']}) : {v['summary_fr'] or ''}".rstrip(" :"))
+            if v["changed_during_year"]:
+                lines.append(f"  Attention : {name} a change pendant cette annee ({', '.join(v['change_dates'])}) : "
+                             "la reponse depend du jour exact ; le dire et demander la date precise.")
+        if not dated_versions:
+            lines.append("(aucun article suivi par le moteur pour cette question)")
+        return "\n".join(lines)
 
     def run(
         self,
