@@ -39,3 +39,21 @@ def test_passage_number_is_resolved_with_the_passage_list():
 def test_graph_refs():
     ctx = "Loi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2\nArticle 73 (loi 90-11): statut = modified"
     assert graph_refs(ctx) == {("91-29", "3"), ("90-11", "73-1"), ("90-11", "73-2")}
+def test_bis_numbered_and_existing_article_forms():
+    assert styles(
+        "[loi 90-11 du 21/04/1990, art. 56 bis 2, JO n° 17/1990]"
+    ) == [("new_format", "90-11", "56 bis 2")]
+
+    assert styles(
+        "[القانون 22-16 المؤرخ في 20/07/2022، المادة 56 مكرر 2، ج.ر عدد 49/2022]"
+    ) == [("new_format_ar", "22-16", "56 bis 2")]
+
+    assert styles("loi 90-11, art. 73-1") == [
+        ("law_then_article", "90-11", "73-1")
+    ]
+    assert styles("loi 90-11, art. 87 bis") == [
+        ("law_then_article", "90-11", "87 bis")
+    ]
+    assert styles("المادة 143 مكرر من القانون 90-11") == [
+        ("ar_article_then_law", "90-11", "143 bis")
+    ]
