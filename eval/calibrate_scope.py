@@ -1,4 +1,4 @@
-"""Choose the out-of-scope thresholds (best E5 score, best BM25 score per language) on calibration questions only.
+"""Choose the out-of-scope threshold (best E5 score) on calibration questions only.
 
 Questions: eval/scope_calibration_questions.json (none of them is in the test or held-out set).
 Each question is searched with the pipeline's own retrieval (LegalRAGPipeline.retrieve, E5, top 5);
@@ -6,9 +6,10 @@ its score is the best passage score. Rule, fixed before looking at the test set:
   1. never refuse a labour-law question: the threshold is below the lowest in-scope score;
   2. refuse as many out-of-scope questions as possible: the threshold is the midpoint between
      the lowest in-scope score and the highest out-of-scope score below it.
-The same rule gives one BM25 threshold per language (BM25 scores are not on the same scale in
-French and Arabic). BM25 is only a second opinion for the gate: the search stays E5.
-The gate refuses when the E5 score OR the BM25 score is below its threshold.
+A BM25 second opinion (one threshold per language, same rule) was tested and is recorded under
+"bm25_tested_not_used": it refused 15/18 out-of-scope calibration questions instead of 11/18, but it
+also refused real labour-law questions typed without accents or very short (BM25 counts exact
+words, accents included), so the gate uses E5 only.
 Output: src/search/scope_threshold.json (read by run_traced) with every score, for review.
 
 Run from the repository root:  python eval/calibrate_scope.py
@@ -75,8 +76,9 @@ def main() -> int:
 
     result = {
         "threshold": threshold,
-        "bm25_thresholds": bm25_thresholds,
-        "gate": "refuse if the best E5 score < threshold OR the best BM25 score < bm25_thresholds[language]",
+        "gate": "refuse if the best E5 score < threshold (E5 only)",
+        "bm25_tested_not_used": {"thresholds": bm25_thresholds,
+                                 "reason": "refuses real questions typed without accents or very short"},
         "score": "best E5 passage score (LegalRAGPipeline.retrieve, top 5)",
         "rule": "midpoint between the lowest in-scope score and the highest out-of-scope score below it",
         "calibration": {
@@ -91,7 +93,7 @@ def main() -> int:
     }
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result["calibration"], ensure_ascii=False))
-    print("E5 threshold", threshold, "| BM25 thresholds", bm25_thresholds)
+    print("E5 threshold", threshold, "| BM25 tested, not used:", bm25_thresholds)
     return 0
 
 

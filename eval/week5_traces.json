@@ -1,6 +1,6 @@
 {
   "run": {
-    "date": "2026-12-11T18:26:54+00:00",
+    "date": "2026-12-11T18:56:52+00:00",
     "generate": true,
     "model": "openai/gpt-oss-120b",
     "prompt_version": "w6-abcd-1",
@@ -10,7 +10,7 @@
     "questions_file": "/home/naho-chan/Desktop/AI/RCR/jurideazor/eval/test_questions.json",
     "questions": 30,
     "limit": null,
-    "elapsed_s": 3.6
+    "elapsed_s": 3.4
   },
   "summary": {
     "in_scope_answers": {
@@ -228,7 +228,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.089,
+            "elapsed_s": 0.083,
             "documents": 5,
             "lang": "fr"
           },
@@ -236,17 +236,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.115,
+            "elapsed_s": 0.084,
             "best_score": 0.8647,
-            "threshold": 0.8194,
-            "bm25_score": 15.1103,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.128,
+            "elapsed_s": 0.101,
             "relations": 2,
             "versions": 3
           },
@@ -254,7 +252,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.109,
             "applied": [
               "R3",
               "R4",
@@ -267,7 +265,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.109,
             "chars": 14945,
             "messages": 2,
             "lang": "fr"
@@ -276,7 +274,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.109,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -284,7 +282,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.14,
+            "elapsed_s": 0.11,
             "complete": true,
             "missing": []
           },
@@ -292,7 +290,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.146,
+            "elapsed_s": 0.114,
             "valid": 6,
             "outside": 1,
             "unresolved": 0
@@ -301,7 +299,7 @@
             "step": 10,
             "name": "act",
             "status": "warning",
-            "elapsed_s": 0.146,
+            "elapsed_s": 0.114,
             "valid": 6,
             "outside": 1
           }
@@ -623,7 +621,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.101,
             "documents": 5,
             "lang": "fr"
           },
@@ -631,17 +629,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.101,
             "best_score": 0.8843,
-            "threshold": 0.8194,
-            "bm25_score": 20.1894,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.134,
+            "elapsed_s": 0.117,
             "relations": 1,
             "versions": 1
           },
@@ -649,7 +645,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.141,
+            "elapsed_s": 0.122,
             "applied": [
               "R1",
               "R4"
@@ -661,7 +657,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.141,
+            "elapsed_s": 0.122,
             "chars": 13651,
             "messages": 2,
             "lang": "fr"
@@ -670,7 +666,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.141,
+            "elapsed_s": 0.122,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -678,7 +674,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.141,
+            "elapsed_s": 0.123,
             "complete": true,
             "missing": []
           },
@@ -686,7 +682,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.142,
+            "elapsed_s": 0.123,
             "valid": 4,
             "outside": 0,
             "unresolved": 0
@@ -695,7 +691,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.142
+            "elapsed_s": 0.123
           }
         ],
         "documents": [
@@ -1059,7 +1055,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.102,
             "documents": 5,
             "lang": "fr"
           },
@@ -1067,17 +1063,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.102,
             "best_score": 0.8715,
-            "threshold": 0.8194,
-            "bm25_score": 25.0603,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.118,
+            "elapsed_s": 0.108,
             "relations": 0,
             "versions": 0
           },
@@ -1085,7 +1079,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.122,
+            "elapsed_s": 0.111,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -1094,7 +1088,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.122,
+            "elapsed_s": 0.111,
             "chars": 10373,
             "messages": 2,
             "lang": "fr"
@@ -1103,7 +1097,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.122,
+            "elapsed_s": 0.112,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -1111,7 +1105,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.123,
+            "elapsed_s": 0.113,
             "complete": true,
             "missing": []
           },
@@ -1119,7 +1113,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.125,
+            "elapsed_s": 0.115,
             "valid": 10,
             "outside": 0,
             "unresolved": 5
@@ -1128,7 +1122,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.125
+            "elapsed_s": 0.115
           }
         ],
         "documents": [
@@ -1568,7 +1562,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.117,
             "documents": 5,
             "lang": "fr"
           },
@@ -1576,17 +1570,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.117,
             "best_score": 0.8769,
-            "threshold": 0.8194,
-            "bm25_score": 23.9702,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.119,
+            "elapsed_s": 0.134,
             "relations": 0,
             "versions": 0
           },
@@ -1594,7 +1586,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.123,
+            "elapsed_s": 0.142,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -1603,7 +1595,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.124,
+            "elapsed_s": 0.142,
             "chars": 9428,
             "messages": 2,
             "lang": "fr"
@@ -1612,7 +1604,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.124,
+            "elapsed_s": 0.142,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -1620,7 +1612,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.124,
+            "elapsed_s": 0.142,
             "complete": true,
             "missing": []
           },
@@ -1628,7 +1620,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.125,
+            "elapsed_s": 0.143,
             "valid": 15,
             "outside": 0,
             "unresolved": 0
@@ -1637,7 +1629,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.125
+            "elapsed_s": 0.143
           }
         ],
         "documents": [
@@ -2076,7 +2068,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.106,
+            "elapsed_s": 0.097,
             "documents": 5,
             "lang": "fr"
           },
@@ -2084,17 +2076,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.098,
             "best_score": 0.8719,
-            "threshold": 0.8194,
-            "bm25_score": 21.0056,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.122,
+            "elapsed_s": 0.111,
             "relations": 2,
             "versions": 3
           },
@@ -2102,7 +2092,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.128,
+            "elapsed_s": 0.117,
             "applied": [
               "R4",
               "R6",
@@ -2116,7 +2106,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.128,
+            "elapsed_s": 0.117,
             "chars": 20920,
             "messages": 2,
             "lang": "fr"
@@ -2125,7 +2115,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.128,
+            "elapsed_s": 0.118,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -2133,7 +2123,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.129,
+            "elapsed_s": 0.118,
             "complete": true,
             "missing": []
           },
@@ -2141,7 +2131,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.13,
+            "elapsed_s": 0.12,
             "valid": 9,
             "outside": 0,
             "unresolved": 6
@@ -2150,7 +2140,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.13
+            "elapsed_s": 0.12
           }
         ],
         "documents": [
@@ -2579,11 +2569,9 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.092,
             "best_score": 0.8658,
-            "threshold": 0.8194,
-            "bm25_score": 22.992,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
@@ -2631,7 +2619,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.102,
+            "elapsed_s": 0.103,
             "valid": 8,
             "outside": 0,
             "unresolved": 0
@@ -2640,7 +2628,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.102
+            "elapsed_s": 0.103
           }
         ],
         "documents": [
@@ -2961,7 +2949,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.088,
+            "elapsed_s": 0.098,
             "documents": 5,
             "lang": "fr"
           },
@@ -2969,17 +2957,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.091,
+            "elapsed_s": 0.099,
             "best_score": 0.8665,
-            "threshold": 0.8194,
-            "bm25_score": 21.0952,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.138,
             "relations": 0,
             "versions": 0
           },
@@ -2987,7 +2973,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.146,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -2996,7 +2982,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.146,
             "chars": 7810,
             "messages": 2,
             "lang": "fr"
@@ -3005,7 +2991,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.146,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -3013,7 +2999,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.147,
             "complete": true,
             "missing": []
           },
@@ -3021,7 +3007,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.114,
+            "elapsed_s": 0.149,
             "valid": 6,
             "outside": 0,
             "unresolved": 0
@@ -3030,7 +3016,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.114
+            "elapsed_s": 0.149
           }
         ],
         "documents": [
@@ -3346,7 +3332,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.155,
+            "elapsed_s": 0.137,
             "documents": 5,
             "lang": "fr"
           },
@@ -3354,17 +3340,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.163,
+            "elapsed_s": 0.137,
             "best_score": 0.8559,
-            "threshold": 0.8194,
-            "bm25_score": 30.9993,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.18,
+            "elapsed_s": 0.154,
             "relations": 3,
             "versions": 3
           },
@@ -3372,7 +3356,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.187,
+            "elapsed_s": 0.161,
             "applied": [
               "R1",
               "R4",
@@ -3385,7 +3369,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.187,
+            "elapsed_s": 0.161,
             "chars": 18600,
             "messages": 2,
             "lang": "fr"
@@ -3394,7 +3378,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.187,
+            "elapsed_s": 0.162,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -3402,7 +3386,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.188,
+            "elapsed_s": 0.162,
             "complete": true,
             "missing": []
           },
@@ -3410,7 +3394,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.189,
+            "elapsed_s": 0.164,
             "valid": 6,
             "outside": 0,
             "unresolved": 1
@@ -3419,7 +3403,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.189
+            "elapsed_s": 0.164
           }
         ],
         "documents": [
@@ -3782,7 +3766,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.116,
             "documents": 5,
             "lang": "fr"
           },
@@ -3790,17 +3774,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.116,
             "best_score": 0.8768,
-            "threshold": 0.8194,
-            "bm25_score": 21.3928,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.132,
+            "elapsed_s": 0.136,
             "relations": 2,
             "versions": 2
           },
@@ -3808,7 +3790,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.141,
             "applied": [
               "R1",
               "R4",
@@ -3822,7 +3804,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.141,
             "chars": 12486,
             "messages": 2,
             "lang": "fr"
@@ -3831,7 +3813,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.141,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -3839,7 +3821,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.139,
+            "elapsed_s": 0.142,
             "complete": true,
             "missing": []
           },
@@ -3847,7 +3829,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.14,
+            "elapsed_s": 0.142,
             "valid": 9,
             "outside": 0,
             "unresolved": 0
@@ -3856,7 +3838,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.14
+            "elapsed_s": 0.142
           }
         ],
         "documents": [
@@ -4229,7 +4211,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.124,
+            "elapsed_s": 0.111,
             "documents": 5,
             "lang": "fr"
           },
@@ -4237,17 +4219,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.129,
+            "elapsed_s": 0.111,
             "best_score": 0.884,
-            "threshold": 0.8194,
-            "bm25_score": 22.9806,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.147,
+            "elapsed_s": 0.129,
             "relations": 1,
             "versions": 1
           },
@@ -4255,7 +4235,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.152,
+            "elapsed_s": 0.134,
             "applied": [
               "R1",
               "R4"
@@ -4267,7 +4247,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.152,
+            "elapsed_s": 0.134,
             "chars": 11168,
             "messages": 2,
             "lang": "fr"
@@ -4276,7 +4256,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.152,
+            "elapsed_s": 0.134,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -4284,7 +4264,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.153,
+            "elapsed_s": 0.135,
             "complete": true,
             "missing": []
           },
@@ -4292,7 +4272,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.154,
+            "elapsed_s": 0.136,
             "valid": 8,
             "outside": 0,
             "unresolved": 0
@@ -4301,7 +4281,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.154
+            "elapsed_s": 0.136
           }
         ],
         "documents": [
@@ -4609,7 +4589,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.126,
+            "elapsed_s": 0.119,
             "documents": 5,
             "lang": "fr"
           },
@@ -4617,17 +4597,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.132,
+            "elapsed_s": 0.119,
             "best_score": 0.8863,
-            "threshold": 0.8194,
-            "bm25_score": 38.3658,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.14,
+            "elapsed_s": 0.127,
             "relations": 1,
             "versions": 1
           },
@@ -4635,7 +4613,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.145,
+            "elapsed_s": 0.132,
             "applied": [
               "R1",
               "R4"
@@ -4647,7 +4625,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.145,
+            "elapsed_s": 0.132,
             "chars": 12044,
             "messages": 2,
             "lang": "fr"
@@ -4656,7 +4634,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.145,
+            "elapsed_s": 0.132,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -4664,7 +4642,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.145,
+            "elapsed_s": 0.132,
             "complete": true,
             "missing": []
           },
@@ -4672,7 +4650,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.146,
+            "elapsed_s": 0.133,
             "valid": 2,
             "outside": 0,
             "unresolved": 1
@@ -4681,7 +4659,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.146
+            "elapsed_s": 0.133
           }
         ],
         "documents": [
@@ -4966,17 +4944,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.082,
+            "elapsed_s": 0.079,
             "best_score": 0.8927,
-            "threshold": 0.8194,
-            "bm25_score": 26.1738,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.085,
+            "elapsed_s": 0.082,
             "relations": 0,
             "versions": 0
           },
@@ -4984,7 +4960,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.089,
+            "elapsed_s": 0.086,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -4993,7 +4969,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.089,
+            "elapsed_s": 0.086,
             "chars": 7838,
             "messages": 2,
             "lang": "fr"
@@ -5002,7 +4978,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.089,
+            "elapsed_s": 0.086,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -5010,7 +4986,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.089,
+            "elapsed_s": 0.087,
             "complete": true,
             "missing": []
           },
@@ -5018,7 +4994,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.09,
+            "elapsed_s": 0.087,
             "valid": 2,
             "outside": 0,
             "unresolved": 3
@@ -5027,7 +5003,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.09
+            "elapsed_s": 0.087
           }
         ],
         "documents": [
@@ -5335,7 +5311,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.085,
+            "elapsed_s": 0.082,
             "documents": 5,
             "lang": "fr"
           },
@@ -5343,17 +5319,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.087,
+            "elapsed_s": 0.082,
             "best_score": 0.8985,
-            "threshold": 0.8194,
-            "bm25_score": 17.3508,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.09,
             "relations": 0,
             "versions": 0
           },
@@ -5361,7 +5335,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.093,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -5370,7 +5344,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.093,
             "chars": 12181,
             "messages": 2,
             "lang": "fr"
@@ -5379,7 +5353,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.094,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -5387,7 +5361,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.101,
+            "elapsed_s": 0.094,
             "complete": true,
             "missing": []
           },
@@ -5395,7 +5369,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.102,
+            "elapsed_s": 0.095,
             "valid": 8,
             "outside": 0,
             "unresolved": 0
@@ -5404,7 +5378,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.102
+            "elapsed_s": 0.095
           }
         ],
         "documents": [
@@ -5705,7 +5679,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.089,
+            "elapsed_s": 0.086,
             "documents": 5,
             "lang": "fr"
           },
@@ -5713,17 +5687,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.091,
+            "elapsed_s": 0.087,
             "best_score": 0.8779,
-            "threshold": 0.8194,
-            "bm25_score": 16.0987,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.106,
+            "elapsed_s": 0.103,
             "relations": 1,
             "versions": 1
           },
@@ -5731,7 +5703,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.111,
+            "elapsed_s": 0.108,
             "applied": [
               "R1",
               "R4"
@@ -5743,7 +5715,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.111,
+            "elapsed_s": 0.108,
             "chars": 11576,
             "messages": 2,
             "lang": "fr"
@@ -5752,7 +5724,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.111,
+            "elapsed_s": 0.108,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -5760,7 +5732,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.108,
             "complete": true,
             "missing": []
           },
@@ -5768,7 +5740,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.109,
             "valid": 3,
             "outside": 0,
             "unresolved": 1
@@ -5777,7 +5749,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.112
+            "elapsed_s": 0.109
           }
         ],
         "documents": [
@@ -6061,7 +6033,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.095,
+            "elapsed_s": 0.088,
             "documents": 5,
             "lang": "fr"
           },
@@ -6069,17 +6041,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.097,
+            "elapsed_s": 0.088,
             "best_score": 0.8889,
-            "threshold": 0.8194,
-            "bm25_score": 22.4126,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.104,
             "relations": 3,
             "versions": 4
           },
@@ -6087,7 +6057,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.127,
+            "elapsed_s": 0.112,
             "applied": [
               "R1",
               "R4"
@@ -6099,7 +6069,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.127,
+            "elapsed_s": 0.112,
             "chars": 17894,
             "messages": 2,
             "lang": "fr"
@@ -6108,7 +6078,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.127,
+            "elapsed_s": 0.112,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -6116,7 +6086,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.128,
+            "elapsed_s": 0.112,
             "complete": true,
             "missing": []
           },
@@ -6124,7 +6094,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.129,
+            "elapsed_s": 0.113,
             "valid": 4,
             "outside": 0,
             "unresolved": 0
@@ -6133,7 +6103,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.129
+            "elapsed_s": 0.113
           }
         ],
         "documents": [
@@ -6477,7 +6447,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.106,
+            "elapsed_s": 0.101,
             "documents": 5,
             "lang": "fr"
           },
@@ -6485,17 +6455,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.11,
+            "elapsed_s": 0.101,
             "best_score": 0.8728,
-            "threshold": 0.8194,
-            "bm25_score": 24.2353,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.129,
+            "elapsed_s": 0.114,
             "relations": 4,
             "versions": 4
           },
@@ -6503,7 +6471,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.137,
+            "elapsed_s": 0.121,
             "applied": [
               "R9",
               "R4"
@@ -6515,7 +6483,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.137,
+            "elapsed_s": 0.121,
             "chars": 20580,
             "messages": 2,
             "lang": "fr"
@@ -6524,7 +6492,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.137,
+            "elapsed_s": 0.122,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -6532,7 +6500,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.138,
+            "elapsed_s": 0.122,
             "complete": true,
             "missing": []
           },
@@ -6540,7 +6508,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.139,
+            "elapsed_s": 0.123,
             "valid": 4,
             "outside": 2,
             "unresolved": 4
@@ -6549,7 +6517,7 @@
             "step": 10,
             "name": "act",
             "status": "warning",
-            "elapsed_s": 0.139,
+            "elapsed_s": 0.123,
             "valid": 4,
             "outside": 2
           }
@@ -6984,7 +6952,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.088,
+            "elapsed_s": 0.093,
             "documents": 5,
             "lang": "ar"
           },
@@ -6994,15 +6962,13 @@
             "status": "ok",
             "elapsed_s": 0.093,
             "best_score": 0.8516,
-            "threshold": 0.8194,
-            "bm25_score": 14.5169,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.126,
+            "elapsed_s": 0.114,
             "relations": 5,
             "versions": 7
           },
@@ -7010,7 +6976,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.132,
+            "elapsed_s": 0.118,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -7019,7 +6985,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.132,
+            "elapsed_s": 0.118,
             "chars": 10043,
             "messages": 2,
             "lang": "ar"
@@ -7028,7 +6994,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.132,
+            "elapsed_s": 0.119,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -7036,7 +7002,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.133,
+            "elapsed_s": 0.119,
             "complete": true,
             "missing": []
           },
@@ -7044,7 +7010,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.133,
+            "elapsed_s": 0.12,
             "valid": 8,
             "outside": 0,
             "unresolved": 2
@@ -7053,7 +7019,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.133
+            "elapsed_s": 0.12
           }
         ],
         "documents": [
@@ -7458,7 +7424,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.095,
+            "elapsed_s": 0.088,
             "documents": 5,
             "lang": "ar"
           },
@@ -7466,17 +7432,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.098,
+            "elapsed_s": 0.088,
             "best_score": 0.8664,
-            "threshold": 0.8194,
-            "bm25_score": 21.3862,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.109,
+            "elapsed_s": 0.099,
             "relations": 1,
             "versions": 5
           },
@@ -7484,7 +7448,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.114,
+            "elapsed_s": 0.103,
             "applied": [
               "R3",
               "R4"
@@ -7496,7 +7460,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.114,
+            "elapsed_s": 0.104,
             "chars": 11586,
             "messages": 2,
             "lang": "ar"
@@ -7505,7 +7469,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.115,
+            "elapsed_s": 0.104,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -7513,7 +7477,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.115,
+            "elapsed_s": 0.104,
             "complete": true,
             "missing": []
           },
@@ -7521,7 +7485,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.116,
+            "elapsed_s": 0.105,
             "valid": 5,
             "outside": 0,
             "unresolved": 5
@@ -7530,7 +7494,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.116
+            "elapsed_s": 0.105
           }
         ],
         "documents": [
@@ -7977,7 +7941,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.095,
+            "elapsed_s": 0.087,
             "documents": 5,
             "lang": "ar"
           },
@@ -7985,17 +7949,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.097,
+            "elapsed_s": 0.087,
             "best_score": 0.8369,
-            "threshold": 0.8194,
-            "bm25_score": 14.2103,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.121,
+            "elapsed_s": 0.109,
             "relations": 2,
             "versions": 8
           },
@@ -8003,7 +7965,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.124,
+            "elapsed_s": 0.113,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -8012,7 +7974,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.125,
+            "elapsed_s": 0.113,
             "chars": 9436,
             "messages": 2,
             "lang": "ar"
@@ -8021,7 +7983,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.125,
+            "elapsed_s": 0.113,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -8029,7 +7991,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.126,
+            "elapsed_s": 0.114,
             "complete": true,
             "missing": []
           },
@@ -8037,7 +7999,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.127,
+            "elapsed_s": 0.115,
             "valid": 10,
             "outside": 4,
             "unresolved": 8
@@ -8046,7 +8008,7 @@
             "step": 10,
             "name": "act",
             "status": "warning",
-            "elapsed_s": 0.127,
+            "elapsed_s": 0.115,
             "valid": 10,
             "outside": 4
           }
@@ -8527,7 +8489,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.081,
+            "elapsed_s": 0.077,
             "documents": 5,
             "lang": "ar"
           },
@@ -8535,17 +8497,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.083,
+            "elapsed_s": 0.078,
             "best_score": 0.8694,
-            "threshold": 0.8194,
-            "bm25_score": 13.9854,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.093,
+            "elapsed_s": 0.096,
             "relations": 0,
             "versions": 0
           },
@@ -8553,7 +8513,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.098,
+            "elapsed_s": 0.1,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -8562,7 +8522,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.098,
+            "elapsed_s": 0.1,
             "chars": 10481,
             "messages": 2,
             "lang": "ar"
@@ -8571,7 +8531,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.098,
+            "elapsed_s": 0.1,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -8579,7 +8539,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.099,
+            "elapsed_s": 0.101,
             "complete": true,
             "missing": []
           },
@@ -8587,7 +8547,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.103,
             "valid": 8,
             "outside": 0,
             "unresolved": 5
@@ -8596,7 +8556,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.1
+            "elapsed_s": 0.103
           }
         ],
         "documents": [
@@ -8951,7 +8911,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.085,
             "documents": 5,
             "lang": "ar"
           },
@@ -8959,17 +8919,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.097,
+            "elapsed_s": 0.085,
             "best_score": 0.8713,
-            "threshold": 0.8194,
-            "bm25_score": 23.9354,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.089,
             "relations": 0,
             "versions": 0
           },
@@ -8977,7 +8935,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.104,
+            "elapsed_s": 0.093,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -8986,7 +8944,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.104,
+            "elapsed_s": 0.093,
             "chars": 7825,
             "messages": 2,
             "lang": "ar"
@@ -8995,7 +8953,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.104,
+            "elapsed_s": 0.093,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -9003,7 +8961,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.105,
+            "elapsed_s": 0.093,
             "complete": true,
             "missing": []
           },
@@ -9011,7 +8969,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.106,
+            "elapsed_s": 0.094,
             "valid": 5,
             "outside": 0,
             "unresolved": 2
@@ -9020,7 +8978,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.106
+            "elapsed_s": 0.094
           }
         ],
         "documents": [
@@ -9382,7 +9340,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.074,
+            "elapsed_s": 0.068,
             "documents": 5,
             "lang": "ar"
           },
@@ -9390,17 +9348,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.078,
+            "elapsed_s": 0.068,
             "best_score": 0.8621,
-            "threshold": 0.8194,
-            "bm25_score": 13.6687,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.097,
+            "elapsed_s": 0.086,
             "relations": 0,
             "versions": 0
           },
@@ -9408,7 +9364,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.09,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -9417,7 +9373,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.09,
             "chars": 9506,
             "messages": 2,
             "lang": "ar"
@@ -9426,7 +9382,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.09,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -9434,7 +9390,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.101,
+            "elapsed_s": 0.091,
             "complete": true,
             "missing": []
           },
@@ -9442,7 +9398,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.102,
+            "elapsed_s": 0.092,
             "valid": 12,
             "outside": 0,
             "unresolved": 1
@@ -9451,7 +9407,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.102
+            "elapsed_s": 0.092
           }
         ],
         "documents": [
@@ -9793,7 +9749,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.073,
+            "elapsed_s": 0.069,
             "documents": 5,
             "lang": "ar"
           },
@@ -9801,17 +9757,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.077,
+            "elapsed_s": 0.069,
             "best_score": 0.8749,
-            "threshold": 0.8194,
-            "bm25_score": 13.3671,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.09,
+            "elapsed_s": 0.082,
             "relations": 1,
             "versions": 1
           },
@@ -9819,7 +9773,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.086,
             "applied": [
               "R3",
               "R4"
@@ -9831,7 +9785,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.086,
             "chars": 9392,
             "messages": 2,
             "lang": "ar"
@@ -9840,7 +9794,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.095,
+            "elapsed_s": 0.087,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -9848,7 +9802,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.095,
+            "elapsed_s": 0.087,
             "complete": true,
             "missing": []
           },
@@ -9856,7 +9810,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.096,
+            "elapsed_s": 0.088,
             "valid": 3,
             "outside": 0,
             "unresolved": 1
@@ -9865,7 +9819,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.096
+            "elapsed_s": 0.088
           }
         ],
         "documents": [
@@ -10247,7 +10201,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.082,
+            "elapsed_s": 0.085,
             "documents": 5,
             "lang": "ar"
           },
@@ -10257,15 +10211,13 @@
             "status": "ok",
             "elapsed_s": 0.085,
             "best_score": 0.843,
-            "threshold": 0.8194,
-            "bm25_score": 12.8191,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.106,
+            "elapsed_s": 0.101,
             "relations": 3,
             "versions": 3
           },
@@ -10273,7 +10225,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.111,
+            "elapsed_s": 0.105,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -10282,7 +10234,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.111,
+            "elapsed_s": 0.105,
             "chars": 8400,
             "messages": 2,
             "lang": "ar"
@@ -10291,7 +10243,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.111,
+            "elapsed_s": 0.105,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -10299,7 +10251,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.106,
             "complete": true,
             "missing": []
           },
@@ -10307,7 +10259,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.107,
             "valid": 7,
             "outside": 2,
             "unresolved": 10
@@ -10316,7 +10268,7 @@
             "step": 10,
             "name": "act",
             "status": "warning",
-            "elapsed_s": 0.113,
+            "elapsed_s": 0.107,
             "valid": 7,
             "outside": 2
           }
@@ -10785,7 +10737,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.073,
+            "elapsed_s": 0.086,
             "documents": 5,
             "lang": "ar"
           },
@@ -10793,17 +10745,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.076,
+            "elapsed_s": 0.086,
             "best_score": 0.8778,
-            "threshold": 0.8194,
-            "bm25_score": 28.6548,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.082,
+            "elapsed_s": 0.09,
             "relations": 0,
             "versions": 0
           },
@@ -10811,7 +10761,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.087,
+            "elapsed_s": 0.093,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -10820,7 +10770,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.087,
+            "elapsed_s": 0.093,
             "chars": 9643,
             "messages": 2,
             "lang": "ar"
@@ -10829,7 +10779,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.087,
+            "elapsed_s": 0.094,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -10837,7 +10787,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.088,
+            "elapsed_s": 0.095,
             "complete": true,
             "missing": []
           },
@@ -10845,7 +10795,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.09,
+            "elapsed_s": 0.096,
             "valid": 11,
             "outside": 0,
             "unresolved": 2
@@ -10854,7 +10804,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.09
+            "elapsed_s": 0.096
           }
         ],
         "documents": [
@@ -11150,7 +11100,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.076,
+            "elapsed_s": 0.071,
             "documents": 5,
             "lang": "fr"
           },
@@ -11158,12 +11108,10 @@
             "step": 3,
             "name": "scope",
             "status": "refused",
-            "elapsed_s": 0.078,
+            "elapsed_s": 0.072,
             "best_score": 0.7935,
             "threshold": 0.8194,
-            "bm25_score": 7.7643,
-            "bm25_threshold": 12.1322,
-            "reason": "E5 and BM25 below the threshold: no LLM call"
+            "reason": "best E5 passage below the threshold: no LLM call"
           }
         ],
         "documents": [
@@ -11291,7 +11239,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.112,
+            "elapsed_s": 0.082,
             "documents": 5,
             "lang": "fr"
           },
@@ -11299,17 +11247,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.118,
+            "elapsed_s": 0.082,
             "best_score": 0.8322,
-            "threshold": 0.8194,
-            "bm25_score": 14.0297,
-            "bm25_threshold": 12.1322
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.148,
+            "elapsed_s": 0.096,
             "relations": 2,
             "versions": 0
           },
@@ -11317,7 +11263,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.158,
+            "elapsed_s": 0.1,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -11326,7 +11272,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.158,
+            "elapsed_s": 0.1,
             "chars": 10792,
             "messages": 2,
             "lang": "fr"
@@ -11335,7 +11281,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.159,
+            "elapsed_s": 0.1,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -11343,7 +11289,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.159,
+            "elapsed_s": 0.101,
             "complete": true,
             "missing": []
           },
@@ -11351,7 +11297,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.16,
+            "elapsed_s": 0.101,
             "valid": 2,
             "outside": 0,
             "unresolved": 0
@@ -11360,7 +11306,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.16
+            "elapsed_s": 0.101
           }
         ],
         "documents": [
@@ -11600,7 +11546,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.074,
             "documents": 5,
             "lang": "ar"
           },
@@ -11608,17 +11554,15 @@
             "step": 3,
             "name": "scope",
             "status": "ok",
-            "elapsed_s": 0.096,
+            "elapsed_s": 0.074,
             "best_score": 0.8484,
-            "threshold": 0.8194,
-            "bm25_score": 14.133,
-            "bm25_threshold": 8.7199
+            "threshold": 0.8194
           },
           {
             "step": 4,
             "name": "graph",
             "status": "ok",
-            "elapsed_s": 0.1,
+            "elapsed_s": 0.078,
             "relations": 0,
             "versions": 0
           },
@@ -11626,7 +11570,7 @@
             "step": 5,
             "name": "rules",
             "status": "ok",
-            "elapsed_s": 0.104,
+            "elapsed_s": 0.082,
             "applied": [],
             "versions_conflicts": 5,
             "rule_refs": 5
@@ -11635,7 +11579,7 @@
             "step": 6,
             "name": "prompt",
             "status": "ok",
-            "elapsed_s": 0.105,
+            "elapsed_s": 0.082,
             "chars": 7347,
             "messages": 2,
             "lang": "ar"
@@ -11644,7 +11588,7 @@
             "step": 7,
             "name": "llm",
             "status": "ok",
-            "elapsed_s": 0.105,
+            "elapsed_s": 0.082,
             "finish_reason": "stop",
             "cache": "hit"
           },
@@ -11652,7 +11596,7 @@
             "step": 8,
             "name": "format",
             "status": "ok",
-            "elapsed_s": 0.105,
+            "elapsed_s": 0.082,
             "complete": false,
             "missing": []
           },
@@ -11660,7 +11604,7 @@
             "step": 9,
             "name": "checker",
             "status": "ok",
-            "elapsed_s": 0.105,
+            "elapsed_s": 0.082,
             "valid": 0,
             "outside": 0,
             "unresolved": 0
@@ -11669,7 +11613,7 @@
             "step": 10,
             "name": "act",
             "status": "ok",
-            "elapsed_s": 0.105
+            "elapsed_s": 0.082
           }
         ],
         "documents": [
@@ -11866,7 +11810,7 @@
             "step": 2,
             "name": "citations",
             "status": "ok",
-            "elapsed_s": 0.091,
+            "elapsed_s": 0.09,
             "documents": 5,
             "lang": "ar"
           },
@@ -11874,12 +11818,10 @@
             "step": 3,
             "name": "scope",
             "status": "refused",
-            "elapsed_s": 0.094,
+            "elapsed_s": 0.091,
             "best_score": 0.8063,
             "threshold": 0.8194,
-            "bm25_score": 13.0845,
-            "bm25_threshold": 8.7199,
-            "reason": "E5 below the threshold: no LLM call"
+            "reason": "best E5 passage below the threshold: no LLM call"
           }
         ],
         "documents": [

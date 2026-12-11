@@ -63,29 +63,6 @@ def load_scope_threshold(path=SCOPE_THRESHOLD_FILE):
         return None
 
 
-def load_bm25_thresholds(path=SCOPE_THRESHOLD_FILE):
-    """Per-language BM25 thresholds of the gate ({} when absent: E5 only)."""
-    try:
-        import json
-        data = json.loads(Path(path).read_text(encoding="utf-8")).get("bm25_thresholds") or {}
-        return {lang: float(value) for lang, value in data.items()}
-    except (OSError, TypeError, ValueError, AttributeError):
-        return {}
-
-
-_BM25_INDEX = None
-
-
-def best_bm25_score(question):
-    """Best BM25 score of the question over the corpus: a second opinion for the gate only.
-
-    The passages given to the model always come from the E5 search.
-    """
-    global _BM25_INDEX
-    if _BM25_INDEX is None:
-        _BM25_INDEX = search_compare.load_bm25_index()
-    return float(search_compare.search_bm25(question, _BM25_INDEX, 1)[0][1])
-
 # Fixed citation format agreed with Hadil (W1): the model must copy one of these.
 CITATION_INSTRUCTION = (
     "Pour chaque affirmation, cite la source avec la référence donnée "
@@ -531,17 +508,10 @@ class LegalRAGPipeline:
         # STEP 1b: out-of-scope gate, before any LLM call.
         threshold = load_scope_threshold()
         best_score = max(float(c.get("retrieval_score") or 0.0) for c in retrieved_chunks)
-        bm25_threshold = load_bm25_thresholds().get(lang)
-        bm25_score = best_bm25_score(question) if bm25_threshold is not None else None
-        below_e5 = threshold is not None and best_score < threshold
-        below_bm25 = bm25_threshold is not None and bm25_score < bm25_threshold
-        scores = {"best_score": round(best_score, 4), "threshold": threshold,
-                  "bm25_score": None if bm25_score is None else round(bm25_score, 4),
-                  "bm25_threshold": bm25_threshold}
-        if below_e5 or below_bm25:
+        scores = {"best_score": round(best_score, 4), "threshold": threshold}
+        if threshold is not None and best_score < threshold:
             trace.step("scope", status="refused", **scores,
-                       reason=" and ".join(r for r, below in (("E5", below_e5), ("BM25", below_bm25)) if below)
-                       + " below the threshold: no LLM call")
+                       reason="best E5 passage below the threshold: no LLM call")
             sentinel = graph_rag_compare.OUT_OF_SCOPE_SENTINEL
             sections = answer_format.parse_answer_sections(sentinel)
             trace.set("format", {"prompt_version": answer_format.PROMPT_VERSION,

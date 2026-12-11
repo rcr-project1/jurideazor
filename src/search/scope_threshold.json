@@ -1,10 +1,13 @@
 {
   "threshold": 0.8194,
-  "bm25_thresholds": {
-    "fr": 12.1322,
-    "ar": 8.7199
+  "gate": "refuse if the best E5 score < threshold (E5 only)",
+  "bm25_tested_not_used": {
+    "thresholds": {
+      "fr": 12.1322,
+      "ar": 8.7199
+    },
+    "reason": "refuses real questions typed without accents or very short"
   },
-  "gate": "refuse if the best E5 score < threshold OR the best BM25 score < bm25_thresholds[language]",
   "score": "best E5 passage score (LegalRAGPipeline.retrieve, top 5)",
   "rule": "midpoint between the lowest in-scope score and the highest out-of-scope score below it",
   "calibration": {

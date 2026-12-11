@@ -38,7 +38,6 @@ def best_score(pipeline, question):
 def test_question_below_threshold_is_refused_without_llm_call(pipeline, llm_calls, monkeypatch):
     question = "Quelle est la recette traditionnelle du couscous ?"
     monkeypatch.setattr(pipeline_module, "load_scope_threshold", lambda: best_score(pipeline, question) + 0.01)
-    monkeypatch.setattr(pipeline_module, "load_bm25_thresholds", lambda: {})
 
     result = pipeline.run_traced(question, generate=True)
 
@@ -52,7 +51,6 @@ def test_question_below_threshold_is_refused_without_llm_call(pipeline, llm_call
 def test_question_above_threshold_reaches_the_llm(pipeline, llm_calls, monkeypatch):
     question = "Quelle est la durée légale normale du travail en Algérie ?"
     monkeypatch.setattr(pipeline_module, "load_scope_threshold", lambda: best_score(pipeline, question) - 0.01)
-    monkeypatch.setattr(pipeline_module, "load_bm25_thresholds", lambda: {})
 
     result = pipeline.run_traced(question, generate=True)
 
@@ -84,36 +82,23 @@ def test_committed_threshold_follows_its_rule():
     assert all(s >= data["threshold"] for s in ins)
 
 
-def test_bm25_below_its_threshold_refuses_even_when_e5_passes(pipeline, llm_calls, monkeypatch):
-    question = "Quelle est la durée légale normale du travail en Algérie ?"
-    monkeypatch.setattr(pipeline_module, "load_scope_threshold", lambda: 0.0)
-    bm25 = pipeline_module.best_bm25_score(question)
-    monkeypatch.setattr(pipeline_module, "load_bm25_thresholds", lambda: {"fr": bm25 + 1.0})
+@pytest.mark.parametrize("question", [
+    "Quelle est la duree maximale de la periode d'essai ?",
+    "Quelle est la duree legale du travail ?",
+    "Combien de jours de conge annuel ?",
+])
+def test_real_questions_without_accents_pass_the_gate(pipeline, question):
+    """Regression: the BM25 second opinion refused these; the E5 gate must let them through."""
+    result = pipeline.run_traced(question, generate=False)
 
-    result = pipeline.run_traced(question, generate=True)
-
-    assert llm_calls == []
     [scope] = [s for s in result["trace"].data["steps"] if s["name"] == "scope"]
-    assert scope["status"] == "refused" and scope["reason"].startswith("BM25")
-    assert scope["bm25_score"] == round(bm25, 4)
+    assert scope["status"] == "ok"
 
 
-def test_bm25_threshold_of_the_other_language_is_not_used(pipeline, llm_calls, monkeypatch):
-    question = "Quelle est la durée légale normale du travail en Algérie ?"
-    monkeypatch.setattr(pipeline_module, "load_scope_threshold", lambda: 0.0)
-    monkeypatch.setattr(pipeline_module, "load_bm25_thresholds", lambda: {"ar": 10_000.0})
-
-    result = pipeline.run_traced(question, generate=True)
-
-    # The answer may come from the cache filled by an earlier test: check the gate, not the call.
-    assert result.get("refused_before_llm") is None
-    [scope] = [s for s in result["trace"].data["steps"] if s["name"] == "scope"]
-    assert scope["status"] == "ok" and scope["bm25_threshold"] is None
-
-
-def test_committed_bm25_thresholds_follow_their_rule():
+def test_committed_bm25_test_is_recorded_but_not_used():
     data = json.loads((ROOT / "src/search/scope_threshold.json").read_text(encoding="utf-8"))
-    for lang, t in data["bm25_thresholds"].items():
+    assert "bm25_thresholds" not in data and "BM25" not in data["gate"]
+    for lang, t in data["bm25_tested_not_used"]["thresholds"].items():
         ins = [q["bm25"] for q in data["questions"]["in_scope"] if q["detected_lang"] == lang]
         outs = [q["bm25"] for q in data["questions"]["out_of_scope"] if q["detected_lang"] == lang]
         below = [s for s in outs if s < min(ins)]
