@@ -6,7 +6,7 @@ DASHES = dict.fromkeys(map(ord, "‐‑‒–—−"), "-")
 SPACES = dict.fromkeys(map(ord, "    "), " ")
 
 LAW = r"(\d{2}-\d{2,3})"
-ART = r"(\d+(?:-\d+)?(?:\s*(?:bis|ter|مكرر)(?:\s+\d+)?)?)"
+ART = r"(\d+(?:-\d+)?(?:\s*(?:bis|ter|quater|مكرر)(?:\s+\d+)?)?)"
 # أشكال الاستشهاد: الصيغ الجديدة، ثم الصيغ الأخرى
 PATTERNS = [
     (
