@@ -1,0 +1,41 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src" / "search"))
+from citation_check import check_citations, extract_citations, graph_refs  # noqa: E402
+
+
+def styles(text):
+    return [(c["style"], c.get("law"), c.get("article")) for c in extract_citations(text)]
+
+
+def test_special_characters_are_cleaned():
+    # شرطة غير منكسرة U+2011 ومسافة ضيقة U+202F كما يكتبها النموذج فعلاً
+    assert styles("loi 97‑03, article 2") == [("law_then_article", "97-03", "2")]
+
+
+def test_the_five_styles():
+    assert styles("[loi 90-11 du 21/04/1990, art. 18, JO n° 17/1990]") == [("new_format", "90-11", "18")]
+    assert styles("[القانون 90-11 المؤرخ في 21/04/1990، المادة 18، ج.ر عدد 17/1990]") == [("new_format_ar", "90-11", "18")]
+    assert styles("(article 31, loi 90-11)") == [("article_then_law", "90-11", "31")]
+    assert styles("المادة 2 من القانون 91-29") == [("ar_article_then_law", "91-29", "2")]
+    assert styles("المادة 157 من هذا القانون") == [("article_without_law", None, "157")]
+
+
+def test_valid_outside_unresolved_and_origin():
+    allowed = {("90-11", "18"): "passage", ("90-11", "73-4"): "graph"}
+    r = check_citations("[loi 90-11 du 21/04/1990, art. 18, JO n° 17/1990] ; loi 90-11, art. 73-4 ; "
+                        "loi 90-11, art. 99 ; (art. 4)", allowed)
+    assert (r["valid"], r["outside"], r["unresolved"]) == (2, 1, 1)
+    assert [c.get("origin") for c in r["citations"] if c["status"] == "valid"] == ["passage", "graph"]
+
+
+def test_passage_number_is_resolved_with_the_passage_list():
+    r = check_citations("【Passage 2】", {("90-11", "18"): "passage"}, passages=[("97-03", "2"), ("90-11", "18")])
+    assert r["valid"] == 1
+
+
+def test_graph_refs():
+    ctx = "Loi 91-29 art. 3 --completes--> loi 90-11 art. 73-1, 73-2\nArticle 73 (loi 90-11): statut = modified"
+    assert graph_refs(ctx) == {("91-29", "3"), ("90-11", "73-1"), ("90-11", "73-2")}

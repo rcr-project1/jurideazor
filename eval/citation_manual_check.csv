@@ -1,0 +1,11 @@
+question_index,system,manual_count,tool_found,tool_correct,tool_missed,tool_wrong,note
+0,rag,2,2,2,0,0,"Both citations were detected correctly."
+2,rag,3,3,3,0,0,"All three citations were detected correctly."
+4,rag,10,10,6,4,4,"Four article numbers were truncated to 73; suffixes -1/-2 were lost."
+16,rag,0,0,0,0,0,"The answer names Law 78-12 but cites no article number."
+17,rag,9,5,4,5,1,"Article 73-1 was captured as article 1; other article-only references were unresolved."
+5,graphrag,9,9,8,1,1,"One article 73-2 reference was truncated to 73."
+8,graphrag,10,7,6,4,1,"Article 44 was paired with Ordinance 96-21 instead of Law 90-11; four references were missed."
+18,graphrag,58,18,18,40,0,"Repeated citations counted; each occurrence of articles 22-26 was expanded to five articles."
+19,graphrag,35,22,15,20,7,"Seven references to articles 56 bis through 56 bis 6 were truncated to 56."
+20,graphrag,6,6,4,2,2,"Articles 73-4 and 73-5 were truncated to 73."
