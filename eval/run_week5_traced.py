@@ -580,7 +580,7 @@ def main(argv: list[str] | None = None) -> int:
                 "answer": None,
                 "finish_reason": None,
                 "verification_warning": None,
-                "error": f"{type(error).__name__}: {error}",
+                "error": f"{type(error).__name__}: {error}".replace(str(ROOT), "."),
                 "checker": {},
                 "trace": {"question": text, "steps": [], "missing_parts": []},
             }
@@ -621,7 +621,7 @@ def main(argv: list[str] | None = None) -> int:
         "cache_mode": args.cache,
         "api_calls": cache_stats.get("api_calls", 0),
         "cache_hits": cache_stats.get("hits", 0),
-        "questions_file": str(args.questions),
+        "questions_file": str(args.questions).replace(str(ROOT), "."),
         "questions": len(entries),
         "limit": args.limit,
         "elapsed_s": round(time.perf_counter() - started, 1),
