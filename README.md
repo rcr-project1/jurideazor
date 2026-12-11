@@ -35,7 +35,21 @@ Construire un assistant qui répond à des questions sur le droit du travail alg
 ```bash
 git clone https://github.com/rcr-project1/jurideazor.git
 cd jurideazor
+python -m venv .venv
+# Linux/macOS : source .venv/bin/activate   —   Windows : .venv\Scripts\activate
 pip install -r requirements.txt
+```
+
+Les PDF du Journal officiel (`data/raw/`), l'index du corpus (`data/corpus_index.csv`), les relations, les versions des articles et les écarts AR/FR (`data/processed/`) sont dans le dépôt. Les fichiers générés (`chunks.json`, index de recherche) se reconstruisent :
+
+```bash
+python src/structure/clean_text.py
+python src/structure/clean_ar.py
+python src/structure/extract_texts.py
+python src/structure/extract_texts_ar.py
+python src/structure/split_articles.py
+python src/structure/chunk_texts.py        # data/processed/chunks.json (733 passages FR + AR)
+python src/search/build_index.py           # index BM25 et E5 (FAISS) dans data/search/
 ```
 
 ## Modèle de langage et clé API
@@ -60,15 +74,33 @@ Le cahier des charges initial mentionne Gemini ; cette consigne est remplacée
 par l'annonce plus récente de l'enseignant. Le modèle de secours
 `openai/gpt-oss-20b` ne doit être utilisé que si l'enseignant l'annonce.
 
+## Utilisation
+
+Une question, avec la trace complète du raisonnement (passages, relations du graphe, règles, versions et conflits, date des faits, citations vérifiées) :
+
+```bash
+python src/search/pipeline.py "Quelle est la durée légale du travail ?" --trace trace.json
+python src/search/pipeline.py "Quelle est la durée légale du travail ?" --no-llm --trace trace.json   # sans appel au LLM
+```
+
+Une question hors du droit du travail est refusée avant l'appel au LLM (seuil E5 dans `src/search/scope_threshold.json`, recalculé par `python eval/calibrate_scope.py`).
+
+## Évaluation
+
+```bash
+python eval/run_week5_traced.py --cache only --overwrite   # 30 questions de test, rejouées depuis le cache, sans clé et sans appel API
+python eval/run_week5_traced.py --overwrite                # 30 questions avec le LLM (clé Groq nécessaire)
+python -m pytest -q --ignore=tests/test_splitting_quick.py
+```
+
+Résultats : `eval/week5_traces.json` et `eval/week5_traces.md` ; détail et limites dans le [rapport de la semaine 5](docs/week5/rapport_semaine5.md).
+
 ## Équipe
 
-[
-Haroudi nouha
-Aliouat Malak
-boukhalfa hadil
-benzerafa rania halima
-bougoffa malak
-]
+- Nouha HAROUDI (chef d'équipe)
+- Hadil BOUKHALFA
+- Rania Halima BENZERAFA
+- Malak ALIOUAT
 
 
 ## Documentation
@@ -87,3 +119,12 @@ bougoffa malak
 ### 4. Semaine 2 — collecte automatisée
 - [Rapport de la semaine 2](docs/week2/rapport_semaine2.md)
 - [Sources et conditions d'utilisation](docs/week2/sources_et_conditions.md)
+
+### 5. Semaines 3 à 5
+- [Rapport de la semaine 3](docs/week3/rapport_semaine3.md) et [ontologie](docs/week3/ontology.md)
+- [Rapport de la semaine 4](docs/week4/rapport_semaine4.md)
+- [Rapport de la semaine 5](docs/week5/rapport_semaine5.md)
+
+## Usage de l'IA
+
+Les outils d'IA utilisés et ce qui a été vérifié par l'équipe : [AI_USAGE.md](AI_USAGE.md).
