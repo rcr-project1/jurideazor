@@ -21,9 +21,10 @@
 | Jugements des reponses verifies par une 2e personne | 3/3 verdicts confirmes (Q1, Q15, Q16) ; 1 justification corrigee (Q16) |
 | Versions et conflits dans la sortie du moteur | sur 26 questions : 12 avec une version nommee, 3 avec un conflit (4 lignes `repealed` : art. 22 et 24 de la loi 90-11) ; 4/26 avec les ecarts ajoutes par la PR #73 (3.14) ; 16 tests passes |
 | Graphe et trace du graphe | 559 noeuds, 689 aretes ; ecart AR/FR marque sur l'article `L-90-11:18` (4 articles avec la PR #73, 3.14) ; 16/26 questions utilisent au moins une relation (34 relations, 34/34 avec leur phrase source) |
+| Questions datees (PR #73) | version de chaque article a la date des faits (`get_version`) : bonne version de l'article demande 5/5 sur les cas dates de `eval/temporal_cases.json` |
 | Trace de chaque reponse et outil branche | 9 etapes enregistrees sans appel au LLM (recherche, citations, filtre hors perimetre, graphe, regles, prompt, LLM, verificateur, action), une 10e (format) quand le LLM repond ; une question refusee par le filtre s'arrete apres 3 etapes (PR #73) ; outil de calcul des heures supplementaires appele par le pipeline : 45 h a 600 DA → 4 500 DA |
 | Format impose (a)-(d) et cache des reponses du LLM (PR #73) | 25/26 reponses dans le format (a)-(d) ; 29 reponses en cache ; relance sans cle API : 0 appel, 27 reponses lues dans le cache, resultats identiques a `eval/week5_traces.json` ; 32 tests |
-| Jeu de test de 30 questions avec le LLM (PR #73) | 30/30 reponses attendues et points cles ; 29/30 reponses (Q17 : requete trop grande pour le quota gratuit) ; article attendu retrouve 25/26 et cite 24/25 ; citations : 173 valides, 9 hors des sources, 57 non resolues ; 0 reponse coupee |
+| Jeu de test de 30 questions avec le LLM (PR #73) | 30/30 reponses attendues et points cles ; 29/30 reponses (Q17 : requete trop grande pour le quota gratuit) ; article attendu retrouve 25/26 et cite 24/25 ; citations : 232, dont 170 valides, 6 hors des sources donnees, 56 mentions d'article sans loi ; 0 reponse coupee |
 | Refus des questions hors perimetre avant le LLM (PR #73) | seuil E5 choisi sur 34 questions de calibration (hors jeu de test) : 11/18 refusees, 0/16 refusee a tort ; sur le jeu de test : 2/4 refusees avant le LLM, 0/26 a tort ; 3/4 reponses avec le mot de refus ; second avis BM25 teste puis retire (refusait de vraies questions ecrites sans accents) |
 | Ecarts AR/FR de la loi 90-11 verifies sur le JO (PR #73) | 4 ecarts dans le fichier des ecarts (art. 18, 99, 101, 157), chacun lu sur les pages des deux editions ; 4 articles marques dans le graphe ; 6 tests |
 | Source officielle de chaque passage | 733/733 chunks avec une reference complete (loi, article, date, numero du JO) |
@@ -116,7 +117,7 @@ Decision prise d'apres la reponse du professeur : le systeme repond selon l'edit
 
 ## 3. Travail realise
 
-Les questions sont numerotees de Q1 a Q30 comme dans `eval/test_questions.json`. 3.1 a 3.7 : corrections de la semaine 4 et mise a jour des donnees. 3.8 et suivantes : travail de la semaine 5 (versions et conflits, sources et citations, graphe et Regles + GraphRAG, trace et outils, format et cache, jeu de test, ecarts AR/FR, refus hors perimetre).
+Les questions sont numerotees de Q1 a Q30 comme dans `eval/test_questions.json`. 3.1 a 3.7 : corrections de la semaine 4 et mise a jour des donnees. 3.8 et suivantes : travail de la semaine 5 (versions et conflits, sources et citations, graphe et Regles + GraphRAG, trace et outils, format et cache, jeu de test, ecarts AR/FR, refus hors perimetre, questions datees).
 
 ### 3.1 Corpus limite aux 12 textes et OCR arabe avec Qwen2.5-VL
 
@@ -377,10 +378,11 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 - 52 reponses : 39 avec au moins une citation ; 144 citations valides, 16 hors des sources, 134 non resolues ; citations valides par origine : passage 131, graphe 13, regle 0 (detail en 4.5).
 - Verification manuelle de 10 reponses : 142 citations comptees a la main, 82 trouvees par l'outil, 66 correctes : **precision 66/82 = 80.5 %, rappel 66/142 = 46.5 %**. Causes notees : suffixes coupes (73-1 → 73, 56 bis → 56), listes « articles 22 a 26 », « 73-1 » lu comme l'article 1, un article rattache a la mauvaise loi. Ces erreurs viennent des styles libres de la semaine 4.
 - Le nouveau format est lu correctement pour 18, 73-1, 87 bis, 143 مكرر (lu 143 bis) et, apres la correction de relecture (commit `87f9a0f`), 56 bis 2 et 56 مكرر 2 (lus 56 bis 2 avec leur loi ; avant : article 56 sans loi). La reference des 52 reponses donne les memes chiffres avant et apres cette correction.
+- Corrections apres l'execution des 30 questions (commit `c4579cd`, Hadil BOUKHALFA et Nouha HAROUDI) : « (article 8) [loi 90-11 … » n'est plus lu comme l'article 8 de la loi 90-11 (une parenthese fermante ou un crochet termine le groupe de l'article ; « article 41 (loi 90-11) » reste lu) ; une mention seule garde son numero complet (« article 73-1 », « 56 bis 2 ») ; une mention suivie de sa propre citation entre crochets (« (article 1) [loi 90-03 …, art. 1, …] ») n'est comptee qu'une fois. La reference des 52 reponses donne les memes chiffres apres ces corrections.
 - Integration : verifie sur une fusion de test avec la branche `feat/week5-trace-pipeline` : l'etape « citations » de la trace passe de `unavailable` a `ok` et chaque passage porte sa reference complete.
-- Tests : `tests/test_sources.py` + `tests/test_citation_check.py` : 9 passes.
+- Tests : `tests/test_sources.py` + `tests/test_citation_check.py` : 14 passes (9 avant `c4579cd`).
 
-**Preuve :** `python -m pytest tests/test_sources.py tests/test_citation_check.py -q` → `9 passed` ; `python eval/citation_baseline.py` → `eval/citation_baseline_w4.json` (resultat identique au fichier enregistre) ; `eval/citation_manual_check.csv`.
+**Preuve :** `python -m pytest tests/test_sources.py tests/test_citation_check.py -q` → `14 passed` ; `python eval/citation_baseline.py` → `eval/citation_baseline_w4.json` (resultat identique au fichier enregistre) ; `eval/citation_manual_check.csv`.
 
 **Ou :** `src/search/sources.py`, `src/search/citation_check.py`, `tests/test_sources.py`, `tests/test_citation_check.py`, `eval/citation_baseline.py`, `eval/citation_baseline_w4.json`, `eval/citation_manual_check.csv`.
 
@@ -473,7 +475,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 - Execution avec le LLM (`openai/gpt-oss-120b`) : 30 appels, puis 1 nouvel essai pour Q17. Q17 echoue : la requete (9 320 tokens, dont 3 000 reserves a la reponse) depasse la limite du quota gratuit (8 000 tokens par minute ; chiffres de l'erreur Groq, notes dans le message du commit `d43ac39`, l'erreur elle-meme n'est pas enregistree dans le depot) ; ses 5 passages sont surtout de longs preambules arabes. Les resultats ci-dessous sont une relance depuis le cache avec le filtre de 3.15 (0 appel API) : 29/30 reponses, dont 27 du LLM et 2 refus avant le LLM. Detail en 4.7.
   - 29/30 reponses ; 0 reponse coupee (`finish_reason = stop`) ; format (a)-(d) complet : 25/26 ; reference au format fixe : 23/26 (Q20 et Q25 citent autrement).
   - Article attendu retrouve parmi les 5 passages : 25/26 (mesure avec `--no-llm` ; dans le fichier du run avec le LLM, la ligne affiche « non mesure » car Q17 a echoue) ; article attendu cite dans la reponse : 24/25 questions mesurees (Q20 n'en cite aucun).
-  - Citations des 25 reponses : 239, dont 173 valides (155 venant des passages, 18 du graphe), 9 hors des sources donnees, 57 non resolues ; verificateur appele 27 fois, 0 echec.
+  - Citations des 25 reponses : 232, dont 170 valides (150 venant des passages, 2 d'articles modifies ou inseres par un passage donne, 18 du graphe), 6 hors des sources donnees (Q20 cite la loi 90-11 art. 56 bis 5 et 56 bis 6 sans le passage qui les insere ; Q25 cite l'art. 52, absent des passages), 56 mentions d'article sans loi (« l'article 73 ») ; verificateur appele 27 fois, 0 echec. Chiffres apres les corrections du verificateur (3.9, commit `c4579cd`) et l'ajout des articles modifies par un passage (commit `57b269b`) ; avant : 239 citations, 173 valides, 9 hors des sources, 57 non resolues (7 citations comptees deux fois). Une loi deduite du contexte pour les mentions sans loi a ete essayee puis abandonnee : sur les 20 mentions qu'elle classait hors des sources, presque toutes avaient la mauvaise loi (loi modificative au lieu de la loi modifiee, loi citee apres l'article en arabe).
   - Confiance : elevee 21, moyenne 4, faible 0, absente 1 (Q17).
   - Traces completes : 29/30 (regle : chaque etape a ete executee ; une etape graphe sans relation ou un arret au filtre est un resultat). Avec l'ancienne regle (aucune partie vide) : 17/30. Seule trace incomplete : Q17.
 - Justesse des reponses : non mesuree. La feuille de notation `eval/week5_traces_judging.csv` (30 lignes : reponse du systeme, reponse attendue, points cles, colonnes de note vides) et `eval/count_judgments.py` sont prets, mais la notation n'a pas ete faite faute de temps.
@@ -535,6 +537,25 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 **Preuve :** `python eval/calibrate_scope.py` ; `python eval/run_week5_traced.py --cache only --out run.json` (lignes « Refus avant le LLM » de `eval/week5_traces.md`) ; `python -m pytest tests/test_scope_gate.py -q`.
 
 **Ou :** `src/search/pipeline.py`, `src/search/answer_format.py`, `src/search/scope_threshold.json`, `eval/calibrate_scope.py`, `eval/scope_calibration_questions.json`, `eval/run_week5_traced.py`, `tests/test_scope_gate.py`.
+
+### 3.16 Questions datees : version de chaque article a la date des faits
+
+**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commit `57b269b`, PR #73, ouverte).
+
+**Probleme / Objectif :** le cahier des charges demande de repondre selon la version en vigueur a la date de la question (« que disait la loi en 1993 ? »). `get_version(article, date, law)` existait (Malak ALIOUAT, 5/5 sur ses cas dates), mais la chaine de reponse ne l'utilisait pas : une question datee etait repondue avec le texte actuel.
+
+**Methode :**
+- `src/search/question_date.py` lit la date des faits dans la question : « le 12/03/1995 », « en 1995 », « سنة 1995 ». Une annee qui fait partie du nom d'un texte (« loi de finances pour 2018 », « القانون 90-11 المؤرخ في … سنة 1990 ») est ignoree. Une annee seule vaut le 31/12 de cette annee.
+- Dans `run_traced`, si une date est trouvee : pour chaque article vu par le moteur de regles et chaque article nomme dans la question (loi 90-11 quand la question ne nomme pas de loi et que l'article a un historique), la version a cette date (`get_version`) est ajoutee au prompt avec la consigne de repondre selon cette version, et a la trace (etape « date »). Si l'article a change pendant l'annee demandee, la reponse doit le dire et demander la date exacte. Sans date, rien ne change (meme prompt, meme cle de cache).
+
+**Resultat :**
+- 5 cas dates de `eval/temporal_cases.json` : date trouvee 5/5 ; bonne version de l'article demande, a la date du cas, 5/5 (T3 : l'article 73-4 n'existait pas en 1990, signale comme tel).
+- Aucune des 30 questions de test n'a de date : leurs resultats sont identiques (relance depuis le cache, 0 appel API).
+- Tests : `tests/test_question_date.py` 13 passes ; suite complete : 287 passes, 3 ignores, 0 echec (`python -m pytest -q --ignore=tests/test_splitting_quick.py`, commit `a742fed`).
+
+**Preuve :** `python -m pytest tests/test_question_date.py -q` ; `python src/search/pipeline.py --no-llm --trace trace.json "En 1990, l'article 73-4 existait-il et pouvait-il être invoqué ?"` (etape « date », version absente pour 73-4).
+
+**Ou :** `src/search/question_date.py`, `src/search/pipeline.py`, `src/search/answer_trace.py`, `tests/test_question_date.py`.
 
 ## 4. Resultats (mesures)
 
@@ -650,7 +671,7 @@ Source : `eval/graphrag_results_s5.json`, `eval/graphrag_evaluation_s5.json`, `d
 | Format (a)-(d) complet | 25/26 |
 | Reference au format fixe | 23/26 |
 | Article attendu retrouve (5 passages) / cite | 25/26 (mesure `--no-llm`) / 24/25 questions mesurees (le fichier du run avec le LLM affiche « non mesure » : Q17 a echoue) |
-| Citations valides / hors des sources / non resolues | 173 / 9 / 57 (sur 239) |
+| Citations valides / hors des sources / mentions sans loi | 170 / 6 / 56 (sur 232) |
 | Refus hors perimetre avant le LLM | 2/4 (0/26 a tort) |
 | Reponses avec le mot de refus | 3/4 (0/26 a tort) |
 | Reponses coupees | 0/30 |
@@ -684,6 +705,7 @@ Source : `eval/week5_traces.json`, `eval/week5_traces.md`, `eval/week5_traces_ju
 - **Cas 3, run 2 :** juge correct ; la reponse donne les deux valeurs et la confiance reduite, mais commence par « ne peut exceder dix (10) mois » et ne dit pas que l'edition arabe fait foi (le run 1 le dit). Avec la reponse attendue du professeur, ce cas serait plutot partiel.
 
 **Trace, format et jeu de test**
+- **Questions datees :** une annee seule vaut le 31/12 (les cas de `eval/temporal_cases.json` utilisent tantot le 30/06, tantot le 31/12 ; la version obtenue est la meme pour les 5 cas) ; la reponse du LLM a une question datee n'est pas mesuree (aucune question datee dans le jeu de test, cas dates mesures sans LLM).
 - **Justesse des reponses non mesuree :** la feuille de notation et le script de comptage sont prets, mais les 30 reponses de `run_traced` n'ont pas ete notees faute de temps ; seuls la forme, les citations, l'article attendu et les refus sont mesures.
 - **Q17 trop grande pour le quota gratuit :** 9 320 tokens demandes pour 8 000 autorises par minute, a cause de longs preambules arabes dans les 5 passages ; correction possible : limiter la longueur des preambules envoyes au modele.
 - **Refus du LLM dans le format (a)-(d) :** quand une question hors perimetre passe le filtre, le modele refuse souvent en prose dans les 4 parties au lieu d'ecrire le mot de refus (Q28) ; la consigne de format et celle du refus doivent etre reprises ensemble.
@@ -691,6 +713,8 @@ Source : `eval/week5_traces.json`, `eval/week5_traces.md`, `eval/week5_traces_ju
 - **Recherche sur une question arabe generale :** Q17 (« la loi de base des relations de travail et sa date ») ne retrouve pas l'article 1 de la loi 90-11 parmi les 5 passages (article 157 et 4 preambules).
 
 **Citations**
+- **Mentions d'article sans loi non verifiees :** 56 mentions comme « l'article 73 » n'ont pas de loi ; deduire la loi du contexte a ete essaye et donnait presque toujours la mauvaise loi, donc ces mentions restent non resolues.
+- **6 citations hors des sources donnees :** Q20 (loi 90-11 art. 56 bis 5 et 56 bis 6, sans le passage qui les insere) et Q25 (art. 52) citent des articles qui n'etaient pas dans les sources.
 - **Numero apres « bis » accepte sans limite :** depuis la correction de « 56 bis 2 » (commit `87f9a0f`), le verificateur accepte n'importe quel nombre apres « bis » (« 87 bis 1996 » serait lu comme un seul article). Dans le corpus, ces numeros vont de 1 a 6, et dans le format fixe l'article est suivi de « , JO ». Sans loi (« المادة 56 مكرر 2 » seul), la citation reste non resolue et est lue comme l'article 56.
 - **Rappel du verificateur faible sur les styles libres :** 46.5 % (66/142) sur 10 reponses de la semaine 4 ; les listes (« articles 22 a 26 ») et les suffixes ne sont pas tous reconnus. Le format fixe demande au modele a partir de la semaine 5 reduit ce probleme ; il sera mesure sur les 30 questions.
 - **Preambules :** 21 chunks sont des preambules (`article = preambule`) ; leur reference s'ecrit « art. preambule », que le verificateur ne lit pas comme un article.
@@ -704,8 +728,8 @@ Chaque ligne donne les commits du membre (correction C5) ; les fichiers sont dan
 
 | Membre | Livrable principal | Preuve (fichier ou commit) | PR/Branche |
 |--------|-------------------|----------------------------|------------|
-| Nouha HAROUDI | Corpus limite aux 12 textes et OCR arabe Qwen2.5-VL (DER 46/333 → 3/333) ; recherche E5 seule (25/26) ; trace, format (a)-(d), cache et jeu de test (30/30 reponses attendues ; 29/30 reponses, dont 27 du LLM) ; refus hors perimetre avant le LLM (2/4, 0 a tort) ; 3 ecarts AR/FR verifies sur le JO | commits principaux `cdbc7c2`, `9a7372a`, `ce8e093`, `ce504f6`, `f01375a`, `1709e1c`, `ef5944b`, `b4603f8`, `8cddfdb`, `d43ac39`, `6d53c4d` (tous en 3.1 a 3.4, 3.7, 3.10 a 3.15) | PR #55, #56, #57, #71 (relecture), #73 (ouverte), `main` (`4262084`) |
-| Hadil BOUKHALFA | Reference des relations (104) ; cas pratique 3 et versions de la loi 88-07 (76 → 79 articles) ; source de chaque passage (733/733) et verificateur de citations (precision 80.5 %, rappel 46.5 %) | commits `48eb6ab`, `4f5b6ab`, `0e36613`, `96b824b`, `87f9a0f` | `main` (`48eb6ab`), PR #63, #72 |
+| Nouha HAROUDI | Corpus limite aux 12 textes et OCR arabe Qwen2.5-VL (DER 46/333 → 3/333) ; recherche E5 seule (25/26) ; trace, format (a)-(d), cache et jeu de test (30/30 reponses attendues ; 29/30 reponses, dont 27 du LLM) ; refus hors perimetre avant le LLM (2/4, 0 a tort) ; 3 ecarts AR/FR verifies sur le JO ; questions datees (5/5) | commits principaux `cdbc7c2`, `9a7372a`, `ce8e093`, `ce504f6`, `f01375a`, `1709e1c`, `ef5944b`, `b4603f8`, `8cddfdb`, `d43ac39`, `6d53c4d`, `57b269b`, `c4579cd` (tous en 3.1 a 3.4, 3.7, 3.9, 3.10 a 3.16) | PR #55, #56, #57, #71 (relecture), #73 (ouverte), `main` (`4262084`) |
+| Hadil BOUKHALFA | Reference des relations (104) ; cas pratique 3 et versions de la loi 88-07 (76 → 79 articles) ; source de chaque passage (733/733) et verificateur de citations (precision 80.5 %, rappel 46.5 %) | commits `48eb6ab`, `4f5b6ab`, `0e36613`, `96b824b`, `87f9a0f`, `c4579cd` (avec Nouha HAROUDI) | `main` (`48eb6ab`), PR #63, #72 |
 | Rania Halima BENZERAFA | Calcul R11 par le code (4 500 DA) et ecart AR/FR R12 ; 5 cas relances (5/5, semaine 4 : 1/5) ; regles avant / apres (12/26, 6/12) ; versions et conflits dans le moteur (12/26, 3/26) | commits `077a839`, `bbca2e4`, `ab12e48` | PR #62, #68, #70 |
 | Malak ALIOUAT | Graphe (559 noeuds, ecart AR/FR sur l'article 18) ; Regles + GraphRAG sur les 30 questions (correctes 16 / 20 / 20 apres relecture) ; trace du graphe (16/26 questions, 34 relations) | commits `876a69c`, `f4937d2`, `53696d8` | PR #71 |
 
@@ -723,6 +747,7 @@ Chaque ligne donne les commits du membre (correction C5) ; les fichiers sont dan
 | Sources et citations | `src/search/sources.py`, `src/search/citation_check.py` | reference officielle par passage ; verification des citations | 733/733 passages ; 52 reponses S4 : 144 valides, 16 hors des sources ; precision 80.5 %, rappel 46.5 % | 3.9, 4.5 |
 | Graphe | `src/structure/build_graph.py` | `knowledge_graph.graphml` | 559 noeuds, 689 aretes ; ecart AR/FR sur 4 articles (18, 99, 101, 157) avec la PR #73 | 3.10, 3.14 |
 | Trace et outils | `src/search/pipeline.py` (`run_traced`), `src/search/answer_trace.py` | trace JSON par reponse | 9 etapes sans LLM (10 avec le LLM) ; outil heures supplementaires 45 h a 600 DA → 4 500 DA | 3.11 |
+| Questions datees | `src/search/question_date.py`, `src/search/get_version.py` | version a la date des faits dans le prompt et la trace | 5/5 cas dates | 3.16 |
 | Format et cache | `src/search/answer_format.py`, `src/search/llm_cache.py` | reponse (a)-(d) ; `data/llm_cache/responses.jsonl` | format complet 25/26 ; 29 reponses en cache, relance sans appel API | 3.12, 4.7 |
 | Filtre hors perimetre | `src/search/pipeline.py`, `src/search/scope_threshold.json` | refus avant le LLM | seuil E5 0.8194 ; jeu de test 2/4 refusees, 0/26 a tort | 3.15 |
 | Jeu de test | `eval/run_week5_traced.py`, `eval/test_questions.json` | resultats JSON + tableau + feuille de notation | 29/30 reponses ; article attendu retrouve 25/26, cite 24/25 | 3.13, 4.7 |
