@@ -83,3 +83,8 @@ def test_prose_mention_before_its_own_bracket_is_counted_once():
         ("new_format", "90-03", "1")]
     assert styles("c'est l'article 41 de la même loi [loi 90-11 du 21/04/1990, art. 41, JO n° 17/1990]") == [
         ("new_format", "90-11", "41")]
+
+
+def test_quater_suffix_is_kept():
+    # 90-11 art. 52 quater exists (inserted by ordonnance 97-02); it was read as art. 52.
+    assert styles("[loi 90-11, art. 52 quater]")[0][1:] == ("90-11", "52 quater")
