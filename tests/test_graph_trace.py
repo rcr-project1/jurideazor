@@ -122,6 +122,7 @@ def test_relation_trace_preserves_source_target_evidence_and_hop():
         "relation": "completes",
         "target_law": "90-11",
         "target_articles": "73-1, 73-2, 73-4",
+        "target_articles_full": "73-1, 73-2, 73-4",
         "evidence": "Articles 73-1 a 73-4.",
         "hop": 1,
     } in hop1
@@ -136,6 +137,7 @@ def test_relation_trace_preserves_source_target_evidence_and_hop():
         "relation": "modifies",
         "target_law": "90-11",
         "target_articles": "73-4",
+        "target_articles_full": "73-4",
         "evidence": "Article 73-4 est modifie.",
         "hop": 2,
     } in hop2
@@ -177,3 +179,34 @@ def test_version_trace_preserves_t7_divergence_information():
     assert "édition arabe" in divergence["ref_ar"]
     assert "édition française" in divergence["ref_fr"]
     assert divergence["reference_edition"] == "ar"
+
+
+def test_relation_trace_records_the_target_articles_shown_to_the_model():
+    """The model sees "art. 22" for a relation on "22 à 26": the trace must say 22."""
+    question = "Que prévoyait l'article 22 de la loi 90-11 ?"
+    chunks = [{"source_file": "texts/1990/loi-90-11.txt", "article": "22"}]
+    relations = [
+        {
+            "source_law": "97-03",
+            "source_article": "8",
+            "relation": "repeals",
+            "target_law": "90-11",
+            "target_articles": "22 à 26",
+            "lang": "fr",
+            "evidence": "Sont abrogés les articles 22 à 26 de la loi 90-11.",
+        }
+    ]
+
+    trace = graph.build_graph_context_with_trace(question, chunks, relations, [])
+
+    assert "--repeals--> loi 90-11 art. 22" in trace["text"]
+    [relation] = trace["relations_used"]
+    assert relation["target_articles"] == "22"
+    assert relation["target_articles_full"] == "22 à 26"
+
+
+def test_empty_context_has_no_relation():
+    trace = graph.build_graph_context_with_trace("Question sans ancrage", [], [], [])
+
+    assert trace["relations_used"] == []
+    assert trace["text"].startswith("(aucun contexte")

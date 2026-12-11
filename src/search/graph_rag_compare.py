@@ -618,6 +618,9 @@ def build_graph_context_with_trace(
                 )
             lines.append("")
 
+    # What the model is shown for each relation (target articles narrowed to the
+    # anchors), so the trace records exactly that, not the full relation.
+    shown_target_articles: dict[int, str] = {}
     for hop_name, hop_relations in (
         ("Hop 1 — relations directement ancrées", hop1_relations),
         ("Hop 2 — relations via les articles découverts", hop2_relations),
@@ -644,6 +647,7 @@ def build_graph_context_with_trace(
                 if matched_target_articles
                 else target_articles
             )
+            shown_target_articles[id(r)] = target_article_label
             lines.append(
                 f"Loi {source_law} art. {source_article} "
                 f"--{relation_type}--> loi {target_law} art. "
@@ -674,7 +678,10 @@ def build_graph_context_with_trace(
                 "source_article": relation.get("source_article") or "?",
                 "relation": relation.get("relation") or "?",
                 "target_law": relation.get("target_law") or "?",
-                "target_articles": relation.get("target_articles") or "?",
+                "target_articles": shown_target_articles.get(
+                    id(relation), relation.get("target_articles") or "?"
+                ),
+                "target_articles_full": relation.get("target_articles") or "?",
                 "evidence": str(relation.get("evidence", "")).strip(),
                 "hop": hop,
             })

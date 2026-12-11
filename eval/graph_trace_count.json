@@ -18,7 +18,8 @@
           "source_article": "8",
           "relation": "repeals",
           "target_law": "90-11",
-          "target_articles": "22 à 26",
+          "target_articles": "22, 24",
+          "target_articles_full": "22 à 26",
           "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
           "hop": 1
         },
@@ -28,6 +29,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "42",
+          "target_articles_full": "42",
           "evidence": "المادة 6: تعدل المادة 42 من القانون رقم 90-11 المؤرّخ في 21 أبريل سنة 1990 والمذكور أعلاه، وتحرّر كما يأتي:",
           "hop": 1
         }
@@ -119,6 +121,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "31",
+          "target_articles_full": "31",
           "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
           "hop": 1
         }
@@ -172,6 +175,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "73",
+          "target_articles_full": "73",
           "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié comme suit : 2167 « Art.",
           "hop": 1
         },
@@ -180,7 +184,8 @@
           "source_article": "3",
           "relation": "completes",
           "target_law": "90-11",
-          "target_articles": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "target_articles": "73-1, 73-5",
+          "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
           "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
           "hop": 1
         }
@@ -267,6 +272,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "12",
+          "target_articles_full": "12",
           "evidence": "— L'article 12 de la loi n° 90-11 du 21 avril 1990 susvisée, est complété par un Sème paragraphe rédigé comme suit : 10 ‘juillet 1996 \"Art.",
           "hop": 1
         },
@@ -276,6 +282,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "12 bis",
+          "target_articles_full": "12 bis",
           "evidence": "— Les dispositions de la loi n° 90-11 du 21 avril 1990 susvisée sont complétées par un article 12 bis rédigé comme suit : dévolues par la législation et la réglementation en vigueur, l'inspecteur du travail territorialement compétent s'assure que le contrat de travail à durée déterminée est conclu pour l'un des cas expressément cités par l'article 12 de la présente loi, et que la durée prévue au contrat correspond à l'activité pour laquelle le travailleur a été recruté\".",
           "hop": 1
         },
@@ -285,6 +292,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "31",
+          "target_articles_full": "31",
           "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
           "hop": 1
         }
@@ -373,7 +381,8 @@
           "source_article": "3",
           "relation": "completes",
           "target_law": "90-11",
-          "target_articles": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "target_articles": "73-6",
+          "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
           "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
           "hop": 1
         },
@@ -383,6 +392,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "42",
+          "target_articles_full": "42",
           "evidence": "المادة 6: تعدل المادة 42 من القانون رقم 90-11 المؤرّخ في 21 أبريل سنة 1990 والمذكور أعلاه، وتحرّر كما يأتي:",
           "hop": 1
         }
@@ -440,6 +450,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "31",
+          "target_articles_full": "31",
           "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
           "hop": 1
         }
@@ -481,6 +492,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "134",
+          "target_articles_full": "134",
           "evidence": "— L'article 134 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié et rédigé comme suit : \"Art.",
           "hop": 1
         }
@@ -534,6 +546,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "64",
+          "target_articles_full": "64",
           "evidence": "— Les dispositions de l’article 64 de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées comme suit : « Art.",
           "hop": 1
         }
@@ -577,6 +590,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "114",
+          "target_articles_full": "114",
           "evidence": "— L'article 114 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : | “Art.",
           "hop": 1
         },
@@ -586,6 +600,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "114",
+          "target_articles_full": "114",
           "evidence": "— L'article 114 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : | “Art.",
           "hop": 1
         },
@@ -594,7 +609,8 @@
           "source_article": "18",
           "relation": "completes",
           "target_law": "90-11",
-          "target_articles": "115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133",
+          "target_articles": "115, 116, 121",
+          "target_articles_full": "115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133",
           "evidence": "— Il est ajouté chaque fois après le terme Convention collective, le terme accord collectif aux articles 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133 de la présente loi.",
           "hop": 1
         }
@@ -707,7 +723,8 @@
           "source_article": "98",
           "relation": "modifies",
           "target_law": "88-07",
-          "target_articles": "37, 38 et 39",
+          "target_articles": "37",
+          "target_articles_full": "37, 38 et 39",
           "evidence": "— Les dispositions des articles 37, 38 et 39 de la loi n° 88-07 du 26 janvier 1988 relative à l’hygiène, à la sécurité et la médecine du travail, sont modifiées, complétées et rédigées comme suit : « Art.",
           "hop": 1
         },
@@ -716,7 +733,8 @@
           "source_article": "98",
           "relation": "completes",
           "target_law": "88-07",
-          "target_articles": "37, 38 et 39",
+          "target_articles": "37",
+          "target_articles_full": "37, 38 et 39",
           "evidence": "— Les dispositions des articles 37, 38 et 39 de la loi n° 88-07 du 26 janvier 1988 relative à l’hygiène, à la sécurité et la médecine du travail, sont modifiées, complétées et rédigées comme suit : « Art.",
           "hop": 1
         },
@@ -725,7 +743,8 @@
           "source_article": "99",
           "relation": "modifies",
           "target_law": "90-11",
-          "target_articles": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
+          "target_articles": "141, 145, 147",
+          "target_articles_full": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
           "evidence": "— Les dispositions des articles 141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail, sont modifiées, complétées et rédigées comme suit : « Art.",
           "hop": 1
         },
@@ -734,7 +753,8 @@
           "source_article": "99",
           "relation": "completes",
           "target_law": "90-11",
-          "target_articles": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
+          "target_articles": "141, 145, 147",
+          "target_articles_full": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
           "evidence": "— Les dispositions des articles 141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail, sont modifiées, complétées et rédigées comme suit : « Art.",
           "hop": 1
         }
@@ -850,6 +870,7 @@
           "relation": "repeals",
           "target_law": "78-12",
           "target_articles": "1 à 179 et 199 à 216",
+          "target_articles_full": "1 à 179 et 199 à 216",
           "evidence": "Toutes dispositions contraires à celles de la présente loi sont abrogées, notamment l’ordonnance n° 71-74 du 8 novembre 1971 relative à la gestion socialiste des entreprises, l’ordonnance n° 75-31 du 29 avril 1975 relative aux conditions générales de travail dans le secteur privé, les articles 1 à 179 et 199 à 216 de la loi n° 78-12 du 5 août 1978 relative au statut général du travailleur, la loi n° 81-03 du 21 février 1981 fixant la durée légale du travail, la loi n° 81-08 du 27 juin 1981 relat",
           "hop": 1
         },
@@ -859,6 +880,7 @@
           "relation": "repeals",
           "target_law": "75-31",
           "target_articles": "1 à 179 et 199 à 216",
+          "target_articles_full": "1 à 179 et 199 à 216",
           "evidence": "Toutes dispositions contraires à celles de la présente loi sont abrogées, notamment l’ordonnance n° 71-74 du 8 novembre 1971 relative à la gestion socialiste des entreprises, l’ordonnance n° 75-31 du 29 avril 1975 relative aux conditions générales de travail dans le secteur privé, les articles 1 à 179 et 199 à 216 de la loi n° 78-12 du 5 août 1978 relative au statut général du travailleur, la loi n° 81-03 du 21 février 1981 fixant la durée légale du travail, la loi n° 81-08 du 27 juin 1981 relat",
           "hop": 1
         }
@@ -875,6 +897,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "73",
+          "target_articles_full": "73",
           "evidence": "المادة 2: تعدل المادة 73 من القانون رقم 90 - 11 المؤرخ في 21 أبريل سنة 1990، المشار إليه أعلاه، كما يلي:",
           "hop": 1
         },
@@ -884,6 +907,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
           "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
           "hop": 1
         },
@@ -893,6 +917,7 @@
           "relation": "modifies",
           "target_law": "90-11",
           "target_articles": "73-4",
+          "target_articles_full": "73-4",
           "evidence": "— L'article 73-4 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : — Si le licenciement d'un travailleur 73-4.",
           "hop": 2
         },
@@ -902,6 +927,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "73-4",
+          "target_articles_full": "73-4",
           "evidence": "— L'article 73-4 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : — Si le licenciement d'un travailleur 73-4.",
           "hop": 2
         },
@@ -911,6 +937,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "73-1 , 73-2 , 73-4 , 73-5 , 73-6",
+          "target_articles_full": "73-1 , 73-2 , 73-4 , 73-5 , 73-6",
           "evidence": "المادة 3: تتمم المادة 73 من القانون رقم 90 - 11 المؤرخ في 21 أبريل سنة 1990 المشار إليه أعلاه بالمواد 73 - 1 و 73 - 2 و 73 - 4 و 73 - 5 و 73 - 6 التالية:",
           "hop": 2
         }
@@ -1057,7 +1084,8 @@
           "source_article": "8",
           "relation": "repeals",
           "target_law": "90-11",
-          "target_articles": "22 à 26",
+          "target_articles": "22",
+          "target_articles_full": "22 à 26",
           "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
           "hop": 1
         }
@@ -1200,6 +1228,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6",
+          "target_articles_full": "56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6",
           "evidence": "— Les dispositions de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées par les articles 56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6, rédigés comme suit : « Art.",
           "hop": 1
         },
@@ -1209,6 +1238,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "64",
+          "target_articles_full": "64",
           "evidence": "— Les dispositions de l’article 64 de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées comme suit : « Art.",
           "hop": 1
         }
@@ -1381,7 +1411,8 @@
           "source_article": "8",
           "relation": "repeals",
           "target_law": "90-11",
-          "target_articles": "22 à 26",
+          "target_articles": "22",
+          "target_articles_full": "22 à 26",
           "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
           "hop": 1
         }
@@ -1424,6 +1455,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "52 bis",
+          "target_articles_full": "52 bis",
           "evidence": "— Il est inséré dans la loi n° 90-11 du 21 avril 1990 un article 52 bis, rédigé comme suit: \"Art.",
           "hop": 1
         },
@@ -1433,6 +1465,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "52 ter",
+          "target_articles_full": "52 ter",
           "evidence": "— Il est inséré dans la loi n° 90:11 du 21 avril 1990 un article 52 ter , rédigé comme suit : \"Art.",
           "hop": 1
         },
@@ -1442,6 +1475,7 @@
           "relation": "completes",
           "target_law": "90-11",
           "target_articles": "52 quater",
+          "target_articles_full": "52 quater",
           "evidence": "— Il est inséré dans la loi n° 90-11 du 21 avril 1990 un article 52 quater , rédigé comme suit: \"Art.",
           "hop": 1
         }

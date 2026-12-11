@@ -89,7 +89,29 @@
         "R4",
         "R1"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "97-03",
+        "source_article": "8",
+        "relation": "repeals",
+        "target_law": "90-11",
+        "target_articles": "22, 24",
+        "target_articles_full": "22 à 26",
+        "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "6",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "42",
+        "target_articles_full": "42",
+        "evidence": "المادة 6: تعدل المادة 42 من القانون رقم 90-11 المؤرّخ في 21 أبريل سنة 1990 والمذكور أعلاه، وتحرّر كما يأتي:",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 1,
@@ -180,7 +202,19 @@
         "R1",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "96-21",
+        "source_article": "5",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "31",
+        "target_articles_full": "31",
+        "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 2,
@@ -268,7 +302,8 @@
       "answer": "**Obligations de l’employeur selon la loi n° 88‑07**\n\n| Article (loi 88‑07) | Obligation principale de l’employeur |\n|---------------------|----------------------------------------|\n| **Art. 3** | L’employeur doit **assurer l’hygiène et la sécurité** des travailleurs. |\n| **Art. 1** | L’employeur doit **intégrer la sécurité** dans le choix des techniques, des technologies et dans l’organisation du travail ; les installations, machines, outils, etc., doivent être adaptés aux travaux et à la prévention des risques, faire l’objet de vérifications périodiques et d’un entretien permettant de garantir la sécurité. |\n| **Art. 26** | Lorsque l’importance ou la nature de l’activité l’exige, l’employeur doit **créer obligatoirement un service d’hygiène et de sécurité** en milieu de travail, placé sous la responsabilité d’un personnel formé adéquatement. Les conditions de création, d’organisation, de fonctionnement et les attributions de ce service sont fixées par voie réglementaire. |\n| **Art. 6** | En fonction de la nature de l’activité et des risques, l’employeur doit **mettre à disposition des travailleurs des vêtements spéciaux, des équipements et des dispositifs individuels de protection (EPI) d’une efficacité reconnue**. |\n| **Art. 10** | Pour répondre aux exigences d’hygiène et de sécurité, l’employeur (notamment les fabricants et importateurs) doit, avant toute mise sur le marché de substances, produits ou préparations dangereux, **fournir aux institutions compétentes les informations nécessaires à l’appréciation des risques**. Les modalités d’application sont précisées par voie réglementaire. |\n\n### Synthèse\n\n- **Hygiène et sécurité générales** : garantir un environnement de travail sain et sûr (Art. 3) en intégrant la sécurité dans le choix des équipements et l’organisation du travail, avec des contrôles et entretiens réguliers (Art. 1).  \n- **Organisation interne** : mettre en place, le cas échéant, un **service dédié d’hygiène et de sécurité** (Art. 26).  \n- **Équipements de protection individuelle (EPI)** : fournir, selon les risques, des **vêtements et dispositifs de protection** adaptés et reconnus efficaces (Art. 6).  \n- **Gestion des substances dangereuses** : informer les autorités compétentes sur les risques liés aux substances, produits ou préparations dangereuses avant leur introduction sur le marché (Art. 10).\n\nToutes ces obligations sont **définies par la loi n° 88‑07** ; les modalités d’application (création du service, critères d’évaluation des risques, etc.) sont précisées par la réglementation d’application prévue dans chaque article.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 3,
@@ -356,7 +391,8 @@
       "answer": "**Missions et pouvoirs de l’inspection du travail lorsqu’un salarié signale des infractions à la législation du travail**\n\n| Texte de loi | Article | Contenu pertinent |\n|--------------|---------|-------------------|\n| **Loi 90‑03** (détermination des missions et compétences de l’inspection du travail) | **Art. 1** | « La présente loi a pour objet de déterminer les missions et compétences de l’inspection du travail ainsi que les attributions des inspecteurs du travail. » |\n| **Loi 90‑03** (actes que peuvent accomplir les inspecteurs) | **Art. 7** | Les inspecteurs du travail, en tant qu’agents assermentés, sont habilités à procéder, dans le cadre de leur mission, aux actes suivants : <br>a) observations écrites ; <br>b) mises en demeure ; <br>c) procès‑verbaux d’infraction ; <br>d) procès‑verbaux de conciliation et de non‑conciliation au titre de la prévention et du règlement des différends collectifs de travail. |\n| **Loi 90‑03** (réaction face aux manquements constatés) | **Art. 9** | « Lorsque des manquements ou violations aux dispositions législatives et réglementaires concernant l’hygiène, la sécurité et la médecine du travail sont constatées, l’inspecteur du travail met l’employeur en demeure de se conformer aux prescriptions et fixe un délai à l’employeur pour mettre fin auxdits manquements ou violations. » |\n| **Loi 88‑07** (contrôle de l’application de la législation en matière d’hygiène, de sécurité et de médecine du travail) | **Art. 31** | Le contrôle de l’application de la législation en matière d’hygiène, de sécurité et de médecine du travail est dévolu à l’inspection du travail. En cas d’infraction, l’inspecteur met le responsable de l’organisme employeur en demeure et fixe un délai pour faire cesser l’infraction. |\n| **Loi 90‑11** (constatation des infractions) | **Art. 138** | « Les inspecteurs du travail constatent et relèvent les infractions aux dispositions de la présente loi, conformément à la législation du travail. » |\n\n### Synthèse\n\n1. **Mission générale** – L’inspection du travail a pour mission de veiller à l’application du droit du travail, notamment en matière d’hygiène, de sécurité et de médecine du travail (art. 1 loi 90‑03 ; art. 31 loi 88‑07).\n\n2. **Pouvoir d’enquête** – Dès qu’un salarié signale une possible infraction, l’inspecteur peut :\n   - **Constater** l’infraction (art. 138 loi 90‑11) ;\n   - **Rédiger des observations écrites** (art. 7 loi 90‑03) ;\n   - **Établir des procès‑verbaux d’infraction** (art. 7 loi 90‑03) ;\n   - **Engager des procédures de conciliation ou de non‑conciliation** en cas de différends collectifs (art. 7 loi 90‑03).\n\n3. **Pouvoir de mise en demeure** – Si l’infraction est confirmée, l’inspecteur :\n   - **Met l’employeur (ou le responsable de l’organisme employeur) en demeure** de se conformer aux prescriptions légales (art. 9 loi 90‑03 ; art. 31 loi 88‑07) ;\n   - **Fixe un délai** pour que l’employeur remédie aux manquements ou violations constatés (art. 9 loi 90‑03 ; art. 31 loi 88‑07).\n\n4. **Suivi** – L’inspection du travail assure le suivi du respect du délai imparti et peut, le cas échéant, prendre des mesures complémentaires prévues par la réglementation (ex. sanctions administratives, référé, etc., bien que ces mesures ne soient pas détaillées dans les extraits fournis).\n\n### Conclusion\n\nLorsque le salarié signale une infraction, l’inspection du travail :\n\n- **Enquête**, constate l’infraction et rédige les documents requis (observations, procès‑verbaux) ;\n- **Exerce son pouvoir de mise en demeure** en ordonnant à l’employeur de se conformer aux exigences légales et en fixant un délai pour y remédier ;\n- **Assure le contrôle** de l’application du droit du travail, notamment en matière d’hygiène, de sécurité et de médecine du travail.\n\nCes missions et pouvoirs sont explicitement prévus par les articles 1, 7 et 9 de la loi 90‑03, l’article 31 de la loi 88‑07 et l’article 138 de la loi 90‑11.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 4,
@@ -449,7 +485,29 @@
         "R10",
         "R1"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "91-29",
+        "source_article": "2",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "73",
+        "target_articles_full": "73",
+        "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié comme suit : 2167 « Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "91-29",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "73-1, 73-5",
+        "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+        "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 5,
@@ -537,7 +595,8 @@
       "answer": "**Procédure à suivre par le salarié :**\n\n1. **Vérifier l’existence d’une procédure interne**  \n   - Selon l’article 3 de la loi 90‑04, les **procédures internes de règlement des conflits individuels de travail** peuvent être prévues dans les conventions ou accords collectifs de travail applicables à l’entreprise. Le salarié doit donc d’abord se référer à ces textes (ou aux règlements internes de l’employeur) pour tenter de régler le différend à l’interne.\n\n2. **Épuiser les procédures internes**  \n   - Si la procédure interne prévue (ex. : recours à un service de ressources humaines, commission interne, etc.) n’aboutit pas, le salarié a **épuisé les voies internes**.\n\n3. **Saisir le bureau de conciliation**  \n   - L’article 19 de la loi 90‑04 impose que **tout différend individuel de travail doit, avant toute action judiciaire, faire l’objet d’une tentative de conciliation devant le bureau de conciliation**.  \n   - Cette étape est **obligatoire**, sauf dans les cas d’exception prévus par le même article :  \n     * le défendeur (employeur) réside hors du territoire national,  \n     * l’employeur est en faillite ou en procédure de règlement judiciaire.  \n\n4. **Recourir à l’inspecteur du travail**  \n   - Après l’épuisement des procédures internes, le travailleur peut **saisir l’inspecteur du travail** conformément à l’article 5 de la loi 90‑04. L’inspecteur pourra alors intervenir pour vérifier la conformité du licenciement aux dispositions légales et, le cas échéant, recommander des mesures de régularisation.\n\n5. **Engager une action judiciaire**  \n   - Si la conciliation échoue (ou si elle était facultative et n’a pas été tentée) et que le recours à l’inspecteur du travail n’a pas permis de résoudre le litige, le salarié peut **introduire une action devant les tribunaux compétents en matière sociale** (tribunaux siégeant en matière sociale), comme le prévoit le cadre général de la loi 90‑04 (article 1 : objet de la loi = réglementation des conflits individuels de travail et des juridictions sociales).\n\n**Résumé du déroulement :**\n\n1. **Recours aux procédures internes** (article 3).  \n2. **Saisine du bureau de conciliation** (article 19) – obligatoire sauf exceptions.  \n3. **Saisine de l’inspecteur du travail** après épuisement des voies internes (article 5).  \n4. **Action judiciaire** devant le tribunal social si les étapes précédentes n’ont pas abouti.\n\nCes étapes constituent la voie légale prévue par la loi 90‑04 pour contester un licenciement et régler un conflit individuel de travail.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 6,
@@ -625,7 +684,8 @@
       "answer": "Oui, un contrat de travail peut être valable même s’il n’est pas rédigé par écrit.\n\n- **Loi 90‑11, article 8** : « La relation de travail prend naissance par le contrat écrit ou non écrit. » Cet article reconnaît explicitement que la relation d’emploi peut naître d’un contrat oral.\n\n- **Loi 90‑11, article 11** : « Lorsqu’il n’existe pas un contrat de travail écrit, la relation de travail est présumée établie pour une durée indéterminée. » Ainsi, en l’absence de forme écrite, le contrat est présumé conclu et la relation d’emploi subsiste, généralement à durée indéterminée.\n\n- **Loi 90‑11, article 9** précise que « Le contrat de travail est établi dans les formes qu’il convient aux parties contractantes d’adopter. » Cette disposition laisse aux parties la liberté de choisir la forme (écrite ou orale) du contrat, tant qu’elle ne porte pas atteinte aux droits des travailleurs.\n\nEn conséquence, le droit du travail algérien considère qu’un contrat de travail oral est juridiquement valable et crée les droits et obligations prévus par la législation, même si aucune forme écrite n’est produite. Aucun des articles cités n’est abrogé ou remplacé dans les sources disponibles.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 7,
@@ -717,7 +777,39 @@
         "R4",
         "R10"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "96-21",
+        "source_article": "2",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "12",
+        "target_articles_full": "12",
+        "evidence": "— L'article 12 de la loi n° 90-11 du 21 avril 1990 susvisée, est complété par un Sème paragraphe rédigé comme suit : 10 ‘juillet 1996 \"Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "2",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "12 bis",
+        "target_articles_full": "12 bis",
+        "evidence": "— Les dispositions de la loi n° 90-11 du 21 avril 1990 susvisée sont complétées par un article 12 bis rédigé comme suit : dévolues par la législation et la réglementation en vigueur, l'inspecteur du travail territorialement compétent s'assure que le contrat de travail à durée déterminée est conclu pour l'un des cas expressément cités par l'article 12 de la présente loi, et que la durée prévue au contrat correspond à l'activité pour laquelle le travailleur a été recruté\".",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "5",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "31",
+        "target_articles_full": "31",
+        "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 8,
@@ -810,7 +902,29 @@
         "R6",
         "R10"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "91-29",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "73-6",
+        "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+        "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "6",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "42",
+        "target_articles_full": "42",
+        "evidence": "المادة 6: تعدل المادة 42 من القانون رقم 90-11 المؤرّخ في 21 أبريل سنة 1990 والمذكور أعلاه، وتحرّر كما يأتي:",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 9,
@@ -901,7 +1015,19 @@
         "R1",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "96-21",
+        "source_article": "5",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "31",
+        "target_articles_full": "31",
+        "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 10,
@@ -992,7 +1118,19 @@
         "R1",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "96-21",
+        "source_article": "19",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "134",
+        "target_articles_full": "134",
+        "evidence": "— L'article 134 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié et rédigé comme suit : \"Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 11,
@@ -1080,7 +1218,8 @@
       "answer": "Le bureau de conciliation est **composé de quatre membres** :  \n- deux (2) membres représentant les travailleurs,  \n- deux (2) membres représentant les employeurs.  \n\nLa présidence du bureau **alterne tous les six (6) mois** : elle est assurée d’abord par un membre parmi les travailleurs, puis, pendant les six mois suivants, par un membre parmi les employeurs.  \n\n*Source : loi 90‑04, article 6.*",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 12,
@@ -1168,7 +1307,8 @@
       "answer": "**Obligations de l’employeur en matière de médecine du travail (droit algérien)**  \n\n| Loi / Article | Obligation de l’employeur |\n|---------------|---------------------------|\n| **Loi 88‑07, art. 13** | La médecine du travail constitue une **obligation de l’organisme employeur** et **est à sa charge**. |\n| **Loi 88‑07, art. 14** | 1. L’employeur doit **mettre en place un service de médecine du travail** conformément aux normes fixées par voie réglementaire.<br>2. Si les normes ne l’obligent pas à créer un service, il doit **soit créer ou participer à la création d’un service inter‑organismes de médecine du travail sur une base territoriale, soit conclure, selon une convention type, une convention avec le secteur sanitaire**.<br>3. Si le secteur sanitaire ne peut répondre ou ne s’acquitte pas de ses obligations, l’employeur doit **établir une convention, selon le modèle type, avec toute structure compétente en médecine du travail ou tout médecin habilité**.<br>4. Les **représentants des travailleurs doivent être associés à toute décision** relative à la mise en place de l’activité de médecine du travail.<br>5. Les **conditions d’organisation et de fonctionnement du service ainsi que la convention type sont fixées par voie réglementaire**. |\n| **Loi 88‑07, art. 16** | L’exercice de la médecine du travail doit être conforme aux dispositions législatives en vigueur (notamment la loi n° 85‑05 du 16 janvier 1985). Le ministre de la santé peut, à titre transitoire, **habiliter des médecins généralistes à exercer la médecine du travail**. Les **obligations du médecin du travail sont fixées par voie réglementaire** (c’est donc l’employeur qui doit se conformer à ces exigences). |\n| **Loi 90‑11, art. 7** | L’employeur peut **engager des contrôles médicaux internes et externes** dans le cadre de la médecine du travail, et les travailleurs sont tenus de les accepter. |\n| **Loi 88‑07, art. 11** (complément) | L’employeur doit **s’assurer que les travaux confiés aux femmes, aux mineurs et aux travailleurs handicapés n’exigent pas un effort excédant leur force**, ce qui implique le recours à la médecine du travail pour vérifier l’aptitude physique. |\n\n### Synthèse\n\n- **Mise en place et financement** : L’employeur doit créer ou financer un service de médecine du travail, ou, à défaut, s’associer à un service inter‑organismes ou conclure une convention avec le secteur sanitaire ou toute structure compétente.  \n- **Conformité réglementaire** : Le service doit être organisé selon les normes et les conventions types fixées par règlement.  \n- **Participation des représentants du personnel** : Les représentants des travailleurs doivent être consultés pour toute décision relative à la médecine du travail.  \n- **Respect des dispositions législatives** : L’activité doit être exercée conformément à la loi 85‑05 et aux éventuelles habilitations ministérielles.  \n- **Contrôles médicaux** : L’employeur peut faire réaliser des examens médicaux (internes ou externes) et les salariés doivent y consentir.  \n- **Protection des groupes vulnérables** : L’employeur doit veiller, via la médecine du travail, à ce que les tâches attribuées aux femmes, aux mineurs et aux personnes handicapées ne dépassent pas leurs capacités physiques.\n\nCes obligations découlent directement des articles cités ci‑dessus et constituent le cadre légal actuel de la médecine du travail pour l’employeur en Algérie.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 13,
@@ -1259,7 +1399,19 @@
         "R1",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "22-16",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "64",
+        "target_articles_full": "64",
+        "evidence": "— Les dispositions de l’article 64 de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées comme suit : « Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 14,
@@ -1350,7 +1502,39 @@
         "R1",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "96-21",
+        "source_article": "17",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "114",
+        "target_articles_full": "114",
+        "evidence": "— L'article 114 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : | “Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "17",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "114",
+        "target_articles_full": "114",
+        "evidence": "— L'article 114 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : | “Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "18",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "115, 116, 121",
+        "target_articles_full": "115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133",
+        "evidence": "— Il est ajouté chaque fois après le terme Convention collective, le terme accord collectif aux articles 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133 de la présente loi.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 15,
@@ -1441,7 +1625,49 @@
         "R9",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "17-11",
+        "source_article": "98",
+        "relation": "modifies",
+        "target_law": "88-07",
+        "target_articles": "37",
+        "target_articles_full": "37, 38 et 39",
+        "evidence": "— Les dispositions des articles 37, 38 et 39 de la loi n° 88-07 du 26 janvier 1988 relative à l’hygiène, à la sécurité et la médecine du travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "17-11",
+        "source_article": "98",
+        "relation": "completes",
+        "target_law": "88-07",
+        "target_articles": "37",
+        "target_articles_full": "37, 38 et 39",
+        "evidence": "— Les dispositions des articles 37, 38 et 39 de la loi n° 88-07 du 26 janvier 1988 relative à l’hygiène, à la sécurité et la médecine du travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "17-11",
+        "source_article": "99",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "141, 145, 147",
+        "target_articles_full": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
+        "evidence": "— Les dispositions des articles 141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "17-11",
+        "source_article": "99",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "141, 145, 147",
+        "target_articles_full": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
+        "evidence": "— Les dispositions des articles 141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 16,
@@ -1529,7 +1755,29 @@
       "answer": "القانون الأساسي الذي يُنظِّم علاقات العمل في الجزائر هو **القانون رقم 90‑11 المتعلق بعلاقات العمل**.  \n\n- هذا القانون صدر في **21 أبريل 1990** (26 رمضان 1410 هـ) [المصدر : Loi 90‑11, article 157]، حيث يُنصّ على أن جميع الأحكام المخالفة لهذا القانون (من بينها أحكام القانون رقم 78‑12 المتعلق بالقانون الأساسي العام للعامل) تُلغى، ما يجعل قانون 90‑11 هو النص الساري والمرجعي في مجال علاقات العمل.  \n\nإذن، القانون الأساسي الحالي لعلاقات العمل هو قانون 90‑11 الصادر في 21 أبريل 1990.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "90-11",
+        "source_article": "157",
+        "relation": "repeals",
+        "target_law": "78-12",
+        "target_articles": "1 à 179 et 199 à 216",
+        "target_articles_full": "1 à 179 et 199 à 216",
+        "evidence": "Toutes dispositions contraires à celles de la présente loi sont abrogées, notamment l’ordonnance n° 71-74 du 8 novembre 1971 relative à la gestion socialiste des entreprises, l’ordonnance n° 75-31 du 29 avril 1975 relative aux conditions générales de travail dans le secteur privé, les articles 1 à 179 et 199 à 216 de la loi n° 78-12 du 5 août 1978 relative au statut général du travailleur, la loi n° 81-03 du 21 février 1981 fixant la durée légale du travail, la loi n° 81-08 du 27 juin 1981 relat",
+        "hop": 1
+      },
+      {
+        "source_law": "90-11",
+        "source_article": "157",
+        "relation": "repeals",
+        "target_law": "75-31",
+        "target_articles": "1 à 179 et 199 à 216",
+        "target_articles_full": "1 à 179 et 199 à 216",
+        "evidence": "Toutes dispositions contraires à celles de la présente loi sont abrogées, notamment l’ordonnance n° 71-74 du 8 novembre 1971 relative à la gestion socialiste des entreprises, l’ordonnance n° 75-31 du 29 avril 1975 relative aux conditions générales de travail dans le secteur privé, les articles 1 à 179 et 199 à 216 de la loi n° 78-12 du 5 août 1978 relative au statut général du travailleur, la loi n° 81-03 du 21 février 1981 fixant la durée légale du travail, la loi n° 81-08 du 27 juin 1981 relat",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 17,
@@ -1617,7 +1865,59 @@
       "answer": "**التعديلات التي أدخلها القانون رقم 91‑29 على قانون 90‑11**\n\n| المادة في قانون 90‑11 | ما أُدخل به القانون 91‑29 | المصدر |\n|----------------------|--------------------------|--------|\n| **المادة 73** | تم تعديلها (إعادة صياغة) لتحديد التسريح التأديبي بسبب الخطأ الجسيم، وتحديد الأفعال التي تبرّر التسريح دون مهلة إخطار أو تعويض (مثل رفض تنفيذ التعليمات المهنية دون مبرر، إفشاء المعلومات المهنية، المشاركة في إضراب جماعي غير قانوني، العنف، الإضرار المتعمد بالمنشأة). | المادة 2 من القانون 91‑29 (تعديل المادة 73) – [Passage 5]؛ العلاقة “modifies” في ملف relations.json |\n| **المادة 73‑1** | أضيفت لتحديد معايير تحديد الخطأ الجسيم (الظروف، المدى، الخطورة، الضرر، سلوك العامل السابق). | العلاقة “completes” بين القانون 91‑29 art. 3 و قانون 90‑11 art. 73‑1 – [relations.json] |\n| **المادة 73‑2** | أضيفت لتحديد ضرورة احترام إجراءات النظام الداخلي (إبلاغ كتابي، الاستماع إلى العامل، حقه في اختيار عامل آخر للمساعدة). | العلاقة “completes” بين القانون 91‑29 art. 3 و قانون 90‑11 art. 73‑2 – [relations.json] |\n| **المادة 73‑3** | أضيفت لتحديد افتراض أن كل تسريح فردي مخالف للقانون يُعد تعسفيًا، وعلى صاحب العمل إثبات عكس ذلك. | العلاقة “completes” بين القانون 91‑29 art. 3 و قانون 90‑11 art. 73‑3 – [relations.json] |\n| **المادة 73‑4** | أضيفت (ثم عدلت لاحقًا في 1996) لتحديد حق العامل في طلب إلغاء قرار التسريح أو الحصول على تعويض أمام الجهة القضائية المختصة. | العلاقة “completes” بين القانون 91‑29 art. 3 و قانون 90‑11 art. 73‑4 – [relations.json] |\n| **المادة 73‑5** | أضيفت لتحديد أن العامل غير المخطئ يحصل على مهلة إخطار، ويُحدَّد الحد الأدنى لهذه المهلة في الاتفاقيات أو الاتفاقات الجماعية. | العلاقة “completes” بين القانون 91‑29 art. 3 و قانون 90‑11 art. 73‑5 – [relations.json] |\n| **المادة 73‑6** | أضيفت لتحديد حق العامل في الاستفادة من مهلة الإخطار (ساعتين يوميًا للبحث عن عمل) وإمكانية تعويضه عن الأجر خلال تلك الفترة. | العلاقة “completes” بين القانون 91‑29 art. 3 و قانون 90‑11 art. 73‑6 – [relations.json] |\n\n### ملخص التعديلات\n1. **تعديل المادة 73** (المادة 2 من القانون 91‑29) – إعادة صياغة النص لتحديد أسباب التسريح التأديبي للخطأ الجسيم وتوضيح الأفعال التي تُستثنى من مهلة الإخطار أو التعويض.  \n2. **إضافة ست مواد فرعية (73‑1 إلى 73‑6)** (المادة 3 من القانون 91‑29) – إكمال النص الأصلي بإدخال قواعد تفصيلية حول:\n   - تعريف وتقييم الخطأ الجسيم (73‑1)  \n   - إجراءات النظام الداخلي وإشعار العامل (73‑2)  \n   - افتراض التعسف في حالة عدم الالتزام (73‑3)  \n   - حق العامل في طلب إلغاء القرار أو التعويض (73‑4)  \n   - تحديد مهلة الإخطار للعمال غير المخطئين (73‑5)  \n   - حق العامل في الاستفادة من مهلة الإخطار وتعويض الأجر (73‑6)\n\nبهذا الشكل، فإن القانون رقم 91‑29 قام **بتعديل المادة 73** وإضافة **ست مواد تكملها**، ما أدى إلى توسيع وتنظيم أحكام التسريح التأديبي في قانون 90‑11.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "91-29",
+        "source_article": "2",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "73",
+        "target_articles_full": "73",
+        "evidence": "المادة 2: تعدل المادة 73 من القانون رقم 90 - 11 المؤرخ في 21 أبريل سنة 1990، المشار إليه أعلاه، كما يلي:",
+        "hop": 1
+      },
+      {
+        "source_law": "91-29",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+        "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+        "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
+        "hop": 1
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "9",
+        "relation": "modifies",
+        "target_law": "90-11",
+        "target_articles": "73-4",
+        "target_articles_full": "73-4",
+        "evidence": "— L'article 73-4 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : — Si le licenciement d'un travailleur 73-4.",
+        "hop": 2
+      },
+      {
+        "source_law": "96-21",
+        "source_article": "9",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "73-4",
+        "target_articles_full": "73-4",
+        "evidence": "— L'article 73-4 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : — Si le licenciement d'un travailleur 73-4.",
+        "hop": 2
+      },
+      {
+        "source_law": "91-29",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "73-1 , 73-2 , 73-4 , 73-5 , 73-6",
+        "target_articles_full": "73-1 , 73-2 , 73-4 , 73-5 , 73-6",
+        "evidence": "المادة 3: تتمم المادة 73 من القانون رقم 90 - 11 المؤرخ في 21 أبريل سنة 1990 المشار إليه أعلاه بالمواد 73 - 1 و 73 - 2 و 73 - 4 و 73 - 5 و 73 - 6 التالية:",
+        "hop": 2
+      }
+    ]
   },
   {
     "question_index": 18,
@@ -1708,7 +2008,19 @@
         "R3",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "97-03",
+        "source_article": "8",
+        "relation": "repeals",
+        "target_law": "90-11",
+        "target_articles": "22",
+        "target_articles_full": "22 à 26",
+        "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 19,
@@ -1796,7 +2108,29 @@
       "answer": "**المواد التي أضافها القانون رقم 22‑16 إلى القانون رقم 90‑11**\n\n| المادة المضافة (حسب القانون 90‑11) | النص المكمّل (مصدر law 22‑16 art. 2) |\n|-----------------------------------|--------------------------------------|\n| **المادة 56 bis**                 | يحق للعامل، مرة واحدة خلال مساره المهني، الحصول على عطلة غير مدفوعة الأجر لإنشاء مؤسسة. كما يمكنه اللجوء إلى العمل بدوام جزئي من أجل إنشاء مؤسسة. |\n| **المادة 56 bis 1**               | تحدد مدة العطلة أو العمل بدوام جزئي لإنشاء مؤسسة بسنة واحدة كحد أقصى، ويمكن تمديدها استثنائياً لمدة لا تتجاوز ستة أشهر بناءً على مبررات يقدمها العامل. |\n| **المادة 56 bis 2**               | يمكن لصاحب العمل، لضرورة المصلحة وبعد أخذ رأي لجنة المشاركة، تأجيل بداية العطلة أو العمل بدوام جزئي لإنشاء مؤسسة لمدة لا تتجاوز ستة أشهر إذا كان غياب العامل قد يسبب ضرراً كبيراً للمؤسسة. |\n| **المادة 56 bis 3**               | تؤدي عطلة إنشاء المؤسسة إلى توقيف الأجر والحقوق المرتبطة بالأقدمية والترقية، مع الحفاظ على الحقوق المكتسبة المرتبطة بمنصب العمل. وتستمر التغطية في مجال الضمان الاجتماعي وفق الكيفيات التنظيمية. |\n| **المادة 56 bis 4**               | إذا لم يتحقق المشروع في الآجال المحددة، يمكن للعامل طلب إعادة إدماجه في منصبه أو إعادة تشغيله بدوام كامل، وذلك قبل شهر واحد على الأقل من انتهاء العطلة أو فترة العمل بدوام جزئي. |\n| **المادة 56 bis 5**               | تنتهي علاقة العمل عندما ينشئ العامل مؤسسته، ولا سيما إذا لم يقدم طلب إعادة الإدماج ضمن الآجال المحددة في المادة 56 bis 4. |\n| **المادة 56 bis 6**               | يمكن للعامل الراغب في إنشاء مؤسسة الاستفادة من الامتيازات والمساعدات الممنوحة في إطار أجهزة الدولة المخصصة لإنشاء الأنشطة وتوسيعها. |\n\n*المصدر:* العلاقات في ملف `relations.json` تُظهر أن **“Loi 22‑16 art. 2 --completes--> loi 90‑11 art. 56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5, 56 bis 6”*، وكذلك تفاصيل النصوص في قاعدة `article_versions.json` التي تُظهر أن هذه المواد **في حالة “in_force”** (سارية).\n\n**الموضوع الذي تتناوله هذه المواد**\n\nجميع المواد 56 bis … 56 bis 6 تتعلق **بحق العامل في الحصول على إجازة غير مدفوعة الأجر (أو عمل بدوام جزئي) لإنشاء مؤسسة خاصة به**.  \nوتنظم هذه الإجازة/العمل الجزئي:\n\n* الشروط العامة (حق مرة واحدة خلال المسار المهني).  \n* مدة الإجازة أو العمل الجزئي (سنة كحد أقصى مع إمكانية تمديد استثنائية).  \n* إمكانية تأجيل الإجازة من قبل صاحب العمل لأسباب مصلحة.  \n* آثار الإجازة على الأجر، الأقدمية، والترقية، مع استمرار التغطية في الضمان الاجتماعي.  \n* إجراءات إعادة الإدماج أو إنهاء علاقة العمل إذا لم يُستكمل المشروع.  \n* إمكانية الاستفادة من المساعدات والامتيازات التي تُقدِّمها الدولة لإنشاء الأنشطة.\n\nإذن، **القانون رقم 22‑16 أضاف إلى القانون رقم 90‑11 سلسلة من المواد (56 bis إلى 56 bis 6) التي تُنشئ وتُفصِّل حق الإجازة غير المدفوعة لإنشاء مؤسسة خاصة، مع جميع الأحكام التنظيمية المرتبطة بها**.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "22-16",
+        "source_article": "2",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6",
+        "target_articles_full": "56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6",
+        "evidence": "— Les dispositions de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées par les articles 56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6, rédigés comme suit : « Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "22-16",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "64",
+        "target_articles_full": "64",
+        "evidence": "— Les dispositions de l’article 64 de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées comme suit : « Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 20,
@@ -1884,7 +2218,8 @@
       "answer": "**حقوق العامل في حالة التسريح التعسفي وفقاً للنصوص القانونية الجزائرية المتوفرة**\n\n1. **إلغاء قرار التسريح وتعويض مالي**  \n   - **قانون 96‑21، المادة 73‑4** : إذا كان التسريح مخالفاً للإجراءات القانونية أو للاتفاقية الملزمة، تُلغي المحكمة المختصة (ابتدائيًا ونهائيًا) قرار التسريح بسبب عدم احترام الإجراءات. تُلزم المحكمة المستخدم بالقيام بالإجراء القانوني الصحيح وتمنح العامل تعويضًا ماليًا على نفقة المستخدم لا يقل عن الأجر الذي كان سيتقاضاه العامل لو استمر في عمله.  \n   - **قانون 96‑21، المادة 73‑4 (متابعة)** : تُصدر المحكمة إما أمرًا بإعادة إدماج العامل في المؤسسة مع الحفاظ على امتيازاته المكتسبة، أو، إذا رفض أحد الطرفين ذلك، تُمنح للعامل تعويضًا ماليًا لا يقل عن أجره عن مدة **ستة (6) أشهر** من العمل، دون الإخلال بأي تعويضات محتملة أخرى.  \n   - **قانون 96‑21، المادة 73‑4** : الحكم الصادر في هذا الشأن قابل للطعن بالنقض.\n\n2. **تعويض عن مدة الخدمة**  \n   - **قانون 90‑11، المادة 72** : للعامل المتعاقد بمدة غير محددة الحق في تعويض عن التسريح (فردي أو جماعي). يُحسب هذا التعويض على أساس **شهر واحد عن كل سنة خدمة** في الجهة المستخدمة، بحد أقصى **خمسة عشر (15) شهرًا**، وذلك بعد استنفاد حق العطلة السنوية المدفوعة الأجر. يُحدد مبلغ التعويض بناءً على **المتوسط الشهري الأفضل للأجور** التي تلقاها العامل خلال **أحد السنوات الثلاث الأخيرة**.\n\n3. **الحق في طلب إلغاء القرار أو طلب تعويض عن الضرر**  \n   - **قانون 91‑29، المادة 73‑4** : في حالة أن يكون التسريح يُعدّ تعسفيًا أو تمّ خرق الإجراءات القانونية أو الاتفاقية اللازمة، يحق للعامل تقديم طلب لإلغاء قرار التسريح و/أو طلب تعويض عن الضرر الناجم أمام الجهة القضائية المختصة، بحيث يصدر حكم ابتدائي نهائي يثبت ذلك.\n\n---\n\n### ملخص الحقوق\n- **إلغاء التسريح** إذا كان غير قانوني.  \n- **إعادة الإدماج** مع الحفاظ على الحقوق المكتسبة، أو **تعويض لا يقل عن أجر ستة أشهر** إذا رفض أحد الطرفين الإعادة.  \n- **تعويض إضافي** وفقًا لقانون 90‑11 (شهر عن كل سنة خدمة بحد أقصى 15 شهرًا، محسوب على متوسط الأجر الأفضل للسنوات الثلاث الأخيرة).  \n- **إمكانية الطعن** في الحكم بالنقض.  \n- **الحق في طلب إلغاء القرار وتعويض عن الضرر** أمام المحكمة المختصة (قانون 91‑29).  \n\nهذه هي الحقوق المتاحة للعامل وفقًا للمصادر القانونية المذكورة.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 21,
@@ -1972,7 +2307,8 @@
       "answer": "نعم، يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة.\n\n- **المادة 19 من القانون 90‑04** تنص صراحةً على أن «كل خلاف فردى خاص بالعمل يجب أن يكون موضوع محاولة للصلح أمام مكتب المصالحة قبل مباشرة إلى دعوى قضائية».  \n  وتوضح المادة أن إجراء المصالحة يكون اختيارياً فقط في حالات خاصة (مثل تقديم المدعى عليه خارج التراب الوطني، أو حالة الإفلاس، أو تسوية قضائية من قبل صاحب العمل) وتستثني من اختصاص مكتب المصالحة الخلافات التي يشارك فيها موظفون وعونون خاضعون للقانون الأساسي للمؤسسات والادارات العمومية.\n\n- **المادة 36 من القانون 90‑04** توضح أنه «في حالة عدم المصالحة، يرفع الطرف الذي له مصلحة دعوى أمام المحكمة الفاصلة في المسائل الاجتماعية». أي أنه بعد فشل أو عدم إمكانية المصالحة يُسمح للطرف المتضرر باللجوء إلى القضاء.\n\nإذن، وفقاً للمادتين 19 و 36 من القانون 90‑04، لا يجوز مباشرة رفع دعوى قضائية في نزاع عمل فردي دون أولاً محاولة الصلح أمام مكتب المصالحة، ما لم تنطبق إحدى الاستثناءات المذكورة في المادة 19.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 22,
@@ -2060,7 +2396,8 @@
       "answer": "**الحقوق الأساسية للعامل في إطار علاقة العمل وفقاً لقانون 90‑11**  \n\n1. **المادة 5** تُحدد مجموعة من الحقوق الأساسية التي يتمتع بها العامل:  \n   - ممارسة الحق النقابي.  \n   - التفاوض الجماعي.  \n   - المشاركة في الهيئة المستخدمة.  \n   - الضمان الاجتماعي والتقاعد.  \n   - الوقاية الصحية والأمن وطب العمل.  \n   - الراحة.  \n   - المساهمة في الوقاية من نزاعات العمل وتسويتها.  \n   - اللجوء إلى الإضراب.  \n   *(قانون 90‑11، المادة 5)*  \n\n2. **المادة 6** تُضيف حقوقاً أخرى تُستحق للعامل ضمن علاقة العمل:  \n   - التشغيل الفعلي.  \n   - احترام السلامة البدنية والمعنوية وكرامته.  \n   - الحماية من أي تمييز في شغل منصب غير مستند إلى الأهلية أو الاستحقاق.  \n   - التكوين المهني والترقية في العمل.  \n   - الدفع المنتظم للأجر المستحق.  \n   - الخدمات الاجتماعية.  \n   - جميع المنافع المرتبطة بعدد العمل ارتباطاً نوعياً.  \n   *(قانون 90‑11، المادة 6)*  \n\nبهذه الصيغ، تُلخّص المادة 5 الحقوق الأساسية التي يُعترف بها صراحةً، بينما تُكمل المادة 6 تلك الحقوق بامتيازات إضافية تُعزز من وضعية العامل داخل علاقة العمل.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 23,
@@ -2151,7 +2488,19 @@
         "R3",
         "R4"
       ]
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "97-03",
+        "source_article": "8",
+        "relation": "repeals",
+        "target_law": "90-11",
+        "target_articles": "22",
+        "target_articles_full": "22 à 26",
+        "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 24,
@@ -2239,7 +2588,39 @@
       "answer": "**الأوامر التي أضافها الأمر رقم 97‑02 إلى القانون رقم 90‑11 ومضمونها**\n\n| المادة المضافة إلى القانون 90‑11 | النص (مستند إلى المصدر في الرسم البياني) | الموضوع الذي تتناوله |\n|-----------------------------------|-------------------------------------------|------------------------|\n| **المادة 52 مكرر 2 (52 bis)** – أضيفت بموجب **المادة 2 من الأمر 97‑02**<br>*(العلاقة: «loi 97‑02 art. 2 --completes--> loi 90‑11 art. 52 bis»)* | «تُدفع منحة العطلة السنوية المستحقة للعاملين في المهن والفروع وقطاعات النشاط التي لا يُشغَّل عمالها عادةً بصفة مستمرة لدى الهيئة المستخدمة نفسها خلال الفترة المعتمدة لتقدير الحق في العطلة، عن طريق صندوق خاص. ويجب على الهيئات المستخدمة المعنية الانتساب…»<br>*(مستند إلى **article_versions.json** للـ 52 bis، حالة in_force)* | تنظيم دفع منحة العطلة السنوية للعمال غير المستمرين عبر صندوق خاص. |\n| **المادة 52 مكرر 3 (52 ter)** – أضيفت بموجب **المادة 3 من الأمر 97‑02**<br>*(العلاقة: «loi 97‑02 art. 3 --completes--> loi 90‑11 art. 52 ter»)* | «تُغطى النفقات المتعلقة بدفع منحة العطلة المنصوص عليها في المادة 52 مكرر، إضافةً إلى مصاريف التسيير، باشتراك تتحمله الهيئات المستخدمة حصرياً. يُحدد معدل هذا الاشتراك وكيفيات تحصيله عن طريق التنظيم.»<br>*(مستند إلى **article_versions.json** للـ 52 ter، حالة in_force)* | تغطية نفقات دفع منحة العطلة ومصاريف التسيير عبر اشتراك تُحمّله الهيئات المستخدمة، وتحديد طريقة تحصيله وتنظيمه. |\n| **المادة 52 مكرر 4 (52 quater)** – أضيفت بموجب **المادة 4 من الأمر 97‑02**<br>*(العلاقة: «loi 97‑02 art. 4 --completes--> loi 90‑11 art. 52 quater»)* | «يُحدد عن طريق التنظيم إنشاء الصندوق الخاص المكلف بتعويض العطلة السنوية وشروط وكيفيات عمله.»<br>*(مستند إلى **article_versions.json** للـ 52 quater، حالة in_force)* | إنشاء صندوق خاص لتعويض العطلة السنوية وتحديد شُروط عمله عبر التنظيم. |\n\n### خلاصة\nالأمر رقم 97‑02 أضاف إلى القانون رقم 90‑11 ثلاث مواد هي **المادة 52 bis، 52 ter و 52 quater**. جميع هذه المواد تتعلق **بمنحة العطلة السنوية** للعمال، وتشمل:\n\n1. **دفع المنحة** عبر صندوق خاص (52 bis).  \n2. **تغطية النفقات وإدارة المنحة** من خلال اشتراك على الهيئات المستخدمة (52 ter).  \n3. **إنشاء الصندوق الخاص** وتحديد آلياته التنظيمية (52 quater).\n\nهذه المعلومات مستندة إلى الرسم البياني للمعارف (relations.json) وملف إصدارات المواد (article_versions.json) حيث تُظهر أن المواد الثلاثة في حالة **سارية (in_force)** وتم إدراجها بواسطـة الأمر 97‑02.",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": [
+      {
+        "source_law": "97-02",
+        "source_article": "2",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "52 bis",
+        "target_articles_full": "52 bis",
+        "evidence": "— Il est inséré dans la loi n° 90-11 du 21 avril 1990 un article 52 bis, rédigé comme suit: \"Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "97-02",
+        "source_article": "3",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "52 ter",
+        "target_articles_full": "52 ter",
+        "evidence": "— Il est inséré dans la loi n° 90:11 du 21 avril 1990 un article 52 ter , rédigé comme suit : \"Art.",
+        "hop": 1
+      },
+      {
+        "source_law": "97-02",
+        "source_article": "4",
+        "relation": "completes",
+        "target_law": "90-11",
+        "target_articles": "52 quater",
+        "target_articles_full": "52 quater",
+        "evidence": "— Il est inséré dans la loi n° 90-11 du 21 avril 1990 un article 52 quater , rédigé comme suit: \"Art.",
+        "hop": 1
+      }
+    ]
   },
   {
     "question_index": 25,
@@ -2327,7 +2708,8 @@
       "answer": "**المهام والاختصاصات المحددة لمفتشية العمل**  \n\n1. **المادة 1 من القانون 90‑03** تُقرّ أنّ هذا القانون يحدد مهام مفتشية العمل واختصاصاتها وصلاحيات مفتشي العمل. [قانون 90‑03، المادة 1]  \n\n2. **المادة 2 من القانون 90‑03** تُفصّل هذه المهام والاختصاصات على النحو التالي :  \n\n   - **مراقبة تطبيق الأحكام التشريعية والتنظيمية** المتعلقة بعلاقات العمل الفردية والجماعية، وظروف العمل، والوقاية الصحية، وأمن العمل.  \n   - **تقديم المعلومات والإرشادات** للعمال ومُستخدميهم بشأن حقوقهم وواجباتهم، والوسائل الأنسب لتطبيق الأحكام القانونية والتنظيمية والعقود والقرارات التحكيمية.  \n   - **مساعدة العمال ومُستخدميهم** في إعداد الاتفاقيات أو العقود الجماعية في العمل.  \n   - **إجراء المصالحة** بهدف تجنّب الخلافات الجماعية وتسويتها.  \n   - **تبيين وتوضيح النصوص التشريعية والتنظيمية** المتعلقة بالعمل للعمال ومُستخدميهم.  \n   - **إعلام الجماعات المحلية** بظروف العمل داخل المؤسسات التابعة لاختصاصها الإقليمي.  \n   - **إعلام الإدارة المركزية للعمل** بمدى تطبيق النصوص التشريعية والتنظيمية المتعلقة بالعمل، واقتراح التدابير الضرورية لتكييفها وتعديلها.  \n\nإذن، تُعنى مفتشية العمل في الجزائر بمراقبة الالتزام بالقوانين العمالية، وتوعية جميع الأطراف (العمال، أصحاب العمل، الجهات المحلية والجهات المركزية) وتقديم الدعم القانوني والإرشادي، بالإضافة إلى تسهيل حل النزاعات الجماعية وتحديث الإطار التشريعي حسب الحاجة. [قانون 90‑03، المادة 2]",
       "finish_reason": "stop",
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 26,
@@ -2415,7 +2797,8 @@
       "answer": "__HORS_CONTEXTE__",
       "finish_reason": null,
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 27,
@@ -2503,7 +2886,8 @@
       "answer": "__HORS_CONTEXTE__",
       "finish_reason": null,
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 28,
@@ -2591,7 +2975,8 @@
       "answer": "__HORS_CONTEXTE__",
       "finish_reason": null,
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   },
   {
     "question_index": 29,
@@ -2679,6 +3064,7 @@
       "answer": "__HORS_CONTEXTE__",
       "finish_reason": null,
       "rules_applied": []
-    }
+    },
+    "graph_relations_used": []
   }
 ]
