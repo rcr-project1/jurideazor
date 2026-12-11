@@ -1,6 +1,6 @@
 # Rapport de la semaine 5
 
-**Date :** 11/12/2026. **Depot :** `rcr-project1/jurideazor`. **Branches :** `feat/corpus-pages-qwen-ocr` (PR #55, merge `8ef2c05`), `eval/ocr-qwen-before-after` (PR #56, merge `13c1fc9`), `feat/search-e5-only` (PR #57, merge `f395691`), commits `4262084` et `48eb6ab` sur `main`, `fix/hadil-week5-case18-versions` (PR #63, merge `2cc9ca3`), `feat/rania-week5-cases-calc-rules` (PR #62, merge `489e97f`), `feat/rania-week5-evaluation-only` (PR #68, merge `a01af36` ; PR #70, merge `0b585c5`), `feat/malak-graph-rules-trace` (PR #71, merge `6fbee47`), `feat/citations-sources` (PR #72, merge `c0e6c4f`), `feat/week5-trace-pipeline` (Nouha HAROUDI, PR #73, ouverte).
+**Date :** 11/12/2026. **Depot :** `rcr-project1/jurideazor`. **Branches :** `feat/corpus-pages-qwen-ocr` (PR #55, merge `8ef2c05`), `eval/ocr-qwen-before-after` (PR #56, merge `13c1fc9`), `feat/search-e5-only` (PR #57, merge `f395691`), commits `4262084` et `48eb6ab` sur `main`, `fix/hadil-week5-case18-versions` (PR #63, merge `2cc9ca3`), `feat/rania-week5-cases-calc-rules` (PR #62, merge `489e97f`), `feat/rania-week5-evaluation-only` (PR #68, merge `a01af36` ; PR #70, merge `0b585c5`), `feat/malak-graph-rules-trace` (PR #71, merge `6fbee47`), `feat/citations-sources` (PR #72, merge `c0e6c4f`), `feat/week5-trace-pipeline` (Nouha HAROUDI, PR #73, merge `9a30d03`).
 
 ## 1. Resume
 
@@ -8,27 +8,18 @@
 |------|---------|
 | **C1** 5 cas pratiques relances sans la limite de 512 tokens | semaine 4 : 1 correct, 2 partiels, 2 faux (1 reponse vide) → semaine 5 : **5/5 juges corrects** dans chaque execution (cas 3 du run 2 discutable, voir 5) ; 10/10 reponses completes (`finish_reason = stop`) ; cas 3 : ecart AR/FR signale (6 mois AR, 10 mois FR), confiance reduite |
 | **C2** Alignement du corpus | loi 22-16 dans `corpus_index.csv` depuis le 18/11, colonne `within_scope` depuis le 22/11 ; 12 textes, 12/12 avec source JORADP, 9 dans le perimetre, 3 textes d'appui |
-| **C3** Articles reellement modifies ajoutes | 76 → 79 articles avec historique (loi 88-07 art. 37, 38, 39), 132 → 138 versions ; regles R1 et R4 appliquees aux 3 articles (0 avant) |
-| **C3** Calcul execute par le code (R11, heures supplementaires) | 45 h a 600 DA → 5 h supplementaires, 3 000 + 1 500 DA = **4 500 DA** ; 3 tests du calcul |
-| **C3** Regles avant / apres (26 questions de test) | au moins une regle : 12/26 → 12/26 ; reponse amelioree quand une regle s'applique : 6/12 → 6/12 |
+| **C3** Regles : articles modifies, calcul par le code, avant / apres | 76 → 79 articles avec historique (loi 88-07 art. 37, 38, 39), 132 → 138 versions ; R11 : 45 h a 600 DA → **4 500 DA**, calcule par le code (3 tests) ; au moins une regle : 12/26 → 12/26 questions ; reponse amelioree : 6/12 → 6/12 |
 | **C6, C7** OCR arabe avant / apres (3 pages gold) | DER 46/333 (13.8%) avec Tesseract → **3/333 (0.9%)** avec Qwen2.5-VL ; WER 18.31% → 11.21% ; CER 16.93% → 3.87% |
-| **C8** Colonne Regles + GraphRAG sur les 30 questions | 26 questions dans le perimetre, reponses jugees : correctes RAG 16, GraphRAG 20, Regles + GraphRAG 20 ; abstentions 2 / 1 / 0 ; refus hors perimetre non mesure (refus ecrit a partir de l'etiquette du jeu de test, voir 4.6) |
-| Corpus limite aux pages des 12 textes | FR : 42 pages dans 10 numeros ; AR : 48 pages dans 10 numeros, dont 43 pages lues par Qwen2.5-VL-3B (8 numeros sans texte utilisable) |
-| Corpus decoupe | 12 FR + 12 AR textes ; 733 articles, 733 chunks (FR 349, AR 384) ; texte de loi supprime a tort par le nettoyage : 22 lignes FR + 15 lignes AR avant, 0 apres |
-| Reproductibilite de `main` (PR #57) | clone neuf sans PDF (`f395691`) : 733 articles, `chunks.json` identique octet par octet, 61 relations, index E5 `b214abc4cc92e3ef` (16 premiers caracteres du SHA-256 de `data/search/embeddings.npy`), tests 80 passes / 1 echec connu (voir 5) |
+| **C8** Colonne Regles + GraphRAG sur les 30 questions | 26 questions dans le perimetre, reponses jugees : correctes RAG 16, GraphRAG 20, Regles + GraphRAG 20 ; abstentions 2 / 1 / 0 ; refus hors perimetre : voir 4.6 et 4.7 |
+| Corpus des 12 textes, decoupe et reproductible (PR #55, #57) | FR : 42 pages, AR : 48 pages (43 lues par Qwen2.5-VL-3B) ; 733 articles, 733 chunks (FR 349, AR 384) ; clone neuf : `chunks.json` identique octet par octet, index E5 `b214abc4cc92e3ef` |
 | Recherche du pipeline et de GraphRAG | E5 seul (avant : hybride) ; Hit@5 article sur le jeu de test 25/26 contre 19/26 (pipeline) et 22/26 (GraphRAG) |
 | Relations entre textes (733 chunks) | 297 → 61 relations, 0 dont la source est hors corpus ; precision 96.2 % (100/104 relations notees) et rappel 96.2 % (100/104 references) |
-| Jugements des reponses verifies par une 2e personne | 3/3 verdicts confirmes (Q1, Q15, Q16) ; 1 justification corrigee (Q16) |
-| Versions et conflits dans la sortie du moteur | sur 26 questions : 12 avec une version nommee, 3 avec un conflit (4 lignes `repealed` : art. 22 et 24 de la loi 90-11) ; 4/26 avec les ecarts ajoutes par la PR #73 (3.14) ; 16 tests passes |
-| Graphe et trace du graphe | 559 noeuds, 689 aretes ; ecart AR/FR marque sur l'article `L-90-11:18` (4 articles avec la PR #73, 3.14) ; 16/26 questions utilisent au moins une relation (34 relations, 34/34 avec leur phrase source) |
+| Graphe, versions et conflits | 559 noeuds, 689 aretes ; ecart AR/FR marque sur 4 articles (18, 99, 101, 157), chacun lu sur les deux editions du JO ; sur 26 questions : 12 avec une version nommee, 4 avec un conflit ; 16/26 questions utilisent une relation du graphe (34 relations, 34/34 avec leur phrase source) |
+| Trace de chaque reponse et outil branche (PR #73) | 9 etapes sans LLM, + « format » avec le LLM, + « date » pour une question datee ; refus par le filtre apres 3 etapes ; outil heures supplementaires appele par le pipeline (4 500 DA) |
+| Format (a)-(d), cache et jeu de 30 questions avec le LLM (PR #73) | 29/30 reponses (Q17 : requete trop grande pour le quota gratuit), 0 coupee ; format (a)-(d) 25/26 ; article attendu retrouve 25/26 et cite 24/25 ; relance sans cle API depuis le cache : 0 appel, resultats identiques |
+| Refus hors perimetre avant le LLM (PR #73) | seuil E5 choisi sur 34 questions de calibration hors jeu de test (11/18 refusees, 0/16 a tort) ; jeu de test : 2/4 refusees avant le LLM, 0/26 a tort |
 | Questions datees (PR #73) | version de chaque article a la date des faits (`get_version`) : bonne version de l'article demande 5/5 sur les cas dates de `eval/temporal_cases.json` |
-| Trace de chaque reponse et outil branche | 9 etapes enregistrees sans appel au LLM (recherche, citations, filtre hors perimetre, graphe, regles, prompt, LLM, verificateur, action), plus « format » quand le LLM repond et « date » pour une question datee ; une question refusee par le filtre s'arrete apres 3 etapes (PR #73) ; outil de calcul des heures supplementaires appele par le pipeline : 45 h a 600 DA → 4 500 DA |
-| Format impose (a)-(d) et cache des reponses du LLM (PR #73) | 25/26 reponses dans le format (a)-(d) ; 29 reponses en cache ; relance sans cle API : 0 appel, 27 reponses lues dans le cache, resultats identiques a `eval/week5_traces.json` ; 32 tests |
-| Jeu de test de 30 questions avec le LLM (PR #73) | 30/30 reponses attendues et points cles ; 29/30 reponses (Q17 : requete trop grande pour le quota gratuit) ; article attendu retrouve 25/26 et cite 24/25 ; citations : 232, dont 172 valides, 4 hors des sources donnees (Q20), 56 mentions d'article sans loi ; 0 reponse coupee |
-| Refus des questions hors perimetre avant le LLM (PR #73) | seuil E5 choisi sur 34 questions de calibration (hors jeu de test) : 11/18 refusees, 0/16 refusee a tort ; sur le jeu de test : 2/4 refusees avant le LLM, 0/26 a tort ; 3/4 reponses avec le mot de refus ; second avis BM25 teste puis retire (refusait de vraies questions ecrites sans accents) |
-| Ecarts AR/FR de la loi 90-11 verifies sur le JO (PR #73) | 4 ecarts dans le fichier des ecarts (art. 18, 99, 101, 157), chacun lu sur les pages des deux editions ; 4 articles marques dans le graphe ; 6 tests |
-| Source officielle de chaque passage | 733/733 chunks avec une reference complete (loi, article, date, numero du JO) |
-| Verificateur de citations | 52 reponses de la semaine 4 : 144 citations valides, 16 hors des sources, 134 non resolues ; verification manuelle de 10 reponses : precision 80.5 % (66/82), rappel 46.5 % (66/142) |
+| Sources et citations | 733/733 passages avec leur reference officielle ; 30 questions : 232 citations, 172 valides, 4 hors des sources (Q20), 56 mentions sans loi ; verification manuelle semaine 4 : precision 80.5 %, rappel 46.5 % |
 
 ## 2. Corrections de la semaine 4
 
@@ -37,11 +28,11 @@
 | C1 | HAUTE | Refaire les 5 cas pratiques sans la limite de 512 tokens ; pour l'article 18, signaler l'ecart avec les deux valeurs ; tableau par cas avec la cause (recherche, regle ou generation) et le total en k sur 5 | **Reference du cas 3 corrigee** (Hadil BOUKHALFA) : la reponse attendue suit l'edition arabe (six (06) mois), signale l'ecart avec l'edition francaise (dix (10) mois), cite les deux pages (p. 564 AR, p. 490 FR) et indique une confiance reduite ; elle ne choisit pas en silence (3.5). **5 cas relances deux fois sans la limite de 512 tokens** (Rania Halima BENZERAFA) : 5/5 juges corrects dans chaque execution (cas 3 du run 2 discutable, voir 5), 10/10 reponses completes ; cause notee pour chaque cas (3.6, tableau en 4.3) | `eval/cas_pratiques_gold.json` (commit `4f5b6ab`, PR #63) ; `eval/cas_pratiques_eval.json`, `eval/cas_pratiques_eval_s5_run1.json`, `eval/cas_pratiques_eval_s5_run2.json`, `eval/cas_pratiques_table.md` (commit `bbca2e4`, PR #68) | Done |
 | C2 | HAUTE | Fermer l'alignement du corpus : loi 22-16 et colonne « dans le perimetre » dans `corpus_index.csv` ; liste des 12 textes retenus | **Deja fait depuis les semaines 2 et 3 (18/11 et 22/11).** La ligne de la loi 22-16 existe depuis le 18/11/2026 et la colonne `within_scope` depuis le 22/11/2026 (PR #30). Cette correction etait deja marquee « Done » dans le rapport de la semaine 4 (C2). Cette fois la preuve est montree en entier en 2.1 : la colonne, la ligne de la loi 22-16 avec sa source JORADP et la liste des 12 textes. | `data/corpus_index.csv` ; commits `b26afee` et `02ee03b` ; section 2.1 | Done |
 | C3 | MOYENNE | Faire travailler les regles sur plus de questions : au moins 3 articles reellement modifies ajoutes avec leurs versions ; un calcul execute par le code (heures supplementaires ou conge acquis) ; tableau avant / apres | **3 articles reellement modifies ajoutes** (Hadil BOUKHALFA) : loi 88-07 art. 37, 38 et 39, chacun avec sa version de 1988 et sa version modifiee par la loi 17-11 art. 98 (27/12/2017) ; 76 → 79 entrees, 132 → 138 versions (3.5). **Calcul par le code** (Rania Halima BENZERAFA) : regle R11, heures supplementaires, 45 h a 600 DA → 4 500 DA, teste. **Tableau avant / apres** sur les 26 questions de test : 12/26 questions declenchent au moins une regle avant et apres ; 6/12 reponses ameliorees avant et apres (3.6, tableau en 4.4). Resultat defavorable : les 3 articles de la loi 88-07 n'ajoutent aucune regle sur ces 26 questions (voir 5) | `data/processed/article_versions.json` (commit `0e36613`, PR #63) ; `src/search/engine.py`, `tests/test_engine.py` (commit `077a839`, PR #62) ; `eval/rules_before_after.md` (commit `bbca2e4`, PR #68) | Partiel : les 3 elements demandes sont faits, mais les regles ne se declenchent pas sur plus de questions (12/26 avant et apres) |
-| C4 | CONFORMITE | Rapport depose apres l'echeance alors que declare « dans les temps » | Nous reconnaissons le retard de la semaine 4 : rapport fusionne sur `main` le 05/12/2026 a 08:27 UTC (PR #54). Semaine 5 : rapport depose le 11/12/2026, avant l'echeance du 12/12 a 12:00 | PR #54 (date de fusion) ; PR #74 (rapport de la semaine 5) | Done |
+| C4 | CONFORMITE | Rapport depose apres l'echeance alors que declare « dans les temps » | Nous reconnaissons le retard de la semaine 4 : rapport fusionne sur `main` le 05/12/2026 a 08:27 UTC (PR #54). Semaine 5 : rapport depose le 11/12/2026, avant l'echeance du 12/12 a 12:00 | PR #54 (date de fusion) ; PR #74 (rapport de la semaine 5, merge `1a002ec` le 11/12/2026 a 20:46) | Done |
 | C5 | CONFORMITE | Pour chaque membre, donner le fichier ou le commit de la semaine 4, pas seulement le ticket | Semaine 4 : fichiers et commits de chaque membre en 2.2 (18 commits, tous sur `main`). Semaine 5 : section 6 | Section 2.2 ; section 6 | Done |
 | C6 | CONFORMITE | Pour l'OCR arabe, le DER n'est pas donne, seulement le WER de 17.9% | Le DER arabe etait mesure en semaine 4 (section 1 et 4 du rapport S4) mais absent du texte de la plateforme : **46/333 chiffres faux (13.8%)** sur les 3 pages gold (p562 : 25/260, p564 : 13/27, p565 : 8/46) | `python eval/ocr_quality/ocr_eval.py eval/ocr_quality/pages.csv` → `eval/ocr_quality/ocr_quality_check.md` | Done |
 | C7 | DEMANDE S5 | Mesure avant/apres du remplacement de l'OCR arabe (Qwen2.5-VL) sur les 3 pages de reference, avec le taux d'erreur sur les chiffres | Meme script, memes 3 pages gold, totaux cumules : DER 46/333 (13.8%) → **3/333 (0.9%)**, voir 3.2 | `python eval/ocr_quality/run_ar_before_after.py` → `eval/ocr_quality/ocr_ar_tesseract.md`, `ocr_ar_qwen.md` ; commit `9a7372a` (PR #56) | Done |
-| C8 | DEMANDE S5 | Puis la colonne Regles + GraphRAG sur les 30 questions | Les 30 questions sont executees avec RAG, GraphRAG et Regles + GraphRAG (Malak ALIOUAT) ; les 78 reponses dans le perimetre sont jugees a la main avec les points cles ajoutes a `eval/test_questions.json` par le commit `ef5944b` (PR #73, ouverte) ; correctes 16 / 20 / 20 (3.10, tableau en 4.6) | `eval/graphrag_results_s5.json`, `eval/graphrag_evaluation_s5.json`, `data/search/comparison_table_s5.md` (commits `876a69c`, `87ff64f`, `9345ab4`, PR #71, merge `6fbee47`) | Done |
+| C8 | DEMANDE S5 | Puis la colonne Regles + GraphRAG sur les 30 questions | Les 30 questions sont executees avec RAG, GraphRAG et Regles + GraphRAG (Malak ALIOUAT) ; les 78 reponses dans le perimetre sont jugees a la main avec les points cles ajoutes a `eval/test_questions.json` par le commit `ef5944b` (PR #73, merge `9a30d03`) ; correctes 16 / 20 / 20 (3.10, tableau en 4.6) | `eval/graphrag_results_s5.json`, `eval/graphrag_evaluation_s5.json`, `data/search/comparison_table_s5.md` (commits `876a69c`, `87ff64f`, `9345ab4`, PR #71, merge `6fbee47`) | Done |
 
 ### 2.1 Preuve : alignement du corpus et loi 22-16 (C2)
 
@@ -113,7 +104,7 @@ Decision prise d'apres la reponse du professeur : le systeme repond selon l'edit
 | Reponse attendue du cas pratique 3 (les deux valeurs, pas de choix) | `eval/cas_pratiques_gold.json` (commit `4f5b6ab`, PR #63) | Done (Hadil BOUKHALFA) |
 | Note du moteur de regles quand un article a un ecart AR/FR (regle R12, `reference_edition = ar`) | `src/search/engine.py`, `data/processed/divergences_ar_fr.json` (commit `077a839`, PR #62) | Done (Rania Halima BENZERAFA) |
 | Indicateur « divergence arabe/francais » sur l'article `L-90-11:18` du graphe et dans le contexte GraphRAG | `src/structure/build_graph.py`, `src/search/graph_rag_compare.py`, `data/processed/divergences_ar_fr.json` (fichier : commit `077a839`, PR #62 ; graphe : commit `876a69c`, PR #71) | Done (Malak ALIOUAT) |
-| Autres ecarts de la loi 90-11 (art. 99, 101, 157) traites de la meme facon : les deux valeurs, edition arabe de reference | `data/processed/divergences_ar_fr.json` (commit `b4603f8`, PR #73, ouverte) ; voir 3.14 | Done (Nouha HAROUDI) |
+| Autres ecarts de la loi 90-11 (art. 99, 101, 157) traites de la meme facon : les deux valeurs, edition arabe de reference | `data/processed/divergences_ar_fr.json` (commit `b4603f8`, PR #73, merge `9a30d03`) ; voir 3.14 | Done (Nouha HAROUDI) |
 
 ## 3. Travail realise
 
@@ -335,7 +326,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 
 **Resultat :** 3/3 verdicts confirmes ; 1 justification corrigee (Q16). Q16 montre un echec de generation et non de recherche : le bon passage est classe 1er, mais le modele ne relie pas « loi de finances pour 2018 » a la loi 17-11 (voir 5).
 
-**Preuve :** `eval/judgment_check.csv` (les 3 verifications, commit `406ffed`, PR #73, ouverte) ; `eval/rules_answers_before.json` (`question_id` 0, 14 et 15, la numerotation de ce fichier commencant a 0) ; `data/processed/chunks.json` (`fr_ordonnance-97-03_2`, `fr_ordonnance-97-03_8`, `fr_loi-90-11_121`, `fr_loi-17-11_98`).
+**Preuve :** `eval/judgment_check.csv` (les 3 verifications, commit `406ffed`, PR #73, merge `9a30d03`) ; `eval/rules_answers_before.json` (`question_id` 0, 14 et 15, la numerotation de ce fichier commencant a 0) ; `data/processed/chunks.json` (`fr_ordonnance-97-03_2`, `fr_ordonnance-97-03_8`, `fr_loi-90-11_121`, `fr_loi-17-11_98`).
 
 **Ou :** `eval/rules_answers_before.json`, `eval/judgment_check.csv`.
 
@@ -396,7 +387,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 - Graphe reconstruit sur les 61 relations actuelles ; l'article `L-90-11:18` porte les valeurs de l'ecart lues dans `data/processed/divergences_ar_fr.json`, et le contexte GraphRAG ajoute un bloc « Ecart constate » quand cet article est utilise.
 - `get_version(article, date, law)` filtre par loi : les articles de lois differentes ne sont plus melanges.
 - Regles + GraphRAG : le contexte du graphe et la sortie du moteur de regles sont donnes ensemble au modele. Les 30 questions sont executees avec les trois systemes (recherche E5, 733 chunks, `openai/gpt-oss-120b`).
-- Chaque reponse est jugee a la main (correcte, partielle, fausse, abstention) avec les points cles de `eval/test_questions.json` (commit `ef5944b`, PR #73, ouverte ; voir 3.13) : une reponse a laquelle il manque un point cle est partielle.
+- Chaque reponse est jugee a la main (correcte, partielle, fausse, abstention) avec les points cles de `eval/test_questions.json` (commit `ef5944b`, PR #73, merge `9a30d03` ; voir 3.13) : une reponse a laquelle il manque un point cle est partielle.
 - Trace du graphe : `build_graph_context_with_trace()` rend le texte du contexte et les relations utilisees, chacune avec sa phrase source et son saut ; `build_graph_context()` garde exactement le meme texte.
 - Relecture independante de la PR avant fusion : 2 commits de correction (notes, tableau, trace). Voir « Relecture » ci-dessous.
 
@@ -419,7 +410,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 
 ### 3.11 Trace de chaque reponse et outils branches dans le pipeline
 
-**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commits `ce504f6`, `62e0d05` ; PR #73, ouverte).
+**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commits `ce504f6`, `62e0d05` ; PR #73, merge `9a30d03`).
 
 **Probleme / Objectif :** la semaine 5 demande d'afficher la trace de chaque reponse (documents, relations et etapes utilises) et de brancher au moins un outil reel. Le pipeline ne rendait que la reponse : on ne pouvait pas savoir quels passages, quelles relations, quelles regles et quel calcul l'avaient produite.
 
@@ -487,7 +478,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 
 ### 3.14 Ecarts entre les editions arabe et francaise de la loi 90-11
 
-**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commit `b4603f8`, PR #73, ouverte).
+**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commit `b4603f8`, PR #73, merge `9a30d03`).
 
 **Probleme / Objectif :** le systeme ne connaissait qu'un ecart entre les deux editions de la loi 90-11 (article 18, periode d'essai). Les notes publiques d'une autre equipe du module (depot `selssabilchikh-oss/Jurideazor`, fichier `docs/ecarts_ar_fr.md`) signalaient 4 autres articles (99, 101, 150, 157) ; chaque valeur ci-dessous a ete relue par nous sur les PDF. Un ecart non connu fait repondre le systeme avec la valeur d'une seule edition, sans le dire, ce que la reponse du professeur exclut (« il ne choisit jamais en silence »).
 
@@ -516,7 +507,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 
 ### 3.15 Refus des questions hors perimetre avant le LLM
 
-**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commits `8cddfdb` et `6d53c4d`, PR #73, ouverte).
+**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commits `8cddfdb` et `6d53c4d`, PR #73, merge `9a30d03`).
 
 **Probleme / Objectif :** la recherche rend toujours 5 passages, meme pour une question sans rapport avec le droit du travail, et le systeme envoyait tout au LLM en esperant un refus. Lors de l'execution reelle, aucune des 4 questions hors perimetre n'a ete refusee avec le mot de refus : 3 ont repondu « les sources ne contiennent pas l'information » dans le format (a)-(d), 1 a ecrit « HORS_CONTEXTE » sans les tirets bas. Le cours demande de refuser une question hors corpus au lieu d'inventer une regle ; refuser avant le LLM garantit le refus et evite un appel.
 
@@ -540,7 +531,7 @@ Pour les articles 13 et 97, seul le texte arabe a ete verifie.
 
 ### 3.16 Questions datees : version de chaque article a la date des faits
 
-**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commit `57b269b`, PR #73, ouverte).
+**Membre :** Nouha HAROUDI. **Branche :** `feat/week5-trace-pipeline` (commit `57b269b`, PR #73, merge `9a30d03`).
 
 **Probleme / Objectif :** le cahier des charges demande de repondre selon la version en vigueur a la date de la question (« que disait la loi en 1993 ? »). `get_version(article, date, law)` existait (Malak ALIOUAT, 5/5 sur ses cas dates), mais la chaine de reponse ne l'utilisait pas : une question datee etait repondue avec le texte actuel.
 
@@ -726,11 +717,11 @@ Source : `eval/week5_traces.json`, `eval/week5_traces.md`, `eval/week5_traces_ju
 
 ## 6. Contributions
 
-Chaque ligne donne les commits du membre (correction C5) ; les fichiers sont dans les sections citees : tous sont dans `main`, sauf ceux des PR encore ouvertes, indiquees « ouverte » dans la derniere colonne. Les tickets #58 a #61 (mise a jour des donnees et corrections) et #64 a #67 (semaine 5) servent seulement a organiser le travail ; ils ne sont pas cites comme preuve.
+Chaque ligne donne les commits du membre (correction C5) ; les fichiers sont dans les sections citees : tous sont dans `main`. Les tickets #58 a #61 (mise a jour des donnees et corrections) et #64 a #67 (semaine 5) servent seulement a organiser le travail ; ils ne sont pas cites comme preuve.
 
 | Membre | Livrable principal | Preuve (fichier ou commit) | PR/Branche |
 |--------|-------------------|----------------------------|------------|
-| Nouha HAROUDI | Corpus limite aux 12 textes et OCR arabe Qwen2.5-VL (DER 46/333 → 3/333) ; recherche E5 seule (25/26) ; trace, format (a)-(d), cache et jeu de test (30/30 reponses attendues ; 29/30 reponses, dont 27 du LLM) ; refus hors perimetre avant le LLM (2/4, 0 a tort) ; 3 ecarts AR/FR verifies sur le JO ; questions datees (5/5) | commits principaux `cdbc7c2`, `9a7372a`, `ce8e093`, `ce504f6`, `f01375a`, `1709e1c`, `ef5944b`, `b4603f8`, `8cddfdb`, `d43ac39`, `6d53c4d`, `57b269b`, `c4579cd` (tous en 3.1 a 3.4, 3.7, 3.9, 3.10 a 3.16) | PR #55, #56, #57, #71 (relecture), #73 (ouverte), `main` (`4262084`) |
+| Nouha HAROUDI | Corpus limite aux 12 textes et OCR arabe Qwen2.5-VL (DER 46/333 → 3/333) ; recherche E5 seule (25/26) ; trace, format (a)-(d), cache et jeu de test (30/30 reponses attendues ; 29/30 reponses, dont 27 du LLM) ; refus hors perimetre avant le LLM (2/4, 0 a tort) ; 3 ecarts AR/FR verifies sur le JO ; questions datees (5/5) | commits principaux `cdbc7c2`, `9a7372a`, `ce8e093`, `ce504f6`, `f01375a`, `1709e1c`, `ef5944b`, `b4603f8`, `8cddfdb`, `d43ac39`, `6d53c4d`, `57b269b`, `c4579cd`, `a209409` (tous en 3.1 a 3.4, 3.7, 3.9, 3.10 a 3.16) | PR #55, #56, #57, #71 (relecture), #73, #74, `main` (`4262084`) |
 | Hadil BOUKHALFA | Reference des relations (104) ; cas pratique 3 et versions de la loi 88-07 (76 → 79 articles) ; source de chaque passage (733/733) et verificateur de citations (precision 80.5 %, rappel 46.5 %) | commits `48eb6ab`, `4f5b6ab`, `0e36613`, `96b824b`, `87f9a0f` ; co-auteure de `c4579cd` et `a209409` | `main` (`48eb6ab`), PR #63, #72 |
 | Rania Halima BENZERAFA | Calcul R11 par le code (4 500 DA) et ecart AR/FR R12 ; 5 cas relances (5/5, semaine 4 : 1/5) ; regles avant / apres (12/26, 6/12) ; versions et conflits dans le moteur (12/26, 4/26) | commits `077a839`, `bbca2e4`, `ab12e48` | PR #62, #68, #70 |
 | Malak ALIOUAT | Graphe (559 noeuds, ecart AR/FR sur l'article 18) ; Regles + GraphRAG sur les 30 questions (correctes 16 / 20 / 20 apres relecture) ; trace du graphe (16/26 questions, 34 relations) | commits `876a69c`, `f4937d2`, `53696d8` | PR #71 |
