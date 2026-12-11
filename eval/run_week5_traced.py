@@ -10,9 +10,14 @@ Usage (from the project root):
     python eval/run_week5_traced.py --no-llm --limit 3 --out /tmp/dry.json
     python eval/run_week5_traced.py --cache only       # offline replay, no API
     python eval/run_week5_traced.py --overwrite        # replace the existing output
+
+A run with answers also writes <out>_judging.csv (utf-8-sig) for the human
+judges: one row per question, verdict/cause/judge left empty. An existing
+judging sheet is never overwritten, not even with --overwrite.
 """
 import argparse
 import contextlib
+import csv
 import io
 import json
 import sys
@@ -28,12 +33,20 @@ if str(ROOT) not in sys.path:
 from src.search import answer_format                            # noqa: E402
 from src.search.graph_rag_compare import OUT_OF_SCOPE_SENTINEL   # noqa: E402
 from src.search.pipeline import LegalRAGPipeline                  # noqa: E402
+import expected_refs                                              # noqa: E402
 
 QUESTIONS_PATH = ROOT / "eval" / "test_questions.json"
+CHUNKS_PATH = ROOT / "data" / "processed" / "chunks.json"
 DEFAULT_OUT = ROOT / "eval" / "week5_traces.json"
 
 FIXED_STYLES = ("new_format", "new_format_ar")
 RETRIEVAL_PARTS = ("documents", "relations")
+
+JUDGING_COLUMNS = (
+    "question_index", "lang", "question", "expected_law", "expected_article",
+    "expected_answer", "key_points", "system_answer", "expected_retrieved",
+    "expected_cited", "verdict", "missing_key_points", "cause", "judge", "note",
+)
 
 
 def is_complete(entry: dict) -> bool:
@@ -49,6 +62,82 @@ def is_complete(entry: dict) -> bool:
 def checker_of(entry: dict) -> dict:
     """An entry that failed has no checker: never let that raise after the API run."""
     return entry.get("checker") or {}
+
+
+def load_chunks_by_id(path: Path = CHUNKS_PATH) -> dict:
+    """data/processed/chunks.json as {chunk_id: chunk}, for the expected refs."""
+    chunks = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {chunk["chunk_id"]: chunk for chunk in chunks if chunk.get("chunk_id")}
+
+
+def expected_retrieval(entry: dict, question: dict,
+                       chunks_by_id: dict, pairs_by_lang: dict) -> dict:
+    """How many expected (law, article) pairs the top-k retrieval really returned.
+
+    Only pairs that exist in the question's language can be retrieved: an
+    Arabic question cannot return an article that only has a French chunk.
+    Retrieval happens before the model, so this is measured with --no-llm too.
+    Out-of-scope questions have no expected pair; a failed run measured nothing.
+    """
+    expected_all = expected_refs.expected_pairs(question)
+    if entry.get("out_of_scope"):
+        return {"found": 0, "expected": 0, "measured": False,
+                "note": "hors périmètre"}
+
+    expected = (expected_refs.retrievable_pairs(question, pairs_by_lang)
+                & expected_all)
+
+    documents = (entry.get("trace") or {}).get("documents")
+    if documents is None:
+        return {"found": 0, "expected": len(expected), "measured": False,
+                "note": "run failed before retrieval"}
+
+    retrieved = expected_refs.pairs_of_chunks(
+        [document.get("chunk_id") for document in documents
+         if document.get("chunk_id")],
+        chunks_by_id,
+    )
+    metric = {"found": len(expected & retrieved), "expected": len(expected),
+              "measured": True}
+    if expected_all and not expected:
+        metric["note"] = "no expected article in this language"
+    return metric
+
+
+def expected_citation(entry: dict, question: dict, generate: bool) -> dict:
+    """How many expected pairs the answer cites, from the citation checker.
+
+    Without an answer or without the checker (citation_check.py, Hadil W2),
+    citations are not measured instead of being reported as zero.
+    """
+    expected = expected_refs.expected_pairs(question)
+    if entry.get("out_of_scope"):
+        return {"found": 0, "expected": 0, "measured": False,
+                "note": "hors périmètre"}
+
+    if not generate:
+        return {"found": None, "expected": len(expected), "measured": False,
+                "note": "no LLM answer (--no-llm)"}
+    if not (entry.get("answer") or "").strip():
+        return {"found": None, "expected": len(expected), "measured": False,
+                "note": "no answer"}
+
+    checker = checker_of(entry)
+    if not checker:
+        return {"found": None, "expected": len(expected), "measured": False,
+                "note": "no citation checker (citation_check.py absent)"}
+
+    cited = set()
+    for citation in checker.get("citations") or []:
+        if not citation.get("law") or not citation.get("article"):
+            continue
+        law = expected_refs.normalise_law(str(citation["law"]))
+        article = expected_refs.normalise_article(str(citation["article"]))
+        if law and article:
+            cited.add((law, article))
+
+    return {"found": len(expected & cited), "expected": len(expected),
+            "measured": True}
 
 
 def write_payload(path: Path, payload: dict) -> None:
@@ -174,6 +263,70 @@ def summarize(entries: list[dict], generate: bool) -> dict:
                                                  "denominator": denominator,
                                                  "measured": False, "note": note}
 
+    # Week 6: expected (law, article) references, retrieved and cited.
+    # count = at least one expected article found; all_found = every one found.
+    in_scope_retrieved = [
+        e for e in in_scope
+        if (e.get("expected_retrieved") or {}).get("measured")
+    ]
+    summary["expected_article_retrieved"] = {
+        "count": sum(
+            1 for e in in_scope_retrieved
+            if (e["expected_retrieved"].get("found") or 0) >= 1
+        ),
+        "all_found": sum(
+            1 for e in in_scope_retrieved
+            if e["expected_retrieved"].get("expected")
+            and e["expected_retrieved"].get("found")
+            == e["expected_retrieved"].get("expected")
+        ),
+        "denominator": len(in_scope),
+        "measured": len(in_scope_retrieved) == len(in_scope),
+    }
+    if len(in_scope_retrieved) != len(in_scope):
+        summary["expected_article_retrieved"]["note"] = (
+            f"{len(in_scope) - len(in_scope_retrieved)} in-scope question(s) "
+            "not measured"
+        )
+
+    in_scope_cited = [
+        e for e in in_scope
+        if (e.get("expected_cited") or {}).get("measured")
+    ]
+    if not generate:
+        summary["expected_article_cited"] = {
+            "count": None, "all_found": None, "denominator": len(in_scope),
+            "measured": False, "note": "no LLM answer (--no-llm)",
+        }
+    elif not in_scope_cited:
+        note = ("no citation checker (citation_check.py absent)"
+                if not any(checker_of(e) for e in in_scope)
+                else "no citation measured")
+        summary["expected_article_cited"] = {
+            "count": None, "all_found": None, "denominator": len(in_scope),
+            "measured": False, "note": note,
+        }
+    else:
+        summary["expected_article_cited"] = {
+            "count": sum(
+                1 for e in in_scope_cited
+                if (e["expected_cited"].get("found") or 0) >= 1
+            ),
+            "all_found": sum(
+                1 for e in in_scope_cited
+                if e["expected_cited"].get("expected")
+                and e["expected_cited"].get("found")
+                == e["expected_cited"].get("expected")
+            ),
+            "denominator": len(in_scope),
+            "measured": len(in_scope_cited) == len(in_scope),
+        }
+        if len(in_scope_cited) != len(in_scope):
+            summary["expected_article_cited"]["note"] = (
+                f"{len(in_scope) - len(in_scope_cited)} in-scope question(s) "
+                "not measured"
+            )
+
     complete = sum(1 for e in entries if is_complete(e))
     summary["complete_traces"] = {
         "count": complete,
@@ -219,6 +372,8 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--overwrite", action="store_true",
                         help="replace an existing --out file (default: refuse)")
     parser.add_argument("--questions", type=Path, default=QUESTIONS_PATH)
+    parser.add_argument("--chunks", type=Path, default=CHUNKS_PATH,
+                        help="chunk index used for the expected (law, article) pairs")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     return parser.parse_args(argv)
 
@@ -228,6 +383,14 @@ def _ratio(metric: dict) -> str:
     if metric.get("measured") is False or metric.get("count") is None:
         return "non mesuré"
     return f"{metric['count']}/{metric['denominator']}"
+
+
+def _article_ratio(metric: dict) -> str:
+    """count/denominator (at least one article) with the "all found" count."""
+    if metric.get("measured") is False or metric.get("count") is None:
+        return "non mesuré"
+    return (f"{metric['count']}/{metric['denominator']} "
+            f"(tous : {metric.get('all_found', 0)})")
 
 
 def markdown_table(summary: dict, run_meta: dict) -> str:
@@ -250,6 +413,8 @@ def markdown_table(summary: dict, run_meta: dict) -> str:
         ("Références au format fixe", "answers_with_fixed_format"),
         ("Format (a)-(d) complet", "answers_in_abcd_format"),
         ("Citation en (c)", "answers_with_citation_in_c"),
+        ("Article attendu retrouvé", "expected_article_retrieved"),
+        ("Article attendu cité", "expected_article_cited"),
         ("Refus hors périmètre", "out_of_scope_refusals"),
         ("Refus à tort (dans le périmètre)", "in_scope_wrong_refusals"),
         ("Traces complètes", "complete_traces"),
@@ -258,7 +423,9 @@ def markdown_table(summary: dict, run_meta: dict) -> str:
     for label, key in rows:
         metric = summary.get(key)
         if isinstance(metric, dict):
-            lines.append(f"| {label} | {_ratio(metric)} |")
+            formatter = (_article_ratio if key.startswith("expected_article_")
+                         else _ratio)
+            lines.append(f"| {label} | {formatter(metric)} |")
 
     confidence = summary.get("confidence_levels") or {}
     if confidence.get("measured") is False:
@@ -273,6 +440,64 @@ def markdown_table(summary: dict, run_meta: dict) -> str:
     lines.append(f"| Appels API | {run_meta['api_calls']} |")
     lines.append(f"| Hits de cache | {run_meta['cache_hits']} |")
     return "\n".join(lines) + "\n"
+
+
+def judging_rows(entries: list[dict]) -> list[dict]:
+    """One CSV row per question; the five human columns stay empty."""
+    rows = []
+    for entry in entries:
+        retrieved = entry.get("expected_retrieved") or {}
+        cited = entry.get("expected_cited") or {}
+
+        if entry.get("out_of_scope"):
+            retrieved_text = "—"
+            cited_text = "—"
+        else:
+            retrieved_text = (
+                "non mesuré" if retrieved.get("measured") is False
+                else f"{retrieved.get('found', 0)}/{retrieved.get('expected', 0)}"
+            )
+            cited_text = (
+                "non mesuré"
+                if cited.get("measured") is False or cited.get("found") is None
+                else f"{cited.get('found', 0)}/{cited.get('expected', 0)}"
+            )
+
+        rows.append({
+            # 1-based: the questions file calls them Q1..Q30.
+            "question_index": entry["question_index"] + 1,
+            "lang": entry.get("lang") or "",
+            "question": entry.get("question") or "",
+            "expected_law": entry.get("expected_law") or "",
+            "expected_article": entry.get("expected_article") or "",
+            "expected_answer": entry.get("expected_answer") or "",
+            "key_points": " | ".join(entry.get("key_points") or []),
+            "system_answer": entry.get("answer") or "",
+            "expected_retrieved": retrieved_text,
+            "expected_cited": cited_text,
+            "verdict": "",
+            "missing_key_points": "",
+            "cause": "",
+            "judge": "",
+            "note": "",
+        })
+    return rows
+
+
+def write_judging_sheet(path: Path, entries: list[dict]) -> bool:
+    """Write the sheet for the team; never replace an existing one."""
+    if path.exists():
+        print(f"Judging sheet already exists, refusing to overwrite: {path}",
+              file=sys.stderr, flush=True)
+        return False
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=JUDGING_COLUMNS)
+        writer.writeheader()
+        writer.writerows(judging_rows(entries))
+    print(f"Judging sheet saved to {path}", file=sys.stderr, flush=True)
+    return True
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -303,6 +528,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Pipeline initialization failed: {error}", file=sys.stderr)
         return 1
 
+    chunks_by_id = load_chunks_by_id(args.chunks)
+    pairs_by_lang = expected_refs.pairs_by_language(chunks_by_id)
+
     started = time.perf_counter()
     entries = []
 
@@ -313,37 +541,54 @@ def main(argv: list[str] | None = None) -> int:
 
         print(f"[{index + 1}/{len(questions)}] {text[:70]}", file=sys.stderr, flush=True)
 
+        # Everything the judging sheet needs, kept on the entry so --limit
+        # runs never index the wrong question.
+        base = {
+            "question_index": index,
+            "question": text,
+            "lang": question.get("lang"),
+            "expected_law": expected,
+            "expected_article": question.get("expected_article") or "",
+            "expected_answer": question.get("expected_answer") or "",
+            "key_points": question.get("key_points") or [],
+            "out_of_scope": out_of_scope,
+        }
+
         try:
             result = pipeline.run_traced(text, generate=generate)
         except Exception as error:  # one failure must not lose the whole run
-            entries.append({
-                "question_index": index,
-                "question": text,
-                "expected_law": expected,
-                "out_of_scope": out_of_scope,
+            entry = {
+                **base,
                 "answer": None,
                 "finish_reason": None,
                 "verification_warning": None,
                 "error": f"{type(error).__name__}: {error}",
                 "checker": {},
                 "trace": {"question": text, "steps": [], "missing_parts": []},
-            })
+            }
+            entry["expected_retrieved"] = expected_retrieval(
+                entry, question, chunks_by_id, pairs_by_lang
+            )
+            entry["expected_cited"] = expected_citation(entry, question, generate)
+            entries.append(entry)
             print(f"    ERROR: {type(error).__name__}: {error}", file=sys.stderr)
             continue
 
         trace = result["trace"].to_dict()
-        entries.append({
-            "question_index": index,
-            "question": text,
-            "expected_law": expected,
-            "out_of_scope": out_of_scope,
+        entry = {
+            **base,
             "answer": result["answer"],
             "finish_reason": result["finish_reason"],
             "verification_warning": result["verification_warning"],
             "sections": result.get("sections"),
             "checker": trace.get("checker") or {},
             "trace": trace,
-        })
+        }
+        entry["expected_retrieved"] = expected_retrieval(
+            entry, question, chunks_by_id, pairs_by_lang
+        )
+        entry["expected_cited"] = expected_citation(entry, question, generate)
+        entries.append(entry)
 
     cache_stats = {}
     stats = getattr(getattr(pipeline, "llm_cache", None), "stats", None)
@@ -379,6 +624,21 @@ def main(argv: list[str] | None = None) -> int:
 
     md_path = args.out.with_suffix(".md")
     md_path.write_text(markdown_table(summary, run_meta), encoding="utf-8")
+
+    has_answers = any((entry.get("answer") or "").strip() for entry in entries)
+    if generate and has_answers:
+        sheet_path = args.out.with_name(args.out.stem + "_judging.csv")
+        try:
+            write_judging_sheet(sheet_path, entries)
+        except OSError as error:
+            print(f"Judging sheet not written: {error}", file=sys.stderr,
+                  flush=True)
+    elif generate:
+        print("Judging sheet not written: no answer in this run.",
+              file=sys.stderr, flush=True)
+    else:
+        print("Judging sheet not written: --no-llm (no answer to judge).",
+              file=sys.stderr, flush=True)
 
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
     print(f"\nSaved {len(entries)} traces to {args.out} "

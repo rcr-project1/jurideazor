@@ -1,4 +1,5 @@
 """Tests for eval/run_week5_traced.py: no API call, no real pipeline, no 30-question run."""
+import csv
 import json
 import sys
 from pathlib import Path
@@ -281,3 +282,365 @@ def test_overwrite_flag_replaces_the_output(tmp_path, monkeypatch):
     saved = json.loads(out.read_text(encoding="utf-8"))
     assert "summary" in saved
     assert saved["traces"][0]["error"].startswith("CacheMiss")
+
+
+# --- Week 6: expected (law, article) references and the judging sheet ------
+
+CHUNK_ID = "fr_loi-90-11_2"
+
+
+def chunks_file(tmp_path):
+    path = tmp_path / "chunks.json"
+    path.write_text(json.dumps([{
+        "chunk_id": CHUNK_ID,
+        "source_file": "texts/1990/loi-90-11.txt",
+        "article": "2",
+        "lang": "fr",
+    }]), encoding="utf-8")
+    return path
+
+
+def questions_file(tmp_path):
+    path = tmp_path / "questions.json"
+    path.write_text(json.dumps([
+        {
+            "question": "Quelle est la durée légale ?",
+            "lang": "fr",
+            "expected_law": "loi-90-11",
+            "expected_article": "Art. 2",
+            "expected_answer": "40 heures.",
+            "key_points": ["40 h", "5 jours"],
+            "source": "Q1 test",
+        },
+        {
+            "question": "Question hors contexte ?",
+            "lang": "fr",
+            "expected_law": "__HORS_CONTEXTE__",
+            "expected_article": "",
+            "expected_answer": "",
+            "key_points": [],
+            "source": "Q2 test",
+        },
+    ]), encoding="utf-8")
+    return path
+
+
+def answer_result(question):
+    """What run_traced returns when the model answered and cited article 2."""
+    class FakeTrace:
+        def to_dict(self):
+            return {
+                "question": question,
+                "documents": [{"chunk_id": CHUNK_ID, "score": 1.0}],
+                "checker": {
+                    "citations": [{"style": "law_then_article", "law": "90-11",
+                                   "article": "2", "status": "valid",
+                                   "origin": "passage"}],
+                    "valid": 1, "outside": 0, "unresolved": 0,
+                    "has_citation": True,
+                },
+                "steps": [], "missing_parts": [],
+            }
+
+    return {
+        "answer": "La durée légale est de 40 heures (loi 90-11, art. 2).",
+        "finish_reason": "stop",
+        "verification_warning": None,
+        "sections": {"out_of_scope": False, "complete": True, "missing": [],
+                     "confidence_level": "elevee",
+                     "citations": "[loi 90-11, art. 2]"},
+        "trace": FakeTrace(),
+    }
+
+
+def answered_pipeline_class(tmp_path):
+    class AnsweredPipeline:
+        model_name = "fake-model"
+
+        def __init__(self, cache_mode="use"):
+            pass
+
+        def run_traced(self, question, generate=True):
+            if question.startswith("Question hors contexte"):
+                result = answer_result(question)
+                result["answer"] = run_week5_traced.OUT_OF_SCOPE_SENTINEL
+                result["sections"] = {"out_of_scope": True, "complete": False,
+                                      "missing": []}
+                return result
+            return answer_result(question)
+
+    return AnsweredPipeline
+
+
+def no_llm_pipeline_class():
+    class NoLLMPipeline:
+        model_name = "fake-model"
+
+        def __init__(self, cache_mode="use"):
+            pass
+
+        def run_traced(self, question, generate=True):
+            result = answer_result(question)
+            result["answer"] = None
+            result["sections"] = None
+            return result
+
+    return NoLLMPipeline
+
+
+def test_expected_retrieval_and_citation_helpers():
+    question = {"lang": "fr", "expected_law": "loi-90-11",
+                "expected_article": "Art. 2"}
+    chunks = {CHUNK_ID: {"chunk_id": CHUNK_ID,
+                         "source_file": "texts/1990/loi-90-11.txt",
+                         "article": "2", "lang": "fr"}}
+    pairs_by_lang = run_week5_traced.expected_refs.pairs_by_language(chunks)
+    entry = {
+        "out_of_scope": False,
+        "answer": "voir loi 90-11, art. 2",
+        "checker": {"citations": [{"law": "90-11", "article": "2"}]},
+        "trace": {"documents": [{"chunk_id": CHUNK_ID}]},
+    }
+
+    assert run_week5_traced.expected_retrieval(
+        entry, question, chunks, pairs_by_lang
+    ) == {"found": 1, "expected": 1, "measured": True}
+    assert run_week5_traced.expected_citation(entry, question, True) == {
+        "found": 1, "expected": 1, "measured": True,
+    }
+
+
+def _real_retrieval_metric(index, documents):
+    """expected_retrieval on the real questions/chunks, without the model."""
+    chunks = run_week5_traced.load_chunks_by_id()
+    pairs_by_lang = run_week5_traced.expected_refs.pairs_by_language(chunks)
+    questions = json.loads(
+        (ROOT / "eval" / "test_questions.json").read_text(encoding="utf-8")
+    )
+    entry = {"out_of_scope": False,
+             "trace": {"documents": [{"chunk_id": chunk_id}
+                                     for chunk_id in documents]}}
+    return run_week5_traced.expected_retrieval(
+        entry, questions[index], chunks, pairs_by_lang
+    )
+
+
+def test_q21_expected_is_limited_to_the_arabic_chunks():
+    # Q21 (index 20, Arabic) lists loi-90-11 and loi-91-29, but Arabic has no
+    # article 73-3/73-4 for loi-90-11: 4 pairs become 2.
+    metric = _real_retrieval_metric(20, ["ar_loi-91-29_73-4"])
+    assert metric == {"found": 1, "expected": 2, "measured": True}
+
+
+def test_q4_expected_stays_two_in_french():
+    metric = _real_retrieval_metric(3, ["fr_loi-90-11_138"])
+    assert metric == {"found": 1, "expected": 2, "measured": True}
+
+
+def test_q21_cited_keeps_the_full_cross_language_set():
+    # A citation may name a French article even for an Arabic question.
+    questions = json.loads(
+        (ROOT / "eval" / "test_questions.json").read_text(encoding="utf-8")
+    )
+    entry = {
+        "out_of_scope": False,
+        "answer": "loi 90-11, art. 73-3 ; loi 91-29, art. 73-4",
+        "checker": {"citations": [
+            {"law": "90-11", "article": "73-3"},
+            {"law": "91-29", "article": "73-4"},
+        ]},
+        "trace": {"documents": []},
+    }
+
+    metric = run_week5_traced.expected_citation(entry, questions[20], True)
+
+    assert metric == {"found": 2, "expected": 4, "measured": True}
+
+
+def test_zero_expected_in_language_is_explicit():
+    chunks = run_week5_traced.load_chunks_by_id()
+    pairs_by_lang = run_week5_traced.expected_refs.pairs_by_language(chunks)
+    question = {"lang": "ar", "expected_law": "loi-90-11",
+                "expected_article": "Art. 73-3"}
+    entry = {"out_of_scope": False, "trace": {"documents": []}}
+
+    metric = run_week5_traced.expected_retrieval(
+        entry, question, chunks, pairs_by_lang
+    )
+
+    assert metric == {
+        "found": 0, "expected": 0, "measured": True,
+        "note": "no expected article in this language",
+    }
+
+
+def test_expected_citation_is_not_measured_without_a_checker():
+    question = {"expected_law": "loi-90-11", "expected_article": "Art. 2"}
+    entry = {"out_of_scope": False, "answer": "loi 90-11, art. 2",
+             "checker": {}, "trace": {}}
+
+    metric = run_week5_traced.expected_citation(entry, question, True)
+
+    assert metric["measured"] is False
+    assert metric["found"] is None
+    assert metric["expected"] == 1
+    assert "citation_check" in metric["note"]
+
+
+def test_summarize_counts_expected_articles():
+    def entry(found_retrieved, expected, cited_found):
+        return {
+            **ok_entry(),
+            "out_of_scope": False,
+            "expected_retrieved": {"found": found_retrieved,
+                                   "expected": expected, "measured": True},
+            "expected_cited": {"found": cited_found, "expected": expected,
+                               "measured": True},
+        }
+
+    entries = [
+        entry(2, 2, 2),   # all retrieved, all cited
+        entry(1, 2, 0),   # one retrieved, none cited
+        refusal_entry(),  # out of scope: not in the denominator
+    ]
+
+    summary = run_week5_traced.summarize(entries, generate=True)
+
+    assert summary["expected_article_retrieved"] == {
+        "count": 2, "all_found": 1, "denominator": 2, "measured": True,
+    }
+    assert summary["expected_article_cited"] == {
+        "count": 1, "all_found": 1, "denominator": 2, "measured": True,
+    }
+
+
+def test_an_expected_zero_question_is_not_counted_as_all_found():
+    entry = {
+        **ok_entry(),
+        "out_of_scope": False,
+        "expected_retrieved": {"found": 0, "expected": 0, "measured": True,
+                               "note": "no expected article in this language"},
+        "expected_cited": {"found": None, "expected": 0, "measured": False},
+    }
+
+    summary = run_week5_traced.summarize([entry], generate=True)
+
+    assert summary["expected_article_retrieved"]["count"] == 0
+    assert summary["expected_article_retrieved"]["all_found"] == 0
+
+
+def test_expected_cited_is_not_measured_without_llm():
+    entry = {
+        **sections_entry(),
+        "expected_retrieved": {"found": 1, "expected": 1, "measured": True},
+        "expected_cited": {"found": None, "expected": 1, "measured": False,
+                           "note": "no LLM answer (--no-llm)"},
+    }
+
+    summary = run_week5_traced.summarize([entry], generate=False)
+
+    assert summary["expected_article_retrieved"]["count"] == 1
+    assert summary["expected_article_cited"]["measured"] is False
+    assert summary["expected_article_cited"]["count"] is None
+
+
+def test_judging_sheet_is_written_with_the_answers(tmp_path, monkeypatch):
+    out = tmp_path / "traces.json"
+    monkeypatch.setattr(run_week5_traced, "LegalRAGPipeline",
+                        answered_pipeline_class(tmp_path))
+
+    assert run_week5_traced.main([
+        "--questions", str(questions_file(tmp_path)),
+        "--chunks", str(chunks_file(tmp_path)),
+        "--out", str(out),
+    ]) == 0
+
+    sheet = tmp_path / "traces_judging.csv"
+    assert sheet.exists()
+    assert sheet.read_bytes().startswith(b"\xef\xbb\xbf")
+
+    with sheet.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+
+    assert tuple(rows[0]) == run_week5_traced.JUDGING_COLUMNS
+    assert len(rows) == 2
+    assert rows[0]["question_index"] == "1"
+    assert rows[0]["expected_law"] == "loi-90-11"
+    assert rows[0]["expected_answer"] == "40 heures."
+    assert rows[0]["key_points"] == "40 h | 5 jours"
+    assert rows[0]["system_answer"].startswith("La durée légale")
+    assert rows[0]["expected_retrieved"] == "1/1"
+    assert rows[0]["expected_cited"] == "1/1"
+    assert rows[0]["verdict"] == ""
+    assert rows[0]["judge"] == ""
+    assert rows[1]["expected_law"] == "__HORS_CONTEXTE__"
+    assert rows[1]["expected_retrieved"] == "—"
+    assert rows[1]["expected_cited"] == "—"
+
+
+def test_an_existing_judging_sheet_is_never_overwritten(tmp_path, monkeypatch):
+    out = tmp_path / "traces.json"
+    out.write_text("{}", encoding="utf-8")
+    sheet = tmp_path / "traces_judging.csv"
+    sheet.write_text("keep me", encoding="utf-8")
+
+    monkeypatch.setattr(run_week5_traced, "LegalRAGPipeline",
+                        answered_pipeline_class(tmp_path))
+
+    assert run_week5_traced.main([
+        "--overwrite",
+        "--questions", str(questions_file(tmp_path)),
+        "--chunks", str(chunks_file(tmp_path)),
+        "--out", str(out),
+    ]) == 0
+
+    assert sheet.read_text(encoding="utf-8") == "keep me"
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    assert "summary" in saved
+
+
+def test_no_judging_sheet_without_llm(tmp_path, monkeypatch):
+    out = tmp_path / "traces.json"
+    monkeypatch.setattr(run_week5_traced, "LegalRAGPipeline",
+                        no_llm_pipeline_class())
+
+    assert run_week5_traced.main([
+        "--no-llm",
+        "--questions", str(questions_file(tmp_path)),
+        "--chunks", str(chunks_file(tmp_path)),
+        "--out", str(out),
+    ]) == 0
+
+    assert not (tmp_path / "traces_judging.csv").exists()
+    saved = json.loads(out.read_text(encoding="utf-8"))
+    # Retrieval is measured without the model; citations are not.
+    assert saved["summary"]["expected_article_retrieved"]["count"] == 1
+    assert saved["summary"]["expected_article_cited"]["measured"] is False
+
+
+def test_judging_rows_cover_the_real_30_questions():
+    questions = json.loads(
+        (ROOT / "eval" / "test_questions.json").read_text(encoding="utf-8")
+    )
+    entries = [{
+        "question_index": index,
+        "question": question["question"],
+        "lang": question["lang"],
+        "expected_law": question["expected_law"],
+        "expected_article": question["expected_article"],
+        "expected_answer": question["expected_answer"],
+        "key_points": question["key_points"],
+        "out_of_scope": question["expected_law"].startswith("__"),
+        "answer": "fake answer",
+        "expected_retrieved": {"found": 0, "expected": 0, "measured": False},
+        "expected_cited": {"found": None, "expected": 0, "measured": False},
+    } for index, question in enumerate(questions)]
+
+    rows = run_week5_traced.judging_rows(entries)
+
+    assert len(rows) == 30
+    assert [row["question_index"] for row in rows] == list(range(1, 31))
+    assert all(tuple(row) == run_week5_traced.JUDGING_COLUMNS for row in rows)
+    assert rows[0]["key_points"] == " | ".join(questions[0]["key_points"])
+    assert rows[26]["expected_law"] == "__HORS_CONTEXTE__"
+    assert rows[26]["expected_retrieved"] == "—"
