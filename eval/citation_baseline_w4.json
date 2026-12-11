@@ -1,0 +1,2624 @@
+{
+  "summary": {
+    "answers": 52,
+    "with_citation": 39,
+    "valid": 144,
+    "outside": 16,
+    "unresolved": 134,
+    "valid_by_origin": {
+      "passage": 131,
+      "graph": 13,
+      "rule": 0
+    },
+    "rag": {
+      "answers": 26,
+      "with_citation": 19,
+      "valid": 61,
+      "outside": 5
+    },
+    "graphrag": {
+      "answers": 26,
+      "with_citation": 20,
+      "valid": 83,
+      "outside": 11
+    }
+  },
+  "answers": [
+    {
+      "question_index": 0,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "97-03",
+          "article": "2",
+          "text": "loi 97-03, article 2",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "22",
+          "text": "loi 90-11, article 22",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 0,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "97-03",
+          "article": "2",
+          "text": "Ordonnance n° 97-03, article 2",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "97-03",
+          "article": "2",
+          "text": "ordonnance 97-03, article 2",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "22",
+          "text": "article 22 de la loi n° 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "22",
+          "text": "article 22",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 1,
+      "has_citation": true
+    },
+    {
+      "question_index": 1,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "31",
+          "text": "loi 90-11, article 31",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "31",
+          "text": "loi 90-11, article 31",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "32",
+          "text": "loi 90-11, article 32",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 1,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "5",
+          "text": "ordonnance 96-21 art. 5",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "5",
+          "text": "ordonnance 96-21 art. 5",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "31",
+          "text": "article 31, loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "31",
+          "text": "article 31, loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "32",
+          "text": "article 32, loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "31",
+          "text": "Article 31, loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "32",
+          "text": "Article 32, loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "31",
+          "text": "article 31",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "32",
+          "text": "article 32",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 7,
+      "outside": 0,
+      "unresolved": 2,
+      "has_citation": true
+    },
+    {
+      "question_index": 2,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "4",
+          "text": "loi 88-07, article 4",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "10",
+          "text": "loi 88-07, article 10",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "8",
+          "text": "loi 88-07, article 8",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 2,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "4",
+          "text": "article 4",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "article 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "10",
+          "text": "article 10",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "4",
+          "text": "art. 4",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "4",
+          "text": "art. 4",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "art. 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "art. 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "10",
+          "text": "art. 10",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 8,
+      "has_citation": false
+    },
+    {
+      "question_index": 3,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "31",
+          "text": "loi 88-07, art. 31",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "138",
+          "text": "loi 90-11, art. 138",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-03",
+          "article": "1",
+          "text": "loi 90-03, art. 1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "138",
+          "text": "art. 138 de la loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "88-07",
+          "article": "31",
+          "text": "art. 31 de la loi 88-07",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "88-07",
+          "article": "31",
+          "text": "art. 31 de la loi 88-07",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 6,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 3,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-03",
+          "article": "1",
+          "text": "Loi 90-03, art. 1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "138",
+          "text": "Loi 90-11, art. 138",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "31",
+          "text": "Loi 88-07, art. 31",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-03",
+          "article": "1",
+          "text": "loi 90-03, art. 1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "138",
+          "text": "art. 138 loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "88-07",
+          "article": "31",
+          "text": "art. 31 loi 88-07",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 6,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 4,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29, art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73-1",
+          "text": "loi 90-11, art. 73-1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29, art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29, art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29, art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73-5",
+          "text": "loi 90-11, art. 73-5",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 6,
+      "outside": 0,
+      "unresolved": 4,
+      "has_citation": true
+    },
+    {
+      "question_index": 4,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73-1",
+          "text": "loi n° 90-11, art. 73-1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29 art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi n° 91-29, art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73-5",
+          "text": "loi n° 90-11, art. 73-5",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29 art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73-1",
+          "text": "loi n° 90-11, art. 73-1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi n° 91-29, art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 7,
+      "outside": 0,
+      "unresolved": 5,
+      "has_citation": true
+    },
+    {
+      "question_index": 5,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_then_law",
+          "law": "90-04",
+          "article": "2",
+          "text": "article 2 de la loi 90-04",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "91-29",
+          "article": "73-2",
+          "text": "article 73-2 de la loi 91-29",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-04",
+          "article": "2",
+          "text": "article 2 loi 90-04",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "91-29",
+          "article": "73-2",
+          "text": "article 73-2 loi 91-29",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "73-3",
+          "text": "article 73-3 loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-04",
+          "article": "2",
+          "text": "art. 2 loi 90-04",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "91-29",
+          "article": "73-2",
+          "text": "art. 73-2 loi 91-29",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "73-3",
+          "text": "art. 73-3 loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "art. 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "art. 73",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 5,
+      "outside": 3,
+      "unresolved": 3,
+      "has_citation": true
+    },
+    {
+      "question_index": 5,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "loi 91-29 art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "73-2",
+          "text": "article 73-2** de la **loi 90-11",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "91-29",
+          "article": "3",
+          "text": "article 3** de la **loi 91-29",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-04",
+          "article": "2",
+          "text": "article 2** de la **loi 90-04",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "73-3",
+          "text": "article 73-3** de la **loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "73-2",
+          "text": "article 73-2 (loi 90-11",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-04",
+          "article": "2",
+          "text": "article 2 de la loi 90-04",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "73-3",
+          "text": "article 73-3, loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "article 73",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 6,
+      "outside": 2,
+      "unresolved": 1,
+      "has_citation": true
+    },
+    {
+      "question_index": 6,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "Article 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "11",
+          "text": "Article 11",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 2,
+      "has_citation": false
+    },
+    {
+      "question_index": 6,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "8",
+          "text": "Loi 90-11, article 8",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "11",
+          "text": "Loi 90-11, article 11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "9",
+          "text": "Loi 90-11, article 9",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 7,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "12",
+          "text": "loi 90-11, article 12",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 3,
+          "text": "【Passage 3】",
+          "law": "90-11",
+          "article": "12",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 1,
+          "text": "【Passage 1】",
+          "law": "90-11",
+          "article": "12 bis",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "article 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "article 12",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 2,
+      "has_citation": true
+    },
+    {
+      "question_index": 7,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "12",
+          "text": "loi 90-11, article 12",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "2",
+          "text": "ordonnance 96-21 art. 2",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "12",
+          "text": "loi 90-11, art. 12",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "2",
+          "text": "ordonnance 96-21 art. 2",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "12 bis",
+          "text": "Article 12 bis (loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "art. 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "art. 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "art. 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "art. 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "art. 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "article 12",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "12",
+          "text": "art. 12",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 5,
+      "outside": 0,
+      "unresolved": 7,
+      "has_citation": true
+    },
+    {
+      "question_index": 8,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "39",
+          "text": "loi 90-11, article 39",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "41",
+          "text": "loi 90-11, article 41",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "44",
+          "text": "loi 90-11, article 44",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 8,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "7",
+          "text": "ordonnance 96-21 art. 7",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "96-21",
+          "article": "44",
+          "text": "article 44, qui a été **modifié** par l’ordonnance 96-21",
+          "status": "outside"
+        },
+        {
+          "style": "passage_number",
+          "passage": 2,
+          "text": "【Passage 2】",
+          "law": "90-11",
+          "article": "39",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 3,
+          "text": "【Passage 3】",
+          "law": "90-11",
+          "article": "41",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 1,
+          "text": "【Passage 1】",
+          "law": "90-11",
+          "article": "44",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "39",
+          "text": "article 39",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "41",
+          "text": "article 41",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 3,
+      "outside": 2,
+      "unresolved": 2,
+      "has_citation": true
+    },
+    {
+      "question_index": 9,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "63",
+          "text": "Article 63 de la loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "78",
+          "text": "Article 78",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "74",
+          "text": "Article 74",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "63",
+          "text": "art. 63",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "78",
+          "text": "art. 78",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "74",
+          "text": "art. 74",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 1,
+      "outside": 0,
+      "unresolved": 5,
+      "has_citation": true
+    },
+    {
+      "question_index": 9,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "63",
+          "text": "Article 63",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "74",
+          "text": "Article 74",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "78",
+          "text": "Article 78",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "63",
+          "text": "art. 63",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "78",
+          "text": "art. 78",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "74",
+          "text": "art. 74",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "74",
+          "text": "art. 74",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 7,
+      "has_citation": false
+    },
+    {
+      "question_index": 10,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "31",
+          "text": "art. 31, loi 90-02",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "32",
+          "text": "art. 32, loi 90-02",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "33",
+          "text": "art. 33, loi 90-02",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "32",
+          "text": "art. 32",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 2,
+      "outside": 1,
+      "unresolved": 1,
+      "has_citation": true
+    },
+    {
+      "question_index": 10,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "31",
+          "text": "art. 31 loi 90-02",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "32",
+          "text": "art. 32 loi 90-02",
+          "status": "outside"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "33",
+          "text": "art. 33 loi 90-02",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-02",
+          "article": "35",
+          "text": "art. 35 loi 90-02",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 3,
+      "outside": 1,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 11,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-02",
+          "article": "41",
+          "text": "Loi 90-02, art. 41",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-02",
+          "article": "37",
+          "text": "Loi 90-02, art. 37",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 11,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "37",
+          "text": "Article 37",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "41",
+          "text": "Article 41",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "43",
+          "text": "Article 43",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 3,
+      "has_citation": false
+    },
+    {
+      "question_index": 12,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "14",
+          "text": "loi n° 88-07, art. 14",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "14",
+          "text": "loi n° 88-07, art. 14",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "16",
+          "text": "loi n° 88-07, art. 16",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "16",
+          "text": "loi n° 88-07, art. 16",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "16",
+          "text": "loi n° 88-07, art. 16",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-03",
+          "article": "9",
+          "text": "loi n° 90-03, art. 9",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "14",
+          "text": "loi n° 88-07, art. 14",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "16",
+          "text": "loi n° 88-07, art. 16",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-03",
+          "article": "9",
+          "text": "loi n° 90-03, art. 9",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 9,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 12,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "14",
+          "text": "Loi n° 88-07, art. 14",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "88-07",
+          "article": "16",
+          "text": "Loi n° 88-07, art. 16",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-03",
+          "article": "9",
+          "text": "Loi n° 90-03, art. 9",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "88-07",
+          "article": "14",
+          "text": "art. 14 loi 88-07",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "88-07",
+          "article": "16",
+          "text": "art. 16 loi 88-07",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-03",
+          "article": "9",
+          "text": "art. 9 loi 90-03",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 6,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 13,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "66",
+          "text": "loi 90-11, article 66",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "66",
+          "text": "article 66 de la loi 90-11",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 13,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "66",
+          "text": "loi 90-11, article 66",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "66",
+          "text": "article 66",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 1,
+      "outside": 0,
+      "unresolved": 1,
+      "has_citation": true
+    },
+    {
+      "question_index": 14,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "17",
+          "text": "loi n° 96-21, article 17",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "114",
+          "text": "article 114 de la loi n° 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 1,
+          "text": "【Passage 1】",
+          "law": "90-11",
+          "article": "114",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 2,
+          "text": "【Passage 2】",
+          "law": "96-21",
+          "article": "17",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 3,
+          "text": "【Passage 3】",
+          "law": "90-11",
+          "article": "134",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 5,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 14,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "17",
+          "text": "ordonnance 96-21 art. 17",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "114",
+          "text": "loi 90-11 art. 114",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "17",
+          "text": "ordonnance 96-21 art. 17",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "19",
+          "text": "ordonnance 96-21 art. 19",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "114",
+          "text": "loi 90-11 art. 114",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "17",
+          "text": "ordonnance 96-21 art. 17",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "134",
+          "text": "loi 90-11 art. 134",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "96-21",
+          "article": "19",
+          "text": "ordonnance 96-21 art. 19",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "114",
+          "text": "article 114 de la loi n° 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_then_law",
+          "law": "90-11",
+          "article": "134",
+          "text": "article 134 de la loi n° 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "114",
+          "text": "art. 114",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 10,
+      "outside": 0,
+      "unresolved": 1,
+      "has_citation": true
+    },
+    {
+      "question_index": 15,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "22-15",
+          "article": "1",
+          "text": "loi 22-15, art. 1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "22-15",
+          "article": "2",
+          "text": "loi 22-15, art. 2",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "22-15",
+          "article": "8",
+          "text": "loi 22-15, art. 8",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 15,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "22-15",
+          "article": "1",
+          "text": "loi 22-15, art. 1",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "22-15",
+          "article": "2",
+          "text": "loi 22-15, art. 2",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "22-15",
+          "article": "8",
+          "text": "loi 22-15, art. 8",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "1",
+          "text": "Article 1",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "Article 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "Article 8",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 3,
+      "has_citation": true
+    },
+    {
+      "question_index": 16,
+      "system": "rag",
+      "citations": [],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": false
+    },
+    {
+      "question_index": 16,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "157",
+          "text": "loi 90-11, art. 157",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "7",
+          "text": "loi 90-11, art. 7",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "157",
+          "text": "المادة 157",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "7",
+          "text": "المادة 7",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 2,
+      "has_citation": true
+    },
+    {
+      "question_index": 17,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "ar_article_then_law",
+          "law": "90-11",
+          "article": "73",
+          "text": "المادة 73 من القانون رقم 90-11",
+          "status": "outside"
+        },
+        {
+          "style": "article_without_law",
+          "article": "3",
+          "text": "المادة 3",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "1",
+          "text": "المادة 1",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "3",
+          "text": "المادة 3",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 1,
+      "unresolved": 4,
+      "has_citation": true
+    },
+    {
+      "question_index": 17,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "2",
+          "text": "Loi 91-29 art. 2",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73",
+          "text": "loi 90-11 art. 73",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "law_then_article",
+          "law": "91-29",
+          "article": "3",
+          "text": "Loi 91-29 art. 3",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "73-1",
+          "text": "loi 90-11 art. 73-1",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "91-29",
+          "article": "2",
+          "text": "المادة 2 من القانون 91-29",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "91-29",
+          "article": "3",
+          "text": "المادة 3 من القانون 91-29",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "90-11",
+          "article": "73",
+          "text": "المادة 73 من القانون رقم 90-11",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "3",
+          "text": "المادة 3",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 7,
+      "outside": 0,
+      "unresolved": 4,
+      "has_citation": true
+    },
+    {
+      "question_index": 18,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "8",
+          "text": "المادة 8 من الأمر رقم 97-03",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 2,
+          "text": "【Passage 2】",
+          "law": "97-03",
+          "article": "8",
+          "status": "valid",
+          "origin": "passage"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": true
+    },
+    {
+      "question_index": 18,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "97-03",
+          "article": "8",
+          "text": "Loi 97-03 art. 8",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "22",
+          "text": "loi 90-11 art. 22",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "8",
+          "text": "المادة 8 من الأمر 97-03",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "2",
+          "text": "المادة 2 من الأمر 97-03",
+          "status": "outside"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "4",
+          "text": "المادة 4 من الأمر 97-03",
+          "status": "outside"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "5",
+          "text": "المادة 5 من الأمر 97-03",
+          "status": "outside"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "6",
+          "text": "المادة 6 من الأمر 97-03",
+          "status": "outside"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "7",
+          "text": "المادة 7 من الأمر 97-03",
+          "status": "outside"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "97-03",
+          "article": "8",
+          "text": "المادة 8 من الأمر 97-03",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "المادة 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "22",
+          "text": "المادة 22",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "23",
+          "text": "المادة 23",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "24",
+          "text": "المادة 24",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "24",
+          "text": "المادة 24",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "25",
+          "text": "المادة 25",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "26",
+          "text": "المادة 26",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "26",
+          "text": "المادة 26",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "المادة 8",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 4,
+      "outside": 5,
+      "unresolved": 9,
+      "has_citation": true
+    },
+    {
+      "question_index": 19,
+      "system": "rag",
+      "citations": [],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": false
+    },
+    {
+      "question_index": 19,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "56",
+          "text": "المادة 56",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "64",
+          "text": "المادة 64",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "3",
+          "text": "المادة 3",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "64",
+          "text": "المادة 64",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "64",
+          "text": "المادة 64",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "3",
+          "text": "المادة 3",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "64",
+          "text": "المادة 64",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "64",
+          "text": "المادة 64",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 22,
+      "has_citation": false
+    },
+    {
+      "question_index": 20,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "72",
+          "text": "المادة 72",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 3,
+      "has_citation": false
+    },
+    {
+      "question_index": 20,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "ar_article_then_law",
+          "law": "91-29",
+          "article": "73-4",
+          "text": "المادة 73-4 من القانون 91-29",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "90-11",
+          "article": "72",
+          "text": "المادة 72 من القانون 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "91-29",
+          "article": "73-5",
+          "text": "المادة 73-5 من القانون 91-29",
+          "status": "outside"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "73",
+          "text": "المادة 73",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "72",
+          "text": "المادة 72",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 2,
+      "outside": 1,
+      "unresolved": 3,
+      "has_citation": true
+    },
+    {
+      "question_index": 21,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "120",
+          "text": "المادة 120",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "120",
+          "text": "المادة 120",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 2,
+      "has_citation": false
+    },
+    {
+      "question_index": 21,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "ar_article_then_law",
+          "law": "90-11",
+          "article": "120",
+          "text": "المادة 120 من القانون رقم 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "90-11",
+          "article": "5",
+          "text": "المادة 5 من القانون رقم 90-11",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "120",
+          "text": "المادة 120",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "120",
+          "text": "المادة 120",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "120",
+          "text": "المادة 120",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "120",
+          "text": "المادة 120",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "5",
+          "text": "المادة 5",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 5,
+      "has_citation": true
+    },
+    {
+      "question_index": 22,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "law_then_article",
+          "law": "90-11",
+          "article": "6",
+          "text": "loi 90-11, article 6",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 1,
+      "outside": 0,
+      "unresolved": 1,
+      "has_citation": true
+    },
+    {
+      "question_index": 22,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 2,
+      "has_citation": false
+    },
+    {
+      "question_index": 23,
+      "system": "rag",
+      "citations": [],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": false
+    },
+    {
+      "question_index": 23,
+      "system": "graphrag",
+      "citations": [],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 0,
+      "has_citation": false
+    },
+    {
+      "question_index": 24,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "passage_number",
+          "passage": 3,
+          "text": "【Passage 3】",
+          "law": "22-15",
+          "article": "2",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 1,
+          "text": "【Passage 1】",
+          "law": "22-15",
+          "article": "8",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "passage_number",
+          "passage": 2,
+          "text": "【Passage 2】",
+          "law": "22-15",
+          "article": "5",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "المادة 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "5",
+          "text": "المادة 5",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 3,
+      "outside": 0,
+      "unresolved": 3,
+      "has_citation": true
+    },
+    {
+      "question_index": 24,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "ar_article_then_law",
+          "law": "22-15",
+          "article": "5",
+          "text": "المادة 5 من القانون 22-15",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "article_without_law",
+          "article": "2",
+          "text": "المادة 2",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "5",
+          "text": "المادة 5",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "8",
+          "text": "المادة 8",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "31",
+          "text": "المادة 31",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 1,
+      "outside": 0,
+      "unresolved": 4,
+      "has_citation": true
+    },
+    {
+      "question_index": 25,
+      "system": "rag",
+      "citations": [
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "1",
+          "text": "المادة 1",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 0,
+      "outside": 0,
+      "unresolved": 4,
+      "has_citation": false
+    },
+    {
+      "question_index": 25,
+      "system": "graphrag",
+      "citations": [
+        {
+          "style": "ar_article_then_law",
+          "law": "91-27",
+          "article": "6",
+          "text": "المادة 6 من القانون 91-27",
+          "status": "valid",
+          "origin": "passage"
+        },
+        {
+          "style": "ar_article_then_law",
+          "law": "90-02",
+          "article": "26",
+          "text": "المادة 26 من القانون 90-02",
+          "status": "valid",
+          "origin": "graph"
+        },
+        {
+          "style": "article_without_law",
+          "article": "1",
+          "text": "المادة 1",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "1",
+          "text": "المادة 1",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "art. 6",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "26",
+          "text": "art. 26",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "1",
+          "text": "المادة 1",
+          "status": "unresolved"
+        },
+        {
+          "style": "article_without_law",
+          "article": "6",
+          "text": "المادة 6",
+          "status": "unresolved"
+        }
+      ],
+      "valid": 2,
+      "outside": 0,
+      "unresolved": 8,
+      "has_citation": true
+    }
+  ]
+}
