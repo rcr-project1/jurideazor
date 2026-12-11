@@ -249,11 +249,20 @@ def _choose_markers(candidates):
     return chosen, in_order
 
 
+def is_refusal(answer) -> bool:
+    """The out-of-scope refusal word, also when Markdown removed its underscores.
+
+    "__HORS_CONTEXTE__" is bold in Markdown, so a model can write "HORS_CONTEXTE".
+    """
+    text = (answer or "").strip().strip("\"'`*«» _").strip()
+    return text.upper() == OUT_OF_SCOPE_SENTINEL.strip("_")
+
+
 def parse_answer_sections(answer: str) -> dict:
     """Read the four sections of an answer; report what is missing, never raise."""
     text = (answer or "").strip()
 
-    if text.strip("\"'`*«» ").strip() == OUT_OF_SCOPE_SENTINEL:
+    if is_refusal(text):
         return {"out_of_scope": True, "complete": False, "missing": []}
 
     chosen, in_order = _choose_markers(_marker_candidates(text))

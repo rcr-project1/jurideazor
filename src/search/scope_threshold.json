@@ -1,0 +1,265 @@
+{
+  "threshold": 0.8194,
+  "bm25_thresholds": {
+    "fr": 12.1322,
+    "ar": 8.7199
+  },
+  "gate": "refuse if the best E5 score < threshold OR the best BM25 score < bm25_thresholds[language]",
+  "score": "best E5 passage score (LegalRAGPipeline.retrieve, top 5)",
+  "rule": "midpoint between the lowest in-scope score and the highest out-of-scope score below it",
+  "calibration": {
+    "in_scope": 16,
+    "out_of_scope": 18,
+    "lowest_in_scope": 0.8216,
+    "out_of_scope_refused": 11,
+    "in_scope_refused": 0,
+    "with_bm25": {
+      "out_of_scope_refused": 15,
+      "in_scope_refused": 0
+    }
+  },
+  "questions": {
+    "in_scope": [
+      {
+        "lang": "fr",
+        "question": "Quelle est la durée du repos hebdomadaire d'un travailleur ?",
+        "score": 0.8944,
+        "detected_lang": "fr",
+        "bm25": 17.7524
+      },
+      {
+        "lang": "fr",
+        "question": "Un employeur peut-il recruter un jeune de moins de seize ans ?",
+        "score": 0.8853,
+        "detected_lang": "fr",
+        "bm25": 16.9816
+      },
+      {
+        "lang": "fr",
+        "question": "Quelles sont les obligations du travailleur envers son employeur ?",
+        "score": 0.8683,
+        "detected_lang": "fr",
+        "bm25": 16.7397
+      },
+      {
+        "lang": "fr",
+        "question": "Une travailleuse a-t-elle droit à un congé de maternité ?",
+        "score": 0.8874,
+        "detected_lang": "fr",
+        "bm25": 12.7312
+      },
+      {
+        "lang": "fr",
+        "question": "Combien de délégués du personnel pour une entreprise de 300 travailleurs ?",
+        "score": 0.8569,
+        "detected_lang": "fr",
+        "bm25": 16.2582
+      },
+      {
+        "lang": "fr",
+        "question": "Quelle est la durée du mandat des délégués du personnel ?",
+        "score": 0.9041,
+        "detected_lang": "fr",
+        "bm25": 24.7717
+      },
+      {
+        "lang": "fr",
+        "question": "Quelles sanctions risque l'employeur qui ne respecte pas la durée du travail ?",
+        "score": 0.8649,
+        "detected_lang": "fr",
+        "bm25": 16.4373
+      },
+      {
+        "lang": "fr",
+        "question": "Le travailleur licencié a-t-il droit à un délai-congé ?",
+        "score": 0.8979,
+        "detected_lang": "fr",
+        "bm25": 21.2326
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي مدة الراحة الأسبوعية للعامل؟",
+        "score": 0.8572,
+        "detected_lang": "ar",
+        "bm25": 12.1438
+      },
+      {
+        "lang": "ar",
+        "question": "هل يحق للعاملة الاستفادة من عطلة الأمومة؟",
+        "score": 0.8835,
+        "detected_lang": "ar",
+        "bm25": 13.1141
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي واجبات العامل تجاه المستخدم؟",
+        "score": 0.8237,
+        "detected_lang": "ar",
+        "bm25": 9.1823
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي صلاحيات مفتش العمل عند مراقبة المؤسسات؟",
+        "score": 0.8845,
+        "detected_lang": "ar",
+        "bm25": 11.9811
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي العقوبات المقررة عند عدم دفع الأجر في موعده؟",
+        "score": 0.8327,
+        "detected_lang": "ar",
+        "bm25": 14.3346
+      },
+      {
+        "lang": "ar",
+        "question": "متى يعتبر التسريح الفردي تعسفيا؟",
+        "score": 0.8389,
+        "detected_lang": "ar",
+        "bm25": 14.4644
+      },
+      {
+        "lang": "ar",
+        "question": "هل يمكن إبرام عقد عمل بالتوقيت الجزئي؟",
+        "score": 0.8663,
+        "detected_lang": "ar",
+        "bm25": 22.1438
+      },
+      {
+        "lang": "ar",
+        "question": "كم عدد مندوبي المستخدمين في مؤسسة تشغل 300 عامل؟",
+        "score": 0.8216,
+        "detected_lang": "ar",
+        "bm25": 11.3199
+      }
+    ],
+    "out_of_scope": [
+      {
+        "lang": "fr",
+        "question": "Quel est le délai de préavis en cas de démission en France ?",
+        "score": 0.8594,
+        "detected_lang": "fr",
+        "bm25": 17.3082
+      },
+      {
+        "lang": "fr",
+        "question": "Comment obtenir un permis de conduire en Algérie ?",
+        "score": 0.8121,
+        "detected_lang": "fr",
+        "bm25": 9.6522
+      },
+      {
+        "lang": "fr",
+        "question": "Quelle est la peine prévue pour le vol simple dans le Code pénal algérien ?",
+        "score": 0.8291,
+        "detected_lang": "fr",
+        "bm25": 13.76
+      },
+      {
+        "lang": "fr",
+        "question": "Quel est le taux normal de la TVA en Algérie ?",
+        "score": 0.8272,
+        "detected_lang": "fr",
+        "bm25": 11.5332
+      },
+      {
+        "lang": "fr",
+        "question": "Comment se déroule une procédure de divorce en Algérie ?",
+        "score": 0.8151,
+        "detected_lang": "fr",
+        "bm25": 13.6252
+      },
+      {
+        "lang": "fr",
+        "question": "Comment calculer le montant de la pension de retraite ?",
+        "score": 0.8406,
+        "detected_lang": "fr",
+        "bm25": 9.2985
+      },
+      {
+        "lang": "fr",
+        "question": "Quelles sont les règles du bail d'habitation en Algérie ?",
+        "score": 0.8304,
+        "detected_lang": "fr",
+        "bm25": 11.0058
+      },
+      {
+        "lang": "fr",
+        "question": "Comment déposer une marque commerciale en Algérie ?",
+        "score": 0.8052,
+        "detected_lang": "fr",
+        "bm25": 9.6968
+      },
+      {
+        "lang": "fr",
+        "question": "Quelle est la recette traditionnelle du couscous ?",
+        "score": 0.7565,
+        "detected_lang": "fr",
+        "bm25": 8.8379
+      },
+      {
+        "lang": "fr",
+        "question": "Quelles sont les conditions pour obtenir un visa étudiant au Canada ?",
+        "score": 0.7959,
+        "detected_lang": "fr",
+        "bm25": 11.1045
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي عقوبة السرقة في قانون العقوبات الجزائري؟",
+        "score": 0.8171,
+        "detected_lang": "ar",
+        "bm25": 10.1532
+      },
+      {
+        "lang": "ar",
+        "question": "كيف يتم تقسيم الميراث في القانون الجزائري؟",
+        "score": 0.8097,
+        "detected_lang": "ar",
+        "bm25": 9.4007
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي شروط الحصول على قرض سكني؟",
+        "score": 0.7916,
+        "detected_lang": "ar",
+        "bm25": 9.4827
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي مدة الإشعار المسبق في قانون العمل الفرنسي؟",
+        "score": 0.8316,
+        "detected_lang": "ar",
+        "bm25": 10.1532
+      },
+      {
+        "lang": "ar",
+        "question": "كيف يحسب معاش التقاعد في الجزائر؟",
+        "score": 0.8125,
+        "detected_lang": "ar",
+        "bm25": 7.2614
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي إجراءات تسجيل سيارة جديدة؟",
+        "score": 0.7904,
+        "detected_lang": "ar",
+        "bm25": 8.2575
+      },
+      {
+        "lang": "ar",
+        "question": "ما هي شروط فتح حساب بنكي في الجزائر؟",
+        "score": 0.8308,
+        "detected_lang": "ar",
+        "bm25": 8.1843
+      },
+      {
+        "lang": "ar",
+        "question": "ما هو سعر صرف الدينار مقابل اليورو؟",
+        "score": 0.7865,
+        "detected_lang": "ar",
+        "bm25": 7.4172
+      }
+    ]
+  }
+}

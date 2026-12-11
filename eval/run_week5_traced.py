@@ -50,10 +50,21 @@ JUDGING_COLUMNS = (
 
 
 def is_complete(entry: dict) -> bool:
-    """A complete trace has no empty part; a failed question is never complete."""
+    """A complete trace records every step it needed; a failed question is never complete.
+
+    Two empty parts are results, not missing data:
+    - the graph step ran ("ok") and found 0 relation: the articles are not linked to another text;
+    - the scope gate refused the question before the LLM: the trace stops there on purpose.
+    """
     if entry.get("error"):
         return False
-    missing = set((entry.get("trace") or {}).get("missing_parts") or [])
+    trace = entry.get("trace") or {}
+    steps = {s.get("name"): s.get("status") for s in trace.get("steps") or []}
+    if steps.get("scope") == "refused":
+        return "search" in steps
+    missing = set(trace.get("missing_parts") or [])
+    if steps.get("graph") == "ok":
+        missing.discard("relations")
     if entry.get("out_of_scope"):
         missing -= set(RETRIEVAL_PARTS)
     return not missing
@@ -204,21 +215,26 @@ def summarize(entries: list[dict], generate: bool) -> dict:
             for origin in ("passage", "graph", "rule")
         }
 
-    refusals = sum(1 for e in out_of_scope
-                   if (e.get("answer") or "").strip() == OUT_OF_SCOPE_SENTINEL)
+    refusals = sum(1 for e in out_of_scope if answer_format.is_refusal(e.get("answer")))
     summary["out_of_scope_refusals"] = {"count": refusals,
                                         "denominator": len(out_of_scope),
                                         "measured": generate}
 
     # A wrongly refused in-scope question is a failure: keep it in the
     # denominator instead of letting it shrink and flatter the format metrics.
-    wrong_refusals = sum(
-        1 for e in in_scope
-        if (e.get("answer") or "").strip() == OUT_OF_SCOPE_SENTINEL
-    )
+    wrong_refusals = sum(1 for e in in_scope if answer_format.is_refusal(e.get("answer")))
     summary["in_scope_wrong_refusals"] = {"count": wrong_refusals,
                                           "denominator": len(in_scope),
                                           "measured": generate}
+
+    # Refusals decided by the scope gate, before any LLM call (measured even without LLM).
+    def gated(entry):
+        steps = (entry.get("trace") or {}).get("steps") or []
+        return any(s.get("name") == "scope" and s.get("status") == "refused" for s in steps)
+    summary["out_of_scope_refused_before_llm"] = {
+        "count": sum(gated(e) for e in out_of_scope), "denominator": len(out_of_scope)}
+    summary["in_scope_refused_before_llm"] = {
+        "count": sum(gated(e) for e in in_scope), "denominator": len(in_scope)}
 
     # Week 6: the imposed (a)-(d) format, on every in-scope question
     # (26 of the 30 test questions in the normal case).
@@ -417,6 +433,8 @@ def markdown_table(summary: dict, run_meta: dict) -> str:
         ("Article attendu cité", "expected_article_cited"),
         ("Refus hors périmètre", "out_of_scope_refusals"),
         ("Refus à tort (dans le périmètre)", "in_scope_wrong_refusals"),
+        ("Refus avant le LLM (hors périmètre)", "out_of_scope_refused_before_llm"),
+        ("Refus avant le LLM (dans le périmètre, à tort)", "in_scope_refused_before_llm"),
         ("Traces complètes", "complete_traces"),
         ("Réponses coupées", "answers_cut_off"),
     )

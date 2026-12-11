@@ -644,3 +644,28 @@ def test_judging_rows_cover_the_real_30_questions():
     assert rows[0]["key_points"] == " | ".join(questions[0]["key_points"])
     assert rows[26]["expected_law"] == "__HORS_CONTEXTE__"
     assert rows[26]["expected_retrieved"] == "—"
+
+
+def _entry(steps, missing, error=None, out_of_scope=False):
+    return {"error": error, "out_of_scope": out_of_scope,
+            "trace": {"steps": [{"name": n, "status": st} for n, st in steps], "missing_parts": missing}}
+
+
+def test_graph_with_zero_relation_is_a_complete_trace():
+    entry = _entry([("search", "ok"), ("graph", "ok"), ("llm", "ok")], ["relations"])
+    assert run_week5_traced.is_complete(entry)
+
+
+def test_missing_relations_without_a_graph_step_is_incomplete():
+    entry = _entry([("search", "ok"), ("graph", "unavailable"), ("llm", "ok")], ["relations"])
+    assert not run_week5_traced.is_complete(entry)
+
+
+def test_refused_before_llm_is_a_complete_trace():
+    entry = _entry([("search", "ok"), ("scope", "refused")], ["relations", "model", "checker"], out_of_scope=True)
+    assert run_week5_traced.is_complete(entry)
+
+
+def test_failed_question_is_never_complete_even_with_zero_relation():
+    entry = _entry([("search", "ok"), ("graph", "ok")], ["relations"], error="HTTP 413")
+    assert not run_week5_traced.is_complete(entry)

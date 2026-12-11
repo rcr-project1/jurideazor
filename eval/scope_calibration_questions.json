@@ -1,0 +1,143 @@
+{
+  "purpose": "Calibration of the out-of-scope threshold on the best E5 score. These questions are NOT in eval/test_questions.json and are never used to measure the system.",
+  "in_scope": [
+    {
+      "lang": "fr",
+      "question": "Quelle est la durée du repos hebdomadaire d'un travailleur ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Un employeur peut-il recruter un jeune de moins de seize ans ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelles sont les obligations du travailleur envers son employeur ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Une travailleuse a-t-elle droit à un congé de maternité ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Combien de délégués du personnel pour une entreprise de 300 travailleurs ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelle est la durée du mandat des délégués du personnel ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelles sanctions risque l'employeur qui ne respecte pas la durée du travail ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Le travailleur licencié a-t-il droit à un délai-congé ?"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي مدة الراحة الأسبوعية للعامل؟"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يحق للعاملة الاستفادة من عطلة الأمومة؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي واجبات العامل تجاه المستخدم؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي صلاحيات مفتش العمل عند مراقبة المؤسسات؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي العقوبات المقررة عند عدم دفع الأجر في موعده؟"
+    },
+    {
+      "lang": "ar",
+      "question": "متى يعتبر التسريح الفردي تعسفيا؟"
+    },
+    {
+      "lang": "ar",
+      "question": "هل يمكن إبرام عقد عمل بالتوقيت الجزئي؟"
+    },
+    {
+      "lang": "ar",
+      "question": "كم عدد مندوبي المستخدمين في مؤسسة تشغل 300 عامل؟"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "lang": "fr",
+      "question": "Quel est le délai de préavis en cas de démission en France ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Comment obtenir un permis de conduire en Algérie ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelle est la peine prévue pour le vol simple dans le Code pénal algérien ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quel est le taux normal de la TVA en Algérie ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Comment se déroule une procédure de divorce en Algérie ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Comment calculer le montant de la pension de retraite ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelles sont les règles du bail d'habitation en Algérie ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Comment déposer une marque commerciale en Algérie ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelle est la recette traditionnelle du couscous ?"
+    },
+    {
+      "lang": "fr",
+      "question": "Quelles sont les conditions pour obtenir un visa étudiant au Canada ?"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي عقوبة السرقة في قانون العقوبات الجزائري؟"
+    },
+    {
+      "lang": "ar",
+      "question": "كيف يتم تقسيم الميراث في القانون الجزائري؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي شروط الحصول على قرض سكني؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي مدة الإشعار المسبق في قانون العمل الفرنسي؟"
+    },
+    {
+      "lang": "ar",
+      "question": "كيف يحسب معاش التقاعد في الجزائر؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي إجراءات تسجيل سيارة جديدة؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هي شروط فتح حساب بنكي في الجزائر؟"
+    },
+    {
+      "lang": "ar",
+      "question": "ما هو سعر صرف الدينار مقابل اليورو؟"
+    }
+  ]
+}

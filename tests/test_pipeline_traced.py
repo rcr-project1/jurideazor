@@ -65,7 +65,7 @@ def test_steps_are_recorded_in_pipeline_order(overtime_result):
     assert [s["step"] for s in steps] == list(range(1, len(steps) + 1))
     # "citations" belongs to step 1 (one reference per retrieved passage).
     main_steps = [s["name"] for s in steps if s["name"] != "citations"]
-    assert main_steps == ["search", "graph", "rules", "prompt", "llm", "checker", "act"]
+    assert main_steps == ["search", "scope", "graph", "rules", "prompt", "llm", "checker", "act"]
 
 
 def test_documents_are_the_retrieved_passages_with_a_citation(overtime_result):
