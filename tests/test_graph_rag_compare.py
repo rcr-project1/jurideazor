@@ -9,11 +9,11 @@ import pytest
 
 from src.search import graph_rag_compare as graph
 
-
+#تتأكد أن الاختيار الافتراضي يحتوي على 30 سؤالاً،
 def test_default_selection_contains_all_30_zero_based_indices():
     assert graph.SELECTED == list(range(30))
 
-
+#تجرب تشغيل البرنامج على سؤالين فقط: 0 و29، باستعمال dry_run=True
 def test_custom_question_selection_is_supported():
     results = graph.run_comparison([0, 29], dry_run=True)
 
@@ -27,7 +27,7 @@ def test_custom_question_selection_is_supported():
     assert all(result["graphrag_status"] == "dry_run" for result in results)
     assert all(result["status"] == "dry_run" for result in results)
 
-
+#تتأكد أن الأسئلة ونتائج البحث متطابقة
 def test_alignment_rejects_question_result_mismatch():
     questions = graph.load_questions()
     search_results = graph.load_search_results()
@@ -40,7 +40,7 @@ def test_alignment_rejects_question_result_mismatch():
     with pytest.raises(ValueError, match="Désalignement à l'index 0"):
         graph.validate_alignment(questions, mismatch)
 
-
+#تتأكد أن البرنامج يميز بين رقم المادة ورقم القانون
 def test_article_and_law_extraction_keeps_identifiers_distinct():
     text = "Article 73-4 de la loi 90-11"
 
@@ -57,7 +57,7 @@ def test_article_and_law_extraction_keeps_identifiers_distinct():
     ) == "arrete-2022-p01-1"
     assert graph.extract_law_number(None) is None
 
-
+#تختبر مطابقة أرقام المواد إذا كانت مكتوبة في قائمة أو مجال أو بالعربية والفرنسية.
 def test_article_reference_matching_handles_lists_and_ranges_safely():
     assert graph._article_reference_matches(
         "23", "22 \u00e0 26"
@@ -89,9 +89,14 @@ def test_article_reference_matching_handles_lists_and_ranges_safely():
         arabic_relation
     )
 
-
-def test_hop_two_expands_new_target_articles_and_deduplicates_relations():
-    top_chunks = []
+#تختبر التوسع إلى Hop 2 وحذف العلاقات المكررة
+def test_q17_fixed_context_expands_hop_two_and_deduplicates_relations():
+    top_chunks = [
+        {
+            "source_file": "texts/1991/loi-91-29.txt",
+            "article": "3",
+        }
+    ]
     relations = [
         {
             "source_law": "91-29",
@@ -141,53 +146,182 @@ def test_hop_two_expands_new_target_articles_and_deduplicates_relations():
     assert "Hop 1" in context
     assert "Hop 2" in context
     assert context.count("-->") == 2
+    assert (
+        context.count(
+            "Loi 91-29 art. 3 --completes--> "
+            "loi 90-11 art. 73-1, 73-2, 73-3, 73-4"
+        )
+        == 1
+    )
     assert "96-21 art. 9 --modifies--> loi 90-11 art. 73-4" in context
+    assert "دليل مكرر" not in context
     assert "73-7" not in context
 
 
-def test_question_specific_articles_filter_graph_context_and_versions():
-    questions = graph.load_questions()
-    details = graph.load_search_results()["details"]
-    chunk_map = graph.load_chunks()
-    relations = graph.load_relations()
-    versions = graph.load_versions()
+def test_q19_fixed_context_filters_unrelated_law_relation():
+    chunks = [
+        {
+            "source_file": "texts/2022/loi-22-16.txt",
+            "article": "2",
+        }
+    ]
+    relations = [
+        {
+            "source_law": "22-16",
+            "source_article": "2",
+            "relation": "completes",
+            "target_law": "90-11",
+            "target_articles": "56 bis",
+            "lang": "fr",
+            "evidence": "Article 2 complète l'article 56 bis.",
+        },
+        {
+            "source_law": "91-29",
+            "source_article": "3",
+            "relation": "completes",
+            "target_law": "90-11",
+            "target_articles": "73-1",
+            "lang": "fr",
+            "evidence": "Relation sans rapport avec la question.",
+        },
+    ]
 
-    def context_for(index):
-        chunks = [
-            chunk_map[entry["chunk_id"]]
-            for entry in details[index][f"{graph.RETRIEVAL}_top_k"]
-            if entry["chunk_id"] in chunk_map
-        ]
-        return graph.build_graph_context(
-            questions[index]["question"], chunks, relations, versions
-        )
-
-    q20_context = context_for(19)
-    assert q20_context.count("-->") == 2
-    assert "Loi 22-16 art. 2" in q20_context
-    assert "Loi 22-16 art. 3" in q20_context
-    assert "Loi 91-29 art. 3" not in q20_context
-    assert "Article 56 bis (loi 90-11)" in q20_context
-
-    q22_context = context_for(21)
-    assert "-->" not in q22_context
-    assert "56 bis" not in q22_context
-
-    q18_context = context_for(17)
-    assert "=== Hop 2" in q18_context
-    assert q18_context.count("-->") == 4
-    assert "Loi 96-21 art. 9 --modifies--> loi 90-11 art. 73-4" in q18_context
-
-    q24_context = context_for(23)
-    assert q24_context.count("-->") == 3
-    assert "Article 23 (loi 90-11): statut = repealed" in q24_context
-    assert "Loi 97-03 art. 8 --repeals--> loi 90-11 art. 23" in q24_context
-    assert not any(
-        line.startswith("Article 141 ") or line.startswith("Article 142 ")
-        for line in q24_context.splitlines()
+    context = graph.build_graph_context(
+        "Que prévoit l'article 2 de la loi 22-16 ?",
+        chunks,
+        relations,
+        [],
     )
 
+    assert (
+        "Loi 22-16 art. 2 --completes--> loi 90-11 art. 56 bis"
+        in context
+    )
+    assert "Loi 91-29 art. 3" not in context
 
+
+def test_q23_fixed_context_includes_repeal_and_repealed_status():
+    chunks = [
+        {
+            "source_file": "texts/1990/loi-90-11.txt",
+            "article": "23",
+        }
+    ]
+    relations = [
+        {
+            "source_law": "97-03",
+            "source_article": "8",
+            "relation": "repeals",
+            "target_law": "90-11",
+            "target_articles": "22 à 26",
+            "lang": "fr",
+            "evidence": "L'article 23 est abrogé.",
+        }
+    ]
+    versions = [
+        {
+            "law": "90-11",
+            "article": "23",
+            "current_status": "repealed",
+            "versions": [],
+        }
+    ]
+
+    context = graph.build_graph_context(
+        "Que prévoit l'article 23 de la loi 90-11 ?",
+        chunks,
+        relations,
+        versions,
+    )
+
+    assert "Article 23 (loi 90-11): statut = repealed" in context
+    assert "Loi 97-03 art. 8 --repeals--> loi 90-11 art. 23" in context
+
+
+def test_q21_fixed_context_returns_empty_for_unrelated_graph_relations():
+    chunks = [
+        {
+            "source_file": "texts/1990/loi-90-11.txt",
+            "article": "56 bis",
+        }
+    ]
+    relations = [
+        {
+            "source_law": "91-29",
+            "source_article": "3",
+            "relation": "completes",
+            "target_law": "90-11",
+            "target_articles": "73-1",
+            "lang": "fr",
+            "evidence": "Relation sans rapport avec la question.",
+        }
+    ]
+    versions = [
+        {
+            "law": "90-11",
+            "article": "73-1",
+            "current_status": "repealed",
+            "versions": [],
+        }
+    ]
+
+    context = graph.build_graph_context(
+        "Que prévoit l'article 56 bis de la loi 90-11 ?",
+        chunks,
+        relations,
+        versions,
+    )
+
+    assert context == "(aucun contexte de graphe trouvé pour cette question)"
+    assert "91-29" not in context
+
+
+def test_q_article_18_fixed_context_warns_about_official_edition_divergence():
+    chunks = [
+        {
+            "source_file": "texts/1990/loi-90-11.txt",
+            "article": "18",
+        }
+    ]
+
+    context = graph.build_graph_context(
+        "Quelle est la durée maximale de la période d'essai "
+        "prévue par l'article 18 de la loi 90-11 ?",
+        chunks,
+        [],
+        [],
+    )
+
+    assert "=== Écart constaté entre les éditions officielles ===" in context
+    assert "six (06) mois" in context
+    assert "dix (10) mois" in context
+    assert "JORADP n° 17 du 25 avril 1990, p. 564" in context
+    assert "JORADP n° 17 du 25 avril 1990, p. 490" in context
+    assert "La réponse doit suivre l'édition arabe" in context
+    assert "La confiance est réduite" in context
+
+
+def test_article_18_warning_is_not_shown_for_unrelated_context():
+    chunks = [
+        {
+            "source_file": "texts/1990/loi-90-11.txt",
+            "article": "19",
+        }
+    ]
+
+    context = graph.build_graph_context(
+        "Que prévoit l'article 19 de la loi 90-11 ?",
+        chunks,
+        [],
+        [],
+    )
+
+    assert "=== Écart constaté entre les éditions officielles ===" not in context
+    assert "six (06) mois" not in context
+    assert "dix (10) mois" not in context
+
+
+#يتأكد أن Prompt تاع RAG وPrompt تاع GraphRAG فيهما تعليمات واضحة:
 def test_both_prompts_define_supported_scope_and_insufficient_sources():
     rag_system = graph.build_rag_messages("Question", [])[0]["content"]
     graphrag_system = graph.build_graphrag_messages(
@@ -200,7 +334,7 @@ def test_both_prompts_define_supported_scope_and_insufficient_sources():
         assert "sources disponibles ne" in prompt
         assert "droit du travail algérien" in prompt
 
-
+#يتأكد أن البرنامج يقدر يدير تجربة dry-run بلا API key، وبلا ما يتصل بنموذج الذكاء الاصطناعي
 def test_dry_run_without_api_key_and_without_call_llm(monkeypatch):
     monkeypatch.delenv("GROQ_API_KEY", raising=False)
     monkeypatch.setattr(
@@ -216,7 +350,7 @@ def test_dry_run_without_api_key_and_without_call_llm(monkeypatch):
 
     graph.main()
 
-
+#إذا ما كانش مفتاح GROQ_API_KEY، يتأكد أن البرنامج يعطي رسالة خطأ واضحة، وما يكشف حتى قيمة سرية.
 def test_live_loads_root_env_without_exposing_api_key(
     monkeypatch, tmp_path, capsys
 ):
@@ -264,7 +398,7 @@ def test_live_loads_root_env_without_exposing_api_key(
     output = capsys.readouterr().out
     assert secret not in output
 
-
+#إذا ما كانش مفتاح GROQ_API_KEY، يتأكد أن البرنامج يعطي رسالة خطأ واضحة، وما يكشف حتى قيمة سرية
 def test_live_reports_missing_key_without_exposing_a_value(
     monkeypatch, tmp_path, capsys
 ):
@@ -300,7 +434,7 @@ def test_live_reports_missing_key_without_exposing_a_value(
     output = capsys.readouterr().out
     assert "GROQ_API_KEY is not set" in output
 
-
+#إذا ملف النتائج موجود من قبل، يتأكد أن البرنامج ما يكتبش فوقه ويمسح النتائج القديمة
 def test_live_output_refuses_to_overwrite_existing_file(tmp_path):
     output_path = tmp_path / "graphrag_live_results.json"
     output_path.write_text("previous results", encoding="utf-8")
@@ -310,7 +444,7 @@ def test_live_output_refuses_to_overwrite_existing_file(tmp_path):
 
     assert output_path.read_text(encoding="utf-8") == "previous results"
 
-
+#يتأكد أن مسار الحفظ الافتراضي يبقى: eval/graphrag_results_full.json
 def test_default_live_output_path_is_unchanged():
     assert graph.OUTPUT_PATH == (
         graph.ROOT / "eval" / "graphrag_results_full.json"
@@ -670,11 +804,11 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     def fake_call_llm(messages, model=graph.DEFAULT_MODEL):
         api_calls.append(messages)
         graph.API_CALL_COUNT += 1
-        if len(api_calls) == 3:
-            raise graph.GroqRequestError("simulated transient failure")
         if len(api_calls) == 6:
-            return "", "stop"
+            raise graph.GroqRequestError("simulated transient failure")
         if len(api_calls) == 8:
+            return "", "stop"
+        if len(api_calls) == 12:
             return "truncated text", "length"
         return "completed answer", "stop"
 
@@ -686,24 +820,27 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     )
 
     saved_results = json.loads(output_path.read_text(encoding="utf-8"))
-    assert len(api_calls) == 60
+    assert len(api_calls) == 90
     assert len(results) == 30
     assert len(saved_results) == 30
     assert results[0]["status"] == "completed"
     assert results[0]["rag_status"] == "completed"
     assert results[0]["graphrag_status"] == "completed"
+    assert results[0]["rules_graphrag_status"] == "completed"
     assert results[0]["rag_finish_reason"] == "stop"
     assert results[0]["graphrag_finish_reason"] == "stop"
+    assert results[0]["rules_graphrag"]["finish_reason"] == "stop"
     assert results[0]["model"] == graph.DEFAULT_MODEL
-    assert results[0]["api_calls"] == 2
+    assert results[0]["api_calls"] == 3
     assert results[1]["status"] == "error"
-    assert "RAG-only: simulated transient failure" in results[1]["error"]
-    assert results[1]["rag_answer"] is None
+    assert "Rules + GraphRAG: simulated transient failure" in results[1]["error"]
+    assert results[1]["rag_answer"] == "completed answer"
     assert results[1]["graphrag_answer"] == "completed answer"
-    assert results[1]["rag_status"] == "error"
+    assert results[1]["rag_status"] == "completed"
     assert results[1]["graphrag_status"] == "completed"
-    assert results[1]["rag_error"]["exception_type"] == "GroqRequestError"
-    assert results[1]["api_calls"] == 2
+    assert results[1]["rules_graphrag_status"] == "error"
+    assert results[1]["rules_graphrag_error"]["exception_type"] == "GroqRequestError"
+    assert results[1]["api_calls"] == 3
     assert results[2]["status"] == "error"
     assert results[2]["rag_answer"] == "completed answer"
     assert results[2]["graphrag_answer"] == ""
@@ -711,13 +848,14 @@ def test_live_run_continues_after_question_error_and_saves_progressively(
     assert results[2]["graphrag_status"] == "error"
     assert results[2]["graphrag_finish_reason"] == "stop"
     assert "empty answer" in results[2]["error"]
-    assert results[2]["api_calls"] == 2
+    assert results[2]["api_calls"] == 3
     assert results[3]["status"] == "truncated"
     assert results[3]["rag_status"] == "completed"
-    assert results[3]["graphrag_status"] == "truncated"
-    assert results[3]["graphrag_finish_reason"] == "length"
+    assert results[3]["graphrag_status"] == "completed"
+    assert results[3]["rules_graphrag_status"] == "truncated"
+    assert results[3]["rules_graphrag"]["finish_reason"] == "length"
     assert results[3]["model"] == graph.DEFAULT_MODEL
-    assert graph.API_CALL_COUNT == 60
+    assert graph.API_CALL_COUNT == 90
 
 
 def test_annotated_out_of_scope_questions_return_marker_without_api_calls(

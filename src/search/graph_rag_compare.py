@@ -31,6 +31,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.search import engine
+
 DATA = ROOT / "data"
 CHUNKS_PATH = DATA / "processed" / "chunks.json"
 SEARCH_RESULTS_PATH = DATA / "search" / "comparison_results.json"
@@ -40,6 +45,7 @@ SEARCH_RESULTS_PATH = DATA / "search" / "comparison_results.json"
 RETRIEVAL = "e5"
 RELATIONS_PATH = DATA / "processed" / "relations.json"
 VERSIONS_PATH = DATA / "processed" / "article_versions.json"
+DIVERGENCES_PATH = DATA / "processed" / "divergences_ar_fr.json"
 QUESTIONS_PATH = ROOT / "eval" / "test_questions.json"
 OUTPUT_PATH = ROOT / "eval" / "graphrag_results_full.json"
 
@@ -97,6 +103,10 @@ def load_relations() -> list[dict]:
 
 def load_versions() -> list[dict]:
     return json.loads(VERSIONS_PATH.read_text(encoding="utf-8"))
+
+
+def load_divergences() -> list[dict]:
+    return json.loads(DIVERGENCES_PATH.read_text(encoding="utf-8"))
 
 
 def load_questions() -> list[dict]:
@@ -327,6 +337,44 @@ def _relation_matches_anchors(
     )
 
 
+def _divergence_warning(hop0_anchors: set[tuple[str, str]]) -> str:
+    for divergence in load_divergences():
+        law = str(divergence.get("law", "")).strip()
+        article = _normalize_article_number(
+            divergence.get("article", "")
+        )
+        if not any(
+            anchor_law == law
+            and _article_reference_matches(anchor_article, article)
+            for anchor_law, anchor_article in hop0_anchors
+        ):
+            continue
+
+        value_ar = divergence.get("value_ar", "")
+        value_fr = divergence.get("value_fr", "")
+        ref_ar = divergence.get("ref_ar", "")
+        ref_fr = divergence.get("ref_fr", "")
+        reference_edition = divergence.get("reference_edition", "")
+
+        return "\n".join([
+            "=== Écart constaté entre les éditions officielles ===",
+            f"Valeur arabe : {value_ar}",
+            f"Référence arabe : {ref_ar}",
+            f"Valeur française : {value_fr}",
+            f"Référence française : {ref_fr}",
+            (
+                f"Édition de référence : {reference_edition}. "
+                "La réponse doit suivre l'édition arabe "
+                "car les éditions officielles divergent."
+            ),
+            (
+                "La confiance est réduite parce que les éditions "
+                "officielles présentent un écart."
+            ),
+        ])
+    return ""
+
+
 def _node_has_version(
     node: tuple[str, str], versions: list[dict]
 ) -> bool:
@@ -386,12 +434,12 @@ def _deduplicate_relations(
     return deduplicated
 
 
-def build_graph_context(
+def build_graph_context_with_trace(
     question: str,
     top_chunks: list[dict],
     relations: list[dict],
     versions: list[dict],
-) -> str:
+) -> dict:
     """Build focused graph context using law/article anchors and two hops."""
     q_laws = set(extract_law_numbers_from_text(question))
     q_articles = set(extract_article_numbers_from_text(question))
@@ -539,6 +587,11 @@ def build_graph_context(
     summary_key = "summary_ar" if lang == "ar" else "summary_fr"
     lines = []
 
+    divergence_warning = _divergence_warning(hop0_anchors)
+    if divergence_warning:
+        lines.append(divergence_warning)
+        lines.append("")
+
     if relevant_versions:
         lines.append("=== Historique des versions (article_versions.json) ===")
         for v in relevant_versions:
@@ -565,6 +618,9 @@ def build_graph_context(
                 )
             lines.append("")
 
+    # What the model is shown for each relation (target articles narrowed to the
+    # anchors), so the trace records exactly that, not the full relation.
+    shown_target_articles: dict[int, str] = {}
     for hop_name, hop_relations in (
         ("Hop 1 — relations directement ancrées", hop1_relations),
         ("Hop 2 — relations via les articles découverts", hop2_relations),
@@ -591,6 +647,7 @@ def build_graph_context(
                 if matched_target_articles
                 else target_articles
             )
+            shown_target_articles[id(r)] = target_article_label
             lines.append(
                 f"Loi {source_law} art. {source_article} "
                 f"--{relation_type}--> loi {target_law} art. "
@@ -600,10 +657,71 @@ def build_graph_context(
             if evidence:
                 lines.append(f"  Preuve : {evidence[:240]}")
 
-    if not lines:
-        return "(aucun contexte de graphe trouvé pour cette question)"
+    text = (
+        "\n".join(lines)
+        if lines
+        else "(aucun contexte de graphe trouvé pour cette question)"
+    )
 
-    return "\n".join(lines)
+    anchor_trace = [
+        {"law": law, "article": article}
+        for law, article in sorted(hop0_anchors)
+    ]
+    relation_trace = []
+    for hop, selected_relations in (
+        (1, hop1_relations),
+        (2, hop2_relations),
+    ):
+        for relation in selected_relations:
+            relation_trace.append({
+                "source_law": relation.get("source_law") or "?",
+                "source_article": relation.get("source_article") or "?",
+                "relation": relation.get("relation") or "?",
+                "target_law": relation.get("target_law") or "?",
+                "target_articles": shown_target_articles.get(
+                    id(relation), relation.get("target_articles") or "?"
+                ),
+                "target_articles_full": relation.get("target_articles") or "?",
+                "evidence": str(relation.get("evidence", "")).strip(),
+                "hop": hop,
+            })
+
+    versions_used = [dict(version) for version in relevant_versions]
+    for divergence in load_divergences():
+        law = str(divergence.get("law", "")).strip()
+        article = _normalize_article_number(
+            divergence.get("article", "")
+        )
+        if any(
+            anchor_law == law
+            and _article_reference_matches(anchor_article, article)
+            for anchor_law, anchor_article in hop0_anchors
+        ) and divergence_warning:
+            divergence_trace = dict(divergence)
+            divergence_trace["divergence_ar_fr"] = "true"
+            versions_used.append(divergence_trace)
+
+    return {
+        "text": text,
+        "anchors": anchor_trace,
+        "relations_used": relation_trace,
+        "versions_used": versions_used,
+    }
+
+
+def build_graph_context(
+    question: str,
+    top_chunks: list[dict],
+    relations: list[dict],
+    versions: list[dict],
+) -> str:
+    """Compatibility wrapper returning the formatted graph context text."""
+    return build_graph_context_with_trace(
+        question,
+        top_chunks,
+        relations,
+        versions,
+    )["text"]
 
 
 # ---------------------------------------------------------------------------
@@ -683,6 +801,40 @@ def build_graphrag_messages(
             ),
         },
     ]
+
+
+def build_rules_graphrag_messages(
+    question: str, top_chunks: list[dict], graph_context: str
+) -> tuple[list[dict], list[str]]:
+    messages = build_graphrag_messages(
+        question, top_chunks, graph_context
+    )
+    rules = engine.apply_rules(
+        question,
+        articles=top_chunks,
+    )
+    messages[0]["content"] += (
+        "\n\nConsignes supplémentaires :\n"
+        "Utilise également le contexte enrichi fourni "
+        "par le moteur juridique engine.py.\n"
+        "Respecte les versions et relations juridiques "
+        "indiquées par ce moteur.\n"
+        "Si le moteur a effectué un calcul, utilise ce résultat "
+        "tel quel et explique-le ; ne refais pas le calcul.\n"
+        "Ne réponds jamais à partir d'un article marqué "
+        "ABROGÉ ; appuie-toi sur le texte de la loi "
+        "abrogeante indiquée par le moteur.\n"
+        "Ne présente pas une information absente des "
+        "sources comme un fait certain.\n"
+        "Si les passages ne permettent pas de répondre, "
+        "signale clairement cette limite."
+    )
+    messages[1]["content"] += (
+        "\n\nContexte juridique enrichi "
+        "(Rules Engine) :\n"
+        + rules["enriched_context"]
+    )
+    return messages, rules["rules_applied"]
 
 
 # ---------------------------------------------------------------------------
@@ -980,13 +1132,22 @@ def run_comparison(
         # Explicit gold labels prevent irrelevant retrieval context from being
         # presented for the benchmark's known out-of-scope questions.
         out_of_scope = expected_law == OUT_OF_SCOPE_SENTINEL
-        graph_context = (
-            "(question annotée hors périmètre; contexte juridique ignoré)"
-            if out_of_scope
-            else build_graph_context(question, top_chunks, relations, versions)
-        )
         if out_of_scope:
+            graph_context = (
+                "(question annotée hors périmètre; "
+                "contexte juridique ignoré)"
+            )
+            graph_relations_used = []
             print("  Scope: hors périmètre (question explicitement annotée)")
+        else:
+            graph_trace = build_graph_context_with_trace(
+                question,
+                top_chunks,
+                relations,
+                versions,
+            )
+            graph_context = graph_trace["text"]
+            graph_relations_used = graph_trace["relations_used"]
         ctx_lines = graph_context.split("\n")
         print(f"\n  Graph context ({len(graph_context)} chars):")
         for line in ctx_lines[:20]:
@@ -999,6 +1160,11 @@ def run_comparison(
         graphrag_msgs = build_graphrag_messages(
             question, top_chunks, graph_context
         )
+        rules_graphrag_msgs, rules_applied = (
+            build_rules_graphrag_messages(
+                question, top_chunks, graph_context
+            )
+        )
 
         question_api_calls_before = API_CALL_COUNT
         error_message = None
@@ -1006,13 +1172,17 @@ def run_comparison(
             print("\n  [DRY RUN] Skipping API calls")
             rag_answer = None
             graphrag_answer = None
+            rules_graphrag_answer = None
             rag_finish_reason = None
             graphrag_finish_reason = None
+            rules_graphrag_finish_reason = None
             rag_status = "dry_run"
             graphrag_status = "dry_run"
+            rules_graphrag_status = "dry_run"
             status = "dry_run"
             rag_error = None
             graphrag_error = None
+            rules_graphrag_error = None
         elif out_of_scope:
             print(
                 "\n  Question hors périmètre : marqueur exact enregistré "
@@ -1020,26 +1190,35 @@ def run_comparison(
             )
             rag_answer = OUT_OF_SCOPE_SENTINEL
             graphrag_answer = OUT_OF_SCOPE_SENTINEL
+            rules_graphrag_answer = OUT_OF_SCOPE_SENTINEL
             rag_finish_reason = None
             graphrag_finish_reason = None
+            rules_graphrag_finish_reason = None
             rag_status = "out_of_scope"
             graphrag_status = "out_of_scope"
+            rules_graphrag_status = "out_of_scope"
             status = "out_of_scope"
             rag_error = None
             graphrag_error = None
+            rules_graphrag_error = None
         else:
             rag_answer = None
             graphrag_answer = None
+            rules_graphrag_answer = None
             rag_finish_reason = None
             graphrag_finish_reason = None
+            rules_graphrag_finish_reason = None
             rag_status = "error"
             graphrag_status = "error"
+            rules_graphrag_status = "error"
             rag_error = None
             graphrag_error = None
+            rules_graphrag_error = None
             errors: list[str] = []
             for pipeline_name, messages in (
                 ("RAG-only", rag_msgs),
                 ("GraphRAG", graphrag_msgs),
+                ("Rules + GraphRAG", rules_graphrag_msgs),
             ):
                 print(f"\n  Calling LLM ({pipeline_name})...")
                 try:
@@ -1047,8 +1226,10 @@ def run_comparison(
                 except GroqRequestError as error:
                     if pipeline_name == "RAG-only":
                         rag_error = error.as_dict()
-                    else:
+                    elif pipeline_name == "GraphRAG":
                         graphrag_error = error.as_dict()
+                    else:
+                        rules_graphrag_error = error.as_dict()
                     errors.append(f"{pipeline_name}: {error}")
                     print(f"  {pipeline_name} failed: {error}")
                     continue
@@ -1069,7 +1250,7 @@ def run_comparison(
                             "message": message,
                         }
                         errors.append(f"RAG-only: {message}")
-                else:
+                elif pipeline_name == "GraphRAG":
                     graphrag_answer = answer
                     graphrag_finish_reason = finish_reason
                     graphrag_status = _completion_status(answer, finish_reason)
@@ -1085,9 +1266,33 @@ def run_comparison(
                             "message": message,
                         }
                         errors.append(f"GraphRAG: {message}")
+                else:
+                    rules_graphrag_answer = answer
+                    rules_graphrag_finish_reason = finish_reason
+                    rules_graphrag_status = _completion_status(
+                        answer, finish_reason
+                    )
+                    if rules_graphrag_status == "error":
+                        message = (
+                            "Groq returned an empty answer."
+                            if not _has_answer(answer)
+                            else f"Unexpected finish_reason: {finish_reason}."
+                        )
+                        rules_graphrag_error = {
+                            "exception_type": "InvalidCompletion",
+                            "status_code": None,
+                            "message": message,
+                        }
+                        errors.append(
+                            f"Rules + GraphRAG: {message}"
+                        )
                 print(f"  {pipeline_name} answer:\n    {answer[:300]}")
 
-            pipeline_statuses = (rag_status, graphrag_status)
+            pipeline_statuses = (
+                rag_status,
+                graphrag_status,
+                rules_graphrag_status,
+            )
             if "error" in pipeline_statuses:
                 status = "error"
             elif "truncated" in pipeline_statuses:
@@ -1106,11 +1311,13 @@ def run_comparison(
             "status": status,
             "rag_status": rag_status,
             "graphrag_status": graphrag_status,
+            "rules_graphrag_status": rules_graphrag_status,
             "model": model,
             "rag_finish_reason": rag_finish_reason,
             "graphrag_finish_reason": graphrag_finish_reason,
             "rag_error": rag_error,
             "graphrag_error": graphrag_error,
+            "rules_graphrag_error": rules_graphrag_error,
             "error": error_message,
             "api_calls": API_CALL_COUNT - question_api_calls_before,
             "lang": lang,
@@ -1136,10 +1343,17 @@ def run_comparison(
                 for e in retrieved_top
             ],
             "graph_context": graph_context,
+            "graph_relations_used": graph_relations_used,
             "rag_prompt_prepared": True,
             "graphrag_prompt_prepared": True,
+            "rules_graphrag_prompt_prepared": True,
             "rag_answer": rag_answer,
             "graphrag_answer": graphrag_answer,
+            "rules_graphrag": {
+                "answer": rules_graphrag_answer,
+                "finish_reason": rules_graphrag_finish_reason,
+                "rules_applied": rules_applied,
+            },
         })
         if progress_path is not None:
             save_progress(progress_path, results)

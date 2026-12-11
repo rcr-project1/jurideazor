@@ -123,3 +123,18 @@ def test_latest_repealed_article_is_not_reported_as_active():
     assert version is not None
     assert version["action"] == "repealed"
     assert version["date"] == "2014-12-30"
+
+
+def test_get_version_does_not_mix_laws():
+    assert get_version("37", "2018-06-01") is None
+    assert (
+        get_version("37", "2018-06-01", law="88-07")["source"]
+        == "loi-17-11"
+    )
+
+
+def test_get_version_88_07_before_2017():
+    assert (
+        get_version("37", "2010-01-01", law="loi-88-07")["source"]
+        == "loi-88-07"
+    )

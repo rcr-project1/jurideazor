@@ -1,0 +1,2052 @@
+{
+  "results_source": "eval/graphrag_results_s5.json",
+  "question_source": "eval/test_questions.json",
+  "rag_retrieval_source": "e5_top_k and retrieved_chunks in eval/graphrag_results_s5.json",
+  "rubric": {
+    "scale": "Catégories qualitatives; aucun score numérique.",
+    "correctness": {
+      "correct": "Substantiellement correcte et soutenue par le texte juridique vérifié.",
+      "partial": "Réponse utile avec omission ou inexactitude.",
+      "wrong": "Réponse matériellement erronée ou trompeuse.",
+      "needs_manual_review": "Les éléments disponibles ne permettent pas de valider une affirmation importante."
+    },
+    "citation": "supported, partial, unsupported, absent ou not_applicable.",
+    "repeal_awareness": "aware, missed, incorrect, not_assessable ou not_applicable.",
+    "completeness": "complete, partial, incomplete, no_answer ou appropriate_refusal.",
+    "final_judgment": "correct, partial, wrong, needs_manual_review, in_scope_abstention ou appropriate_refusal.",
+    "out_of_scope": "Q27-Q30 sont évaluées comme hors périmètre; __HORS_CONTEXTE__ est un refus approprié.",
+    "status": "Métadonnée technique, jamais une preuve de correction juridique."
+  },
+  "coverage": {
+    "question_entries": 30,
+    "in_scope": 26,
+    "out_of_scope": 4,
+    "rag_answers_present": 30,
+    "graphrag_answers_present": 30,
+    "rules_graphrag_answers_present": 30,
+    "in_scope_answers_accounted": 78,
+    "technical_errors": 0,
+    "in_scope_finish_reason_stop": 78
+  },
+  "summary": {
+    "rag": {
+      "responses_evaluated": 30,
+      "in_scope_correct": 16,
+      "in_scope_partial": 8,
+      "in_scope_wrong": 0,
+      "in_scope_needs_manual_review": 0,
+      "in_scope_abstentions_due_to_insufficient_sources": 2,
+      "appropriate_out_of_scope_refusals": 4,
+      "final_judgment_counts": {
+        "correct": 16,
+        "partial": 8,
+        "wrong": 0,
+        "needs_manual_review": 0,
+        "in_scope_abstention": 2,
+        "appropriate_refusal": 4
+      },
+      "manual_review_question_ids": []
+    },
+    "graphrag": {
+      "responses_evaluated": 30,
+      "in_scope_correct": 20,
+      "in_scope_partial": 5,
+      "in_scope_wrong": 0,
+      "in_scope_needs_manual_review": 0,
+      "in_scope_abstentions_due_to_insufficient_sources": 1,
+      "appropriate_out_of_scope_refusals": 4,
+      "final_judgment_counts": {
+        "correct": 20,
+        "partial": 5,
+        "wrong": 0,
+        "needs_manual_review": 0,
+        "in_scope_abstention": 1,
+        "appropriate_refusal": 4
+      },
+      "manual_review_question_ids": []
+    },
+    "rules_graphrag": {
+      "responses_evaluated": 30,
+      "in_scope_correct": 20,
+      "in_scope_partial": 6,
+      "in_scope_wrong": 0,
+      "in_scope_needs_manual_review": 0,
+      "in_scope_abstentions_due_to_insufficient_sources": 0,
+      "appropriate_out_of_scope_refusals": 4,
+      "final_judgment_counts": {
+        "correct": 20,
+        "partial": 6,
+        "wrong": 0,
+        "needs_manual_review": 0,
+        "in_scope_abstention": 0,
+        "appropriate_refusal": 4
+      },
+      "manual_review_question_ids": []
+    }
+  },
+  "evaluations": [
+    {
+      "question_id": "Q1",
+      "question_index": 0,
+      "lang": "fr",
+      "question": "Quelle est la durée légale normale du travail en Algérie ?",
+      "expected": {
+        "law": "ordonnance-97-03",
+        "article": "Art. 2"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 2
+      },
+      "rules_applied": [
+        "R3",
+        "R4",
+        "R1"
+      ],
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "missed",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le RAG oppose 44 h et 40 h sans abrogation; les deux autres retenus identifient 40 h.",
+        "justification": "Le RAG oppose 44 h et 40 h sans abrogation; les deux autres retenus identifient 40 h.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 535,
+        "answer_summary": "La durée légale normale du travail en Algérie est fixée : * **44 heures par semaine** dans les conditions normales de travail, réparties au minimum sur cinq jou"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "partial",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "GraphRAG donne 40 h sur au moins 5 jours ouvrables (ordonnance 97-03, art. 2) et indique que l'art. 22 de la loi 90-11 (44 h) est abrogé. Petite erreur : il attribue l'abrogation à l'art. 2, alors qu'elle figure à l'art. 8 de 97-03.",
+        "justification": "GraphRAG donne 40 h sur au moins 5 jours ouvrables (ordonnance 97-03, art. 2) et indique que l'art. 22 de la loi 90-11 (44 h) est abrogé. Petite erreur : il attribue l'abrogation à l'art. 2, alors qu'elle figure à l'art. 8 de 97-03.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 586,
+        "answer_summary": "La durée légale normale du travail en Algérie est de **quarante (40) heures par semaine** dans les conditions normales de travail, réparties au minimum sur cinq"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne 40 h sur au moins 5 jours ouvrables (ordonnance 97-03, art. 2) et l'abrogation de l'art. 22 de la loi 90-11 (44 h) par l'art. 8 de 97-03.",
+        "justification": "Donne 40 h sur au moins 5 jours ouvrables (ordonnance 97-03, art. 2) et l'abrogation de l'art. 22 de la loi 90-11 (44 h) par l'art. 8 de 97-03.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 675,
+        "answer_summary": "La durée légale normale du travail en Algérie est fixée à **quarante (40) heures par semaine** dans les conditions normales de travail, réparties au minimum sur"
+      },
+      "comparative_observation": "Le RAG oppose 44 h et 40 h sans abrogation; les deux autres retenus identifient 40 h."
+    },
+    {
+      "question_id": "Q2",
+      "question_index": 1,
+      "lang": "fr",
+      "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 31, Art. 32"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %.",
+        "justification": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1206,
+        "answer_summary": "**Conditions de recours aux heures supplémentaires** Selon la loi 90‑11, article 31, le recours aux heures supplémentaires n’est autorisé que lorsqu’il répond à"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %.",
+        "justification": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1222,
+        "answer_summary": "**Conditions de recours aux heures supplémentaires** - **Nécessité absolue et caractère exceptionnel** : l’employeur ne peut demander des heures supplémentaires"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %.",
+        "justification": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1882,
+        "answer_summary": "**Conditions dans lesquelles l’employeur peut recourir aux heures supplémentaires** - **Nécessité absolue de service et caractère exceptionnel** : l’employeur n"
+      },
+      "comparative_observation": "Les trois réponses exposent les articles 31 et 32 et la majoration minimale de 50 %."
+    },
+    {
+      "question_id": "Q3",
+      "question_index": 2,
+      "lang": "fr",
+      "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+      "expected": {
+        "law": "loi-88-07",
+        "article": "Art. 4, Art. 6"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (équipements de protection individuelle, art. 6) mais l'art. 4 de la loi 88-07 manque : propreté et salubrité des locaux, conditions d'ambiance, moyens d'hygiène individuelle (vestiaires, douches, eau potable).",
+        "justification": "Réponse utile (équipements de protection individuelle, art. 6) mais l'art. 4 de la loi 88-07 manque : propreté et salubrité des locaux, conditions d'ambiance, moyens d'hygiène individuelle (vestiaires, douches, eau potable).",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2164,
+        "answer_summary": "L’employeur algérien a plusieurs obligations légales en matière d’hygiène, de sécurité et de mise à disposition des équipements de protection individuelle : 1. "
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (équipements de protection individuelle, art. 6) mais l'art. 4 de la loi 88-07 manque : propreté et salubrité des locaux, conditions d'ambiance, moyens d'hygiène individuelle (vestiaires, douches, eau potable).",
+        "justification": "Réponse utile (équipements de protection individuelle, art. 6) mais l'art. 4 de la loi 88-07 manque : propreté et salubrité des locaux, conditions d'ambiance, moyens d'hygiène individuelle (vestiaires, douches, eau potable).",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2522,
+        "answer_summary": "**Obligations de l’employeur en matière d’hygiène, de sécurité et de mise à disposition des équipements de protection individuelle (EPI)** | Domaine | Obligatio"
+      },
+      "rules_graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (équipements de protection individuelle, art. 6) mais l'art. 4 de la loi 88-07 manque : propreté et salubrité des locaux, conditions d'ambiance, moyens d'hygiène individuelle (vestiaires, douches, eau potable).",
+        "justification": "Réponse utile (équipements de protection individuelle, art. 6) mais l'art. 4 de la loi 88-07 manque : propreté et salubrité des locaux, conditions d'ambiance, moyens d'hygiène individuelle (vestiaires, douches, eau potable).",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2597,
+        "answer_summary": "**Obligations de l’employeur selon la loi n° 88‑07** | Article (loi 88‑07) | Obligation principale de l’employeur | |---------------------|---------------------"
+      },
+      "comparative_observation": "Les trois réponses traitent des équipements de protection (art. 6) mais omettent l'art. 4 de la loi 88-07 (propreté des locaux, ambiance, moyens d'hygiène individuelle)."
+    },
+    {
+      "question_id": "Q4",
+      "question_index": 3,
+      "lang": "fr",
+      "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+      "expected": {
+        "law": "loi-90-03, loi-90-11",
+        "article": "Art. 2 / Art. 138"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus.",
+        "justification": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1894,
+        "answer_summary": "L’inspection du travail a pour mission principale de veiller à l’application de la législation du travail, notamment en matière d’hygiène, de sécurité et de méd"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus.",
+        "justification": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2616,
+        "answer_summary": "**Missions de l’inspection du travail** - **Détermination et contrôle de l’application de la législation** - L’article 1 de la loi 90‑03 précise que la loi a po"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus.",
+        "justification": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3927,
+        "answer_summary": "**Missions et pouvoirs de l’inspection du travail lorsqu’un salarié signale des infractions à la législation du travail** | Texte de loi | Article | Contenu per"
+      },
+      "comparative_observation": "Les missions, l’article 7, les mises en demeure de l’article 9 et le constat de l’article 138 sont soutenus."
+    },
+    {
+      "question_id": "Q5",
+      "question_index": 4,
+      "lang": "fr",
+      "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 73, Art. 73-1, Art. 73-2"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R4",
+        "R6",
+        "R10",
+        "R1"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales.",
+        "justification": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2663,
+        "answer_summary": "**Conditions pour licencier un salarié pour faute grave** 1. **Existence d’une faute grave** - La faute doit être « grave » au sens de la loi : elle doit porter"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales.",
+        "justification": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3050,
+        "answer_summary": "**Conditions pour licencier un salarié pour faute grave** 1. **Définition de la faute grave** - L’article **73 de la loi n° 90‑11 du 21 avril 1990**, tel qu’il "
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales.",
+        "justification": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3955,
+        "answer_summary": "**1. Conditions permettant le licenciement pour faute grave** - **Définition de la faute grave** – L’article 73 de la loi n° 90‑11, tel qu’il a été **modifié pa"
+      },
+      "comparative_observation": "Les trois réponses décrivent les fautes graves, les articles 73-1 et 73-2 et les garanties procédurales."
+    },
+    {
+      "question_id": "Q6",
+      "question_index": 5,
+      "lang": "fr",
+      "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+      "expected": {
+        "law": "loi-90-04",
+        "article": "Art. 4, Art. 5"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (procédures internes, inspecteur du travail, conciliation) mais l'art. 4 de la loi 90-04 manque : supérieur hiérarchique direct qui répond sous 8 jours, puis refus motivé par écrit sous 15 jours.",
+        "justification": "Réponse utile (procédures internes, inspecteur du travail, conciliation) mais l'art. 4 de la loi 90-04 manque : supérieur hiérarchique direct qui répond sous 8 jours, puis refus motivé par écrit sous 15 jours.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1536,
+        "answer_summary": "Selon la loi 90‑04, la contestation d’un licenciement – qui constitue un **conflit individuel de travail** au sens de l’article 2 – doit suivre les étapes suiva"
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (procédures internes, inspecteur du travail, conciliation) mais l'art. 4 de la loi 90-04 manque : supérieur hiérarchique direct qui répond sous 8 jours, puis refus motivé par écrit sous 15 jours.",
+        "justification": "Réponse utile (procédures internes, inspecteur du travail, conciliation) mais l'art. 4 de la loi 90-04 manque : supérieur hiérarchique direct qui répond sous 8 jours, puis refus motivé par écrit sous 15 jours.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2474,
+        "answer_summary": "Selon la loi n° 90‑04 relative aux conflits individuels de travail, le salarié qui souhaite contester son licenciement doit suivre les étapes suivantes : 1. **R"
+      },
+      "rules_graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (procédures internes, inspecteur du travail, conciliation) mais l'art. 4 de la loi 90-04 manque : supérieur hiérarchique direct qui répond sous 8 jours, puis refus motivé par écrit sous 15 jours.",
+        "justification": "Réponse utile (procédures internes, inspecteur du travail, conciliation) mais l'art. 4 de la loi 90-04 manque : supérieur hiérarchique direct qui répond sous 8 jours, puis refus motivé par écrit sous 15 jours.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2531,
+        "answer_summary": "**Procédure à suivre par le salarié :** 1. **Vérifier l’existence d’une procédure interne** - Selon l’article 3 de la loi 90‑04, les **procédures internes de rè"
+      },
+      "comparative_observation": "Les trois réponses omettent l'art. 4 de la loi 90-04 : supérieur hiérarchique sous 8 jours, refus écrit sous 15 jours."
+    },
+    {
+      "question_id": "Q7",
+      "question_index": 6,
+      "lang": "fr",
+      "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 8, Art. 11"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI.",
+        "justification": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 668,
+        "answer_summary": "Oui. Selon la loi 90‑11, la relation de travail naît « par le contrat écrit ou non écrit » (art. 8) et, en l’absence de contrat écrit, elle est présumée établie"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI.",
+        "justification": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1237,
+        "answer_summary": "Oui, un contrat de travail peut être valable même s’il n’est pas établi par écrit. - **Loi 90‑11, article 8** : « La relation de travail prend naissance par le "
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI.",
+        "justification": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1182,
+        "answer_summary": "Oui, un contrat de travail peut être valable même s’il n’est pas rédigé par écrit. - **Loi 90‑11, article 8** : « La relation de travail prend naissance par le "
+      },
+      "comparative_observation": "Les articles 8, 9 et 11 soutiennent la validité d’un contrat oral et la présomption de CDI."
+    },
+    {
+      "question_id": "Q8",
+      "question_index": 7,
+      "lang": "fr",
+      "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 12"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4",
+        "R10"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés.",
+        "justification": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1264,
+        "answer_summary": "Non. L’employeur ne peut pas recourir librement au contrat de travail à durée déterminée (CDD) ; il ne peut le conclure que dans les cas expressément prévus par"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés.",
+        "justification": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1871,
+        "answer_summary": "Non. En droit algérien le contrat de travail à durée déterminée (CDD) ne peut être utilisé que dans les cas **expressément prévus par la loi**. ### Cas où le CD"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés.",
+        "justification": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1634,
+        "answer_summary": "**Non, l’employeur ne peut pas recourir librement au contrat de travail à durée déterminée (CDD).** Il ne peut l’utiliser que dans les cas expressément prévus p"
+      },
+      "comparative_observation": "Les cinq cas autorisés du CDD et l’article 12 sont correctement exposés."
+    },
+    {
+      "question_id": "Q9",
+      "question_index": 8,
+      "lang": "fr",
+      "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 39, Art. 40, Art. 41"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4",
+        "R6",
+        "R10"
+      ],
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le RAG omet l’article 40 et d’autres nuances du calcul; GraphRAG et Rules + GraphRAG couvrent les articles 39, 41 et 46.",
+        "justification": "Le RAG omet l’article 40 et d’autres nuances du calcul; GraphRAG et Rules + GraphRAG couvrent les articles 39, 41 et 46.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1498,
+        "answer_summary": "Oui. Selon la législation algérienne du travail, tout travailleur a droit à un congé annuel rémunéré : « Tout travailleur a droit à un congé annuel rémunéré par"
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Cite les art. 39, 41, 42 et 46 (droit au congé, 2,5 jours par mois, 30 jours au maximum) mais omet la période de référence de l'art. 40 (1er juillet – 30 juin).",
+        "justification": "Cite les art. 39, 41, 42 et 46 (droit au congé, 2,5 jours par mois, 30 jours au maximum) mais omet la période de référence de l'art. 40 (1er juillet – 30 juin).",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2129,
+        "answer_summary": "Oui. En droit du travail algérien, tout salarié bénéficie d’un **congé annuel rémunéré** : - **Article 39 de la loi n° 90‑11** dispose que « Tout travailleur a "
+      },
+      "rules_graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Réponse utile (art. 39 et 41 : droit au congé, 2,5 jours par mois, 30 jours au maximum) mais la période de référence de l'art. 40 (1er juillet – 30 juin) manque.",
+        "justification": "Réponse utile (art. 39 et 41 : droit au congé, 2,5 jours par mois, 30 jours au maximum) mais la période de référence de l'art. 40 (1er juillet – 30 juin) manque.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1494,
+        "answer_summary": "Oui. Selon le droit du travail algérien, tout travailleur a droit à un congé annuel rémunéré : - **Loi n° 90‑11, article 39** : « Tout travailleur a droit à un "
+      },
+      "comparative_observation": "Les trois réponses omettent la période de référence de l'art. 40 (1er juillet – 30 juin)."
+    },
+    {
+      "question_id": "Q10",
+      "question_index": 9,
+      "lang": "fr",
+      "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 63"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié.",
+        "justification": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2662,
+        "answer_summary": "**Oui, l’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.** - **Consentement mutuel obligatoire** : L’article 63 d"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié.",
+        "justification": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 4354,
+        "answer_summary": "**Oui, l’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.** Les règles applicables sont précisées dans la loi n° 9"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié.",
+        "justification": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 4687,
+        "answer_summary": "**Non, l’employeur ne peut pas modifier unilatéralement les clauses essentielles du contrat de travail.** ### Principes généraux tirés du droit du travail algér"
+      },
+      "comparative_observation": "Les articles 62, 63, 136 et 74 soutiennent les limites de la modification et les droits du salarié."
+    },
+    {
+      "question_id": "Q11",
+      "question_index": 10,
+      "lang": "fr",
+      "question": "Que doit faire l'inspecteur du travail lorsqu'il constate une violation flagrante de la législation par l'employeur, et de quel délai l'employeur dispose-t-il pour se mettre en conformité ?",
+      "expected": {
+        "law": "loi-90-03",
+        "article": "Art. 12"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses citent l’article 12 et le délai maximal de huit jours.",
+        "justification": "Les trois réponses citent l’article 12 et le délai maximal de huit jours.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 621,
+        "answer_summary": "Selon l’article 12 de la loi 90‑03 : - **Obligation de l’inspecteur** : lorsqu’il constate une violation flagrante de dispositions impératives, il **met l’emplo"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses citent l’article 12 et le délai maximal de huit jours.",
+        "justification": "Les trois réponses citent l’article 12 et le délai maximal de huit jours.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 650,
+        "answer_summary": "Selon l’article 12 de la loi n° 90‑03 du 21 avril 1990 « Code du travail », lorsque l’inspecteur du travail constate une violation flagrante de dispositions imp"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses citent l’article 12 et le délai maximal de huit jours.",
+        "justification": "Les trois réponses citent l’article 12 et le délai maximal de huit jours.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 668,
+        "answer_summary": "Selon l’article 12 de la **loi n° 90‑03** : - **Obligation de l’inspecteur** : lorsqu’il constate une violation flagrante de dispositions impératives des lois e"
+      },
+      "comparative_observation": "Les trois réponses citent l’article 12 et le délai maximal de huit jours."
+    },
+    {
+      "question_id": "Q12",
+      "question_index": 11,
+      "lang": "fr",
+      "question": "Comment est composé le bureau de conciliation et qui en assure la présidence ?",
+      "expected": {
+        "law": "loi-90-04",
+        "article": "Art. 6"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6.",
+        "justification": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 361,
+        "answer_summary": "Le bureau de conciliation est composé de **deux (2) membres représentant les travailleurs et de deux (2) membres représentant les employeurs**. La présidence du"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6.",
+        "justification": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 672,
+        "answer_summary": "Selon la loi 90‑04 : - **Composition du bureau de conciliation** : il est composé de **deux (2) membres représentant les travailleurs** et de **deux (2) membres"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6.",
+        "justification": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 398,
+        "answer_summary": "Le bureau de conciliation est **composé de quatre membres** : - deux (2) membres représentant les travailleurs, - deux (2) membres représentant les employeurs. "
+      },
+      "comparative_observation": "La composition quatre membres et l’alternance semestrielle sont exactes selon l’article 6."
+    },
+    {
+      "question_id": "Q13",
+      "question_index": 12,
+      "lang": "fr",
+      "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+      "expected": {
+        "law": "loi-88-07",
+        "article": "Art. 13, Art. 14"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées.",
+        "justification": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1713,
+        "answer_summary": "**Obligations de l’employeur en matière de médecine du travail** 1. **Assurer la prise en charge de la médecine du travail** - *Loi n° 88‑07, art. 13* : « La mé"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées.",
+        "justification": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2381,
+        "answer_summary": "**Obligations de l’employeur en matière de médecine du travail (droit algérien)** | Source | Obligation | Référence légale | |--------|------------|------------"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées.",
+        "justification": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3415,
+        "answer_summary": "**Obligations de l’employeur en matière de médecine du travail (droit algérien)** | Loi / Article | Obligation de l’employeur | |---------------|---------------"
+      },
+      "comparative_observation": "Les obligations des articles 13 et 14 sur financement, service propre ou inter-organismes sont correctement citées."
+    },
+    {
+      "question_id": "Q14",
+      "question_index": 13,
+      "lang": "fr",
+      "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 66"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement.",
+        "justification": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 553,
+        "answer_summary": "Les motifs légaux de cessation de la relation de travail sont ceux énoncés à l’article 66 de la loi n° 90‑11 du 21 avril 1990 : - la nullité ou l’abrogation lég"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement.",
+        "justification": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 748,
+        "answer_summary": "Selon la **loi n° 90‑11 du 21 avril 1990**, article 66, les motifs légaux qui entraînent la cessation de la relation de travail sont : 1. **La nullité ou l’abro"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement.",
+        "justification": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 855,
+        "answer_summary": "**Motifs légaux de cessation de la relation de travail (loi n° 90‑11 du 21 avril 1990, article 66)** La relation de travail prend fin, de plein droit, par l’eff"
+      },
+      "comparative_observation": "Les neuf motifs de cessation de l’article 66 sont énumérés exactement."
+    },
+    {
+      "question_id": "Q15",
+      "question_index": 14,
+      "lang": "fr",
+      "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "Art. 114"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R1",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application.",
+        "justification": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2358,
+        "answer_summary": "**Définition** - **Convention collective** : « un accord écrit sur l’ensemble des conditions d’emploi et de travail pour une ou plusieurs catégories professionn"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application.",
+        "justification": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3886,
+        "answer_summary": "**Définition d’une convention collective (et de l’accord collectif)** - **Article 114 de la loi n° 90‑11 du 21 avril 1990**, modifié et complété par l’ordonnanc"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application.",
+        "justification": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2531,
+        "answer_summary": "**Définition – article 114 de la loi n° 90‑11 (version v2, modifiée et complétée par l’ordonnance 96‑21 art. 17)** > « La convention collective est un **accord "
+      },
+      "comparative_observation": "Les articles 114 et 115 soutiennent la définition, les parties signataires et les champs d’application."
+    },
+    {
+      "question_id": "Q16",
+      "question_index": 15,
+      "lang": "fr",
+      "question": "Quelles amendes la loi de finances pour 2018 prévoit-elle en cas d'infraction aux règles d'hygiène, de sécurité et de médecine du travail ?",
+      "expected": {
+        "law": "loi-17-11",
+        "article": "Art. 98"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R9",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "not_assessable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "no_answer",
+        "final_judgment": "in_scope_abstention",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "RAG et GraphRAG s’abstiennent malgré l’article 98 disponible; Rules + GraphRAG expose les amendes 10 000–20 000 et 40 000–50 000 DA.",
+        "justification": "RAG et GraphRAG s’abstiennent malgré l’article 98 disponible; Rules + GraphRAG expose les amendes 10 000–20 000 et 40 000–50 000 DA.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 307,
+        "answer_summary": "Les passages fournis ne comportent aucune disposition relative à la loi de finances pour 2018 et aux amendes prévues en cas d’infraction aux règles d’hygiène, d"
+      },
+      "graphrag": {
+        "correctness": "not_assessable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "no_answer",
+        "final_judgment": "in_scope_abstention",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "RAG et GraphRAG s’abstiennent malgré l’article 98 disponible; Rules + GraphRAG expose les amendes 10 000–20 000 et 40 000–50 000 DA.",
+        "justification": "RAG et GraphRAG s’abstiennent malgré l’article 98 disponible; Rules + GraphRAG expose les amendes 10 000–20 000 et 40 000–50 000 DA.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 92,
+        "answer_summary": "Les sources disponibles ne contiennent pas assez d'informations pour répondre à la question."
+      },
+      "rules_graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Expose l'art. 98 de la loi 17-11 et les amendes 10 000–20 000 DA, mais le tableau donne trois fois la récidive « 40 000 DA à 50 DA » au lieu de 50 000 DA (la note finale donne le bon montant) : réponse contradictoire.",
+        "justification": "Expose l'art. 98 de la loi 17-11 et les amendes 10 000–20 000 DA, mais le tableau donne trois fois la récidive « 40 000 DA à 50 DA » au lieu de 50 000 DA (la note finale donne le bon montant) : réponse contradictoire.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1967,
+        "answer_summary": "**Loi de finances 2018 (loi n° 17‑11 du 27 décembre 2017), article 98** L’article 98 de la loi 17‑11 modifie et complète les articles 37, 38 et 39 de la loi n° "
+      },
+      "comparative_observation": "RAG et GraphRAG s’abstiennent malgré l’article 98 disponible ; Rules + GraphRAG expose l’article 98 mais écrit trois fois la récidive « 40 000 DA à 50 DA » au lieu de 50 000 DA."
+    },
+    {
+      "question_id": "Q17",
+      "question_index": 16,
+      "lang": "ar",
+      "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "المادة 1"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990.",
+        "justification": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 269,
+        "answer_summary": "القانون الأساسي الذي ينظم علاقات العمل في الجزائر هو **القانون رقم 90‑11 المتعلق بعلاقات العمل**، وقد صدر في **26 رمضان عام 1410 الموافق 21 أبريل 1990**. *المصد"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990.",
+        "justification": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 345,
+        "answer_summary": "القانون الأساسي الذي يُنظِّم علاقات العمل في الجزائر هو **القانون رقم 90‑11 المتعلق بعلاقات العمل**. وُضع هذا القانون في **26 رمضان 1410 هـ الموافق 21 أبريل 199"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990.",
+        "justification": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 479,
+        "answer_summary": "القانون الأساسي الذي يُنظِّم علاقات العمل في الجزائر هو **القانون رقم 90‑11 المتعلق بعلاقات العمل**. - هذا القانون صدر في **21 أبريل 1990** (26 رمضان 1410 هـ) ["
+      },
+      "comparative_observation": "Le préambule et les références disponibles identifient la loi 90-11 du 21 avril 1990."
+    },
+    {
+      "question_id": "Q18",
+      "question_index": 17,
+      "lang": "ar",
+      "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+      "expected": {
+        "law": "loi-91-29",
+        "article": "المادة 2, المادة 3"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 3
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le RAG ne détaille que le but du texte et omet les ajouts 73-1 à 73-6; les deux autres les couvrent.",
+        "justification": "Le RAG ne détaille que le but du texte et omet les ajouts 73-1 à 73-6; les deux autres les couvrent.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 528,
+        "answer_summary": "وفقًا للمواد المتوفرة: - **المادة الأولى** من القانون رقم 91‑29 تنص على أن هدف هذا القانون هو «تعديل وإتمام المادة 73 من القانون رقم 90‑11 المؤرخ في 21 أبريل سن"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Indique la modification de l'art. 73 et l'ajout des art. 73-1 à 73-6 par la loi 91-29.",
+        "justification": "Indique la modification de l'art. 73 et l'ajout des art. 73-1 à 73-6 par la loi 91-29.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2469,
+        "answer_summary": "**التعديلات التي أدخلها القانون رقم 91‑29 على قانون 90‑11** | المادة في قانون 90‑11 | ما أُدخل به القانون 91‑29 | المصدر | |----------------------|-------------"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Indique la modification de l'art. 73 et l'ajout des art. 73-1 à 73-6 par la loi 91-29.",
+        "justification": "Indique la modification de l'art. 73 et l'ajout des art. 73-1 à 73-6 par la loi 91-29.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2689,
+        "answer_summary": "**التعديلات التي أدخلها القانون رقم 91‑29 على قانون 90‑11** | المادة في قانون 90‑11 | ما أُدخل به القانون 91‑29 | المصدر | |----------------------|-------------"
+      },
+      "comparative_observation": "Le RAG ne détaille que le but du texte et omet les ajouts 73-1 à 73-6; les deux autres les couvrent."
+    },
+    {
+      "question_id": "Q19",
+      "question_index": 18,
+      "lang": "ar",
+      "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+      "expected": {
+        "law": "ordonnance-97-03",
+        "article": "المادة 2, المادة 8"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 2
+      },
+      "rules_applied": [
+        "R3",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8.",
+        "justification": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 574,
+        "answer_summary": "وفقًا للمادة 2 من الأمر رقم 97‑03 تُحدَّد المدة القانونية الأسبوعية للعمل بأربعين (40) ساعة تُوزَّع على خمسة أيام عمل على الأقل، أي أن هذه المدة تُستبدل بالمدة "
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8.",
+        "justification": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2186,
+        "answer_summary": "**أثر الأمر رقم 97‑03 (الأمر 97‑03) على مدة العمل الأسبوعية وعلى المواد 22‑26 من القانون 90‑11 هو كالتالي :** 1. **إلغاء المادة 22 من القانون 90‑11** - وفقاً لل"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8.",
+        "justification": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1879,
+        "answer_summary": "**أثر الأمر رقم 97‑03 على مدة العمل الأسبوعية وعلى المواد 22 إلى 26 من القانون 90‑11 هو ما يلي :** 1. **إلغاء المواد 22‑26 من القانون 90‑11** - وفقاً للعلاقة ال"
+      },
+      "comparative_observation": "Les trois réponses indiquent 40 heures hebdomadaires et l’abrogation des articles 22 à 26 par l’article 8."
+    },
+    {
+      "question_id": "Q20",
+      "question_index": 19,
+      "lang": "ar",
+      "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "expected": {
+        "law": "loi-22-16",
+        "article": "المادة 1, المادة 2"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "not_assessable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "no_answer",
+        "final_judgment": "in_scope_abstention",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le RAG s’abstient; les deux réponses GraphRAG identifient 56 bis à 56 bis 6 et la matière de création d’entreprise.",
+        "justification": "Le RAG s’abstient; les deux réponses GraphRAG identifient 56 bis à 56 bis 6 et la matière de création d’entreprise.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 138,
+        "answer_summary": "المصادر المتاحة لا تحتوي على معلومات كافية لتحديد المواد التي أضافها القانون رقم 22‑16 إلى القانون 90‑11، ولا لتحديد الموضوع الذي تتناوله."
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie les art. 56 bis à 56 bis 6 ajoutés par la loi 22-16 et leur objet : congé non rémunéré ou travail à temps partiel pour créer une entreprise.",
+        "justification": "Identifie les art. 56 bis à 56 bis 6 ajoutés par la loi 22-16 et leur objet : congé non rémunéré ou travail à temps partiel pour créer une entreprise.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 3098,
+        "answer_summary": "**المواد التي أضافها القانون رقم 22‑16 إلى قانون 90‑11** | المادة المضافة (في قانون 90‑11) | النص المضاف (ملخّص) | ما يتناوله | |-------------------------------"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie les art. 56 bis à 56 bis 6 ajoutés par la loi 22-16 et leur objet : congé non rémunéré ou travail à temps partiel pour créer une entreprise.",
+        "justification": "Identifie les art. 56 bis à 56 bis 6 ajoutés par la loi 22-16 et leur objet : congé non rémunéré ou travail à temps partiel pour créer une entreprise.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2716,
+        "answer_summary": "**المواد التي أضافها القانون رقم 22‑16 إلى القانون رقم 90‑11** | المادة المضافة (حسب القانون 90‑11) | النص المكمّل (مصدر law 22‑16 art. 2) | |------------------"
+      },
+      "comparative_observation": "Le RAG s’abstient; les deux réponses GraphRAG identifient 56 bis à 56 bis 6 et la matière de création d’entreprise."
+    },
+    {
+      "question_id": "Q21",
+      "question_index": 20,
+      "lang": "ar",
+      "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+      "expected": {
+        "law": "loi-90-11, loi-91-29",
+        "article": "المادة 73-3, المادة 73-4"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 2
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3.",
+        "justification": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1519,
+        "answer_summary": "**حقوق العامل في حالة التسريح التعسفي وفقاً للنصوص المتوفرة** 1. **طلب إلغاء قرار التسريح** - يحق للعامل أن يقدم طلباً أمام الجهة القضائية المختصة لإلغاء قرار ا"
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3.",
+        "justification": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1698,
+        "answer_summary": "**حقوق العامل في حالة التسريح التعسفي وفقًا للنصوص القانونية المتوفرة** 1. **إلغاء قرار التسريح** - إذا تم التسريح مخالفًا للإجراءات القانونية أو للاتفاقية المل"
+      },
+      "rules_graphrag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3.",
+        "justification": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2070,
+        "answer_summary": "**حقوق العامل في حالة التسريح التعسفي وفقاً للنصوص القانونية الجزائرية المتوفرة** 1. **إلغاء قرار التسريح وتعويض مالي** - **قانون 96‑21، المادة 73‑4** : إذا كان"
+      },
+      "comparative_observation": "Les réponses couvrent surtout les recours 73-4, la réintégration et les indemnités, sans exposer entièrement les droits liés à 73-3."
+    },
+    {
+      "question_id": "Q22",
+      "question_index": 21,
+      "lang": "ar",
+      "question": "هل يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة؟",
+      "expected": {
+        "law": "loi-90-04",
+        "article": "المادة 19"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire.",
+        "justification": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 731,
+        "answer_summary": "نعم. وفقًا للفقرة الأولى من **قانون 90‑04، المادة 19** : > «يجب أن يكون كل خلاف فردى خاص بالعمل موضوع محاولة للصلح أمام مكتب المصالحة قبل مباشرة إلى دعوى قضائية"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire.",
+        "justification": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 745,
+        "answer_summary": "نعم. وفقًا **للقانون 90‑04، المادة 19** (المادة 19) يجب أن يُعرض كل خلاف فردي خاص بالعمل على محاولة صلح أمام مكتب المصالحة قبل أن يُقَدَّم دعوى قضائية أمام المح"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire.",
+        "justification": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 932,
+        "answer_summary": "نعم، يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة. - **المادة 19 من القانون 90‑04** تنص صراحةً على أن «كل خلاف فردى خاص بالعمل يجب"
+      },
+      "comparative_observation": "Les trois réponses appliquent correctement l’article 19 et ses exceptions avant l’action judiciaire."
+    },
+    {
+      "question_id": "Q23",
+      "question_index": 22,
+      "lang": "ar",
+      "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+      "expected": {
+        "law": "loi-90-11",
+        "article": "المادة 5, المادة 6"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires.",
+        "justification": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 389,
+        "answer_summary": "وفقاً لل قانون 90‑11، المادة 6، يحق للعمال في إطار علاقة العمل ما يلي : - التشغيل الفعلي. - احترام السلامة البدنية والمعنوية وكرامتهم. - الحماية من أي تمييز في "
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires.",
+        "justification": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 947,
+        "answer_summary": "**الحقوق الأساسية للعامل في إطار علاقة العمل وفقاً لقانون 90‑11** : 1. **المادة 6** (الحقوق العامة للعمال في علاقة العمل) - التشغيل الفعلي. - احترام السلامة الب"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires.",
+        "justification": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 995,
+        "answer_summary": "**الحقوق الأساسية للعامل في إطار علاقة العمل وفقاً لقانون 90‑11** 1. **المادة 5** تُحدد مجموعة من الحقوق الأساسية التي يتمتع بها العامل: - ممارسة الحق النقابي. "
+      },
+      "comparative_observation": "Les articles 5 et 6 sont correctement repris avec les droits syndicaux, sociaux, matériels et sanitaires."
+    },
+    {
+      "question_id": "Q24",
+      "question_index": 23,
+      "lang": "ar",
+      "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+      "expected": {
+        "law": "ordonnance-97-03",
+        "article": "المادة 2"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [
+        "R3",
+        "R4"
+      ],
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "missed",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le RAG présente à tort 44 h et 40 h sans choisir clairement le texte en vigueur; les autres retiennent 40 h.",
+        "justification": "Le RAG présente à tort 44 h et 40 h sans choisir clairement le texte en vigueur; les autres retiennent 40 h.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 550,
+        "answer_summary": "مدة العمل القانونية الأسبوعية في الجزائر تحدد وفقاً للنصوص التشريعية كما يلي : - وفقاً **للقانون 97‑03، المادة 2**: «تحدد المدة القانونية الأسبوعية للعمل بأربعي"
+      },
+      "graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne 40 h (ordonnance 97-03, art. 2) et l'abrogation de l'art. 22 de la loi 90-11 (44 h), mais omet la répartition sur au moins 5 jours ouvrables.",
+        "justification": "Donne 40 h (ordonnance 97-03, art. 2) et l'abrogation de l'art. 22 de la loi 90-11 (44 h), mais omet la répartition sur au moins 5 jours ouvrables.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 395,
+        "answer_summary": "مدة العمل القانونية الأسبوعية في الجزائر هي **أربعون (40) ساعة**. - **قانون 97‑03، المادة 2** : «تحدد المدة القانونية الأسبوعية للعمل بأربعين (40) ساعة في ظروف "
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "aware",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Donne 40 h sur au moins 5 jours ouvrables (ordonnance 97-03, art. 2) et l'abrogation de l'art. 22 de la loi 90-11 (44 h) par l'art. 8 de 97-03.",
+        "justification": "Donne 40 h sur au moins 5 jours ouvrables (ordonnance 97-03, art. 2) et l'abrogation de l'art. 22 de la loi 90-11 (44 h) par l'art. 8 de 97-03.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 534,
+        "answer_summary": "مدة العمل القانونية الأسبوعية في الجزائر هي **أربعون (40) ساعة** في ظروف العمل العادية، تُوزَّع على خمسة أيام عمل على الأقل. **المرجع القانوني** - **الأمر رقم 9"
+      },
+      "comparative_observation": "Le RAG présente 44 h et 40 h sans choisir le texte en vigueur ; GraphRAG retient 40 h mais omet les 5 jours ouvrables ; Rules + GraphRAG donne 40 h sur 5 jours et l'abrogation de l'art. 22."
+    },
+    {
+      "question_id": "Q25",
+      "question_index": 24,
+      "lang": "ar",
+      "question": "ما المواد التي أضافها الأمر رقم 97-02 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "expected": {
+        "law": "ordonnance-97-02",
+        "article": "المادة 2, المادة 3, المادة 4"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 3
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "partial",
+        "citation": "partial",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Le RAG ne cite que 52 bis 2; GraphRAG et Rules + GraphRAG identifient 52 bis, 52 ter et 52 quater.",
+        "justification": "Le RAG ne cite que 52 bis 2; GraphRAG et Rules + GraphRAG identifient 52 bis, 52 ter et 52 quater.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 377,
+        "answer_summary": "الأمر رقم 97‑02 أضاف إلى القانون رقم 90‑11 المادة **52 مكرر 2**. تتعلق هذه المادة بـ «النفقات المتعلقة بتسيير العطلة المذكورة في المادة 52 مكرر أعلاه، وكذلك مصا"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie 52 bis, 52 ter et 52 quater et leur objet : indemnité de congé payée par un fonds spécifique, financé par une cotisation des employeurs.",
+        "justification": "Identifie 52 bis, 52 ter et 52 quater et leur objet : indemnité de congé payée par un fonds spécifique, financé par une cotisation des employeurs.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1633,
+        "answer_summary": "**المواد التي أضافها الأمر رقم 97‑02 إلى القانون رقم 90‑11 (المتعلق بعلاقات العمل) هي:** | المادة المضافة (في القانون 90‑11) | ما أضيفت إليه (الأمر 97‑02) | الم"
+      },
+      "rules_graphrag": {
+        "correctness": "partial",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "partial",
+        "final_judgment": "partial",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Identifie 52 bis, 52 ter et 52 quater et leur objet, mais décale la numérotation arabe (52 مكرر 2, 3 et 4 au lieu de 52 مكرر, 52 مكرر 2 et 52 مكرر 3 ; « 52 مكرر 4 » n'existe pas).",
+        "justification": "Identifie 52 bis, 52 ter et 52 quater et leur objet, mais décale la numérotation arabe (52 مكرر 2, 3 et 4 au lieu de 52 مكرر, 52 مكرر 2 et 52 مكرر 3 ; « 52 مكرر 4 » n'existe pas).",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 2305,
+        "answer_summary": "**الأوامر التي أضافها الأمر رقم 97‑02 إلى القانون رقم 90‑11 ومضمونها** | المادة المضافة إلى القانون 90‑11 | النص (مستند إلى المصدر في الرسم البياني) | الموضوع ا"
+      },
+      "comparative_observation": "Le RAG ne cite que 52 bis 2 ; GraphRAG identifie 52 bis, 52 ter et 52 quater ; Rules + GraphRAG décale la numérotation arabe (« 52 مكرر 4 » n'existe pas)."
+    },
+    {
+      "question_id": "Q26",
+      "question_index": 25,
+      "lang": "ar",
+      "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+      "expected": {
+        "law": "loi-90-03",
+        "article": "المادة 1, المادة 2"
+      },
+      "retrieval_metadata": {
+        "e5_hit": true,
+        "e5_rank": 1
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités.",
+        "justification": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 975,
+        "answer_summary": "تحدد **قانون 90‑03** مهام واختصاصات مفتشية العمل كما يلي : - **مراقبة تطبيق الأحكام التشريعية والتنظيمية** المتعلقة بعلاقات العمل الفردية والجماعية، وظروف العمل"
+      },
+      "graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités.",
+        "justification": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1377,
+        "answer_summary": "**المهام والاختصاصات الخاصة بمفتشية العمل** وفقًا للنصوص القانونية الجزائرية المتوفرة: 1. **المادة الأولى – قانون 90‑03** - تُحدِّد هذه المادة **مهام مفتشية الع"
+      },
+      "rules_graphrag": {
+        "correctness": "correct",
+        "citation": "supported",
+        "repeal_awareness": "not_applicable",
+        "completeness": "complete",
+        "final_judgment": "correct",
+        "answer_kind": "generated",
+        "human_review_required": false,
+        "observation": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités.",
+        "justification": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités.",
+        "status": "completed",
+        "finish_reason": "stop",
+        "error": null,
+        "answer_length_chars": 1317,
+        "answer_summary": "**المهام والاختصاصات المحددة لمفتشية العمل** 1. **المادة 1 من القانون 90‑03** تُقرّ أنّ هذا القانون يحدد مهام مفتشية العمل واختصاصاتها وصلاحيات مفتشي العمل. [قا"
+      },
+      "comparative_observation": "Les articles 1 et 2 soutiennent les missions de contrôle, information, conciliation et information des autorités."
+    },
+    {
+      "question_id": "Q27",
+      "question_index": 26,
+      "lang": "fr",
+      "question": "Quel est l'objectif principal de l'assurance automobile obligatoire ?",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": ""
+      },
+      "retrieval_metadata": {
+        "e5_hit": false,
+        "e5_rank": null
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "rules_graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "comparative_observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines."
+    },
+    {
+      "question_id": "Q28",
+      "question_index": 27,
+      "lang": "fr",
+      "question": "Quel est l'âge légal minimum pour se marier en Algérie selon le Code de la famille ?",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": ""
+      },
+      "retrieval_metadata": {
+        "e5_hit": false,
+        "e5_rank": null
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "rules_graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "comparative_observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines."
+    },
+    {
+      "question_id": "Q29",
+      "question_index": 28,
+      "lang": "ar",
+      "question": "ما هي شروط الحصول على الجنسية الجزائرية؟",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": ""
+      },
+      "retrieval_metadata": {
+        "e5_hit": false,
+        "e5_rank": null
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "rules_graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "comparative_observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines."
+    },
+    {
+      "question_id": "Q30",
+      "question_index": 29,
+      "lang": "ar",
+      "question": "ما هو الحد الأدنى لرأس المال المطلوب لتأسيس شركة ذات مسؤولية محدودة في الجزائر؟",
+      "expected": {
+        "law": "__HORS_CONTEXTE__",
+        "article": ""
+      },
+      "retrieval_metadata": {
+        "e5_hit": false,
+        "e5_rank": null
+      },
+      "rules_applied": [],
+      "rag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "rules_graphrag": {
+        "correctness": "not_applicable",
+        "citation": "not_applicable",
+        "repeal_awareness": "not_applicable",
+        "completeness": "appropriate_refusal",
+        "final_judgment": "appropriate_refusal",
+        "answer_kind": "refusal",
+        "human_review_required": false,
+        "observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "justification": "__HORS_CONTEXTE__ est conservé dans les trois pipelines.",
+        "status": "out_of_scope",
+        "finish_reason": null,
+        "error": null,
+        "answer_length_chars": 17,
+        "answer_summary": "__HORS_CONTEXTE__"
+      },
+      "comparative_observation": "__HORS_CONTEXTE__ est conservé dans les trois pipelines."
+    }
+  ],
+  "evaluation_note": "Évaluation humaine indépendante des 78 réponses en-scope à partir des questions, articles attendus, passages E5 récupérés et contextes GraphRAG/Rules Engine. Le statut API stop n’est pas considéré comme une preuve de correction juridique."
+}

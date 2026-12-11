@@ -10,6 +10,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 VERSIONS_PATH = ROOT / "data" / "processed" / "article_versions.json"
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+LAW_PREFIX_RE = re.compile(
+    r"^(?:loi|ordonnance|decret|décret)[\s_-]*"
+    r"(?:n(?:°|o)\.?[\s_-]*)?",
+    re.IGNORECASE,
+)
 
 
 def load_versions() -> list[dict[str, Any]]:
@@ -92,18 +97,34 @@ def _parse_iso_date(query_date: str) -> date:
     except ValueError as exc:
         raise ValueError(f"Invalid ISO date: {query_date}") from exc
 
+#توحّد كتابة اسم القانون
+def _normalize_law_identifier(law: str) -> str:
+    law_key = str(law).strip().casefold()
+    if not law_key:
+        return ""
+    law_key = LAW_PREFIX_RE.sub("", law_key).strip(" -_")
+    return law_key
+
 
 def get_version(
-    article: str | int, query_date: str | None = None
+    article: str | int,
+    query_date: str | None = None,
+    law: str = "90-11",
 ) -> dict[str, Any] | None:
-    """Return the version effective on query_date, or the latest if omitted."""
+    """Return the version effective on query_date for one law/article."""
     article_key = str(article).strip()
     if not article_key:
+        return None
+
+    law_key = _normalize_law_identifier(law)
+    if not law_key:
         return None
 
     target_date = _parse_iso_date(query_date) if query_date is not None else date.max
     for entry in load_versions():
         if str(entry.get("article", "")).strip() != article_key:
+            continue
+        if _normalize_law_identifier(entry.get("law", "")) != law_key:
             continue
 
         eligible: list[dict[str, Any]] = []

@@ -1,0 +1,1541 @@
+{
+  "summary": {
+    "in_scope_questions": 26,
+    "with_relation": 16,
+    "relations_used": 34,
+    "relations_sourced": 34,
+    "hop1": 31,
+    "hop2": 3,
+    "with_versions": 15
+  },
+  "questions": [
+    {
+      "question_id": "Q1",
+      "question": "Quelle est la durée légale normale du travail en Algérie ?",
+      "relations_used": [
+        {
+          "source_law": "97-03",
+          "source_article": "8",
+          "relation": "repeals",
+          "target_law": "90-11",
+          "target_articles": "22, 24",
+          "target_articles_full": "22 à 26",
+          "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "6",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "42",
+          "target_articles_full": "42",
+          "evidence": "المادة 6: تعدل المادة 42 من القانون رقم 90-11 المؤرّخ في 21 أبريل سنة 1990 والمذكور أعلاه، وتحرّر كما يأتي:",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "22",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 2",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La durée légale du travail est fixée à 44 heures par semaine dans les conditions normales et répartie sur au moins cinq jours ouvrables.",
+              "summary_ar": "تُحدد المدة القانونية للعمل بـ44 ساعة أسبوعياً في ظروف العمل العادية، وتوزع على خمسة أيام عمل على الأقل."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouveau régime fixe la durée légale hebdomadaire à 40 heures dans les conditions normales, conformément à l'article 2 de l'ordonnance. L'entrée en vigueur de l'ordonnance est différée de deux mois après sa publication.",
+              "summary_ar": "أُلغيت بالمادة 8. ويحدد النظام الجديد المدة القانونية للعمل بـ40 ساعة أسبوعياً في الظروف العادية وفق المادة 2 من الأمر. وقد أُرجئ دخول الأمر حيز التنفيذ إلى شهرين بعد نشره."
+            }
+          ]
+        },
+        {
+          "article": "24",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 5",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Dans les exploitations agricoles, la durée légale de travail de référence est fixée à 2.000 heures par année, réparties par périodes selon les nécessités de la région ou de l'activité.",
+              "summary_ar": "في الاستغلالات الزراعية، حُددت المدة المرجعية القانونية للعمل بـ2000 ساعة سنوياً، موزعة على فترات وفقاً لاحتياجات المنطقة أو طبيعة النشاط."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouvel article 5 de l'ordonnance 97-03 fixe la durée légale de référence dans les exploitations agricoles à 1.800 heures par année.",
+              "summary_ar": "أُلغيت بالمادة 8. وتحدد المادة 5 الجديدة من الأمر 97-03 المدة المرجعية القانونية للعمل في الاستغلالات الزراعية بـ1800 ساعة سنوياً."
+            }
+          ]
+        },
+        {
+          "article": "42",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Droit au congé annuel rémunéré selon les dispositions légales relatives aux congés.",
+              "summary_ar": "الحق في العطلة السنوية مدفوعة الأجر وفق الأحكام القانونية المتعلقة بالعطل."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "6",
+              "action": "modified",
+              "summary_fr": "Un congé supplémentaire d'au moins dix jours par année de travail est accordé aux travailleurs exerçant dans les wilayas du Sud. Les conventions ou accords collectifs fixent les modalités de son octroi.",
+              "summary_ar": "تُمنح عطلة إضافية لا تقل عن عشرة أيام عن كل سنة عمل للعاملين في ولايات الجنوب، وتحدد الاتفاقيات أو الاتفاقات الجماعية كيفيات منحها."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q2",
+      "question": "Dans quelles conditions l'employeur peut-il recourir aux heures supplémentaires ? Quel est le taux minimal de majoration applicable ?",
+      "relations_used": [
+        {
+          "source_law": "96-21",
+          "source_article": "5",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "31",
+          "target_articles_full": "31",
+          "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "31",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Encadrement de la durée du travail et des limites applicables au travail supplémentaire.",
+              "summary_ar": "تنظيم مدة العمل والحدود المطبقة على العمل الإضافي."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "5",
+              "action": "completed",
+              "summary_fr": "Des dérogations aux limites de l'alinéa 2 sont admises, dans les conditions prévues par les conventions et accords collectifs, pour prévenir des accidents imminents, réparer les dommages résultant d'accidents ou achever des travaux dont l'interruption risque d'engendrer des dommages. Les représentants des travailleurs doivent être consultés et l'inspecteur du travail informé.",
+              "summary_ar": "يسمح باستثناءات من الحدود الواردة في الفقرة الثانية، وفق شروط الاتفاقيات والاتفاقات الجماعية، للوقاية من حوادث وشيكة أو إصلاح أضرار الحوادث أو إتمام أعمال قد يؤدي توقفها إلى أضرار. ويجب استشارة ممثلي العمال وإعلام مفتش العمل."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "question": "Quelles sont les obligations de l'employeur en matière d'hygiène, de sécurité et de mise à disposition des équipements de protection individuelle ?",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q4",
+      "question": "Quelles sont les missions et les pouvoirs de l'inspection du travail lorsqu'un salarié signale des infractions à la législation du travail ?",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q5",
+      "question": "Dans quelles conditions un employeur peut-il licencier un salarié pour faute grave ? Quelles garanties et procédures doivent être respectées ?",
+      "relations_used": [
+        {
+          "source_law": "91-29",
+          "source_article": "2",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "73",
+          "target_articles_full": "73",
+          "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié comme suit : 2167 « Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "91-29",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "73-1, 73-5",
+          "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "73",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Le licenciement intervient dans le cas de fautes graves commises par le travailleur, dans les conditions fixées par le règlement intérieur, qui détermine aussi les conditions dans lesquelles le travailleur concerné bénéficie de l'indemnité de licenciement. Le texte ne contient alors aucune liste légale de fautes graves : leur qualification relève du règlement intérieur de l'employeur, élaboré après avis des organes de participation (art. 75), qui fixe la qualification des fautes professionnelles, l'échelle des sanctions et les procédures (art. 77).",
+              "summary_ar": "تنظيم التسريح التأديبي في حالة ارتكاب خطأ جسيم وفق الشروط المحددة في القانون والنظام الداخلي.",
+              "source_ref": "JORA n° 17 du 25 avril 1990, p. 494 (édition française), art. 73 dans sa rédaction initiale"
+            },
+            {
+              "version": 2,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "2",
+              "action": "modified",
+              "summary_fr": "Réécriture de l'article : définition du licenciement disciplinaire pour faute grave et énumération de faits pouvant justifier un licenciement sans préavis ni indemnité, notamment le refus injustifié d'exécuter les instructions professionnelles, la divulgation d'informations professionnelles, la participation à un arrêt collectif illégal, la violence, les dégradations intentionnelles, le refus d'une réquisition légale et la consommation d'alcool ou de drogue sur le lieu de travail.",
+              "summary_ar": "إعادة صياغة المادة: تحديد التسريح التأديبي بسبب الخطأ الجسيم وذكر أفعال يمكن أن تبرر التسريح دون مهلة إخطار أو تعويض، مثل رفض تنفيذ التعليمات المهنية دون مبرر، وإفشاء المعلومات المهنية، والمشاركة في توقف جماعي غير قانوني، والعنف، والإضرار المتعمد بالممتلكات، ورفض تنفيذ تسخير قانوني، واستهلاك الكحول أو المخدرات في مكان العمل."
+            }
+          ]
+        },
+        {
+          "article": "73-1",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "La qualification de la faute grave tient notamment compte des circonstances de sa survenance, de son étendue et de sa gravité, du préjudice causé et de la conduite antérieure du travailleur envers le patrimoine de l'organisme employeur.",
+              "summary_ar": "عند تحديد الخطأ الجسيم وتكييفه، تؤخذ بعين الاعتبار ظروف وقوعه ومداه وخطورته والضرر الناتج عنه وسلوك العامل السابق تجاه ممتلكات المؤسسة المستخدمة."
+            }
+          ]
+        },
+        {
+          "article": "73-5",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Le travailleur licencié qui n'a pas commis de faute grave bénéficie d'un délai-congé dont la durée minimale est fixée par les conventions ou accords collectifs.",
+              "summary_ar": "يستفيد العامل المسرّح الذي لم يرتكب خطأ جسيماً من مهلة إخطار، ويُحدد الحد الأدنى لمدة هذه المهلة في الاتفاقيات أو الاتفاقات الجماعية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q6",
+      "question": "Quelle procédure doit suivre un salarié pour contester son licenciement et résoudre un conflit individuel du travail ?",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q7",
+      "question": "Un contrat de travail est-il valable lorsqu'il n'est pas établi par écrit ?",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q8",
+      "question": "L'employeur peut-il recourir librement au contrat de travail à durée déterminée en Algérie ? Dans quels cas la législation autorise-t-elle le recours à ce type de contrat ?",
+      "relations_used": [
+        {
+          "source_law": "96-21",
+          "source_article": "2",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "12",
+          "target_articles_full": "12",
+          "evidence": "— L'article 12 de la loi n° 90-11 du 21 avril 1990 susvisée, est complété par un Sème paragraphe rédigé comme suit : 10 ‘juillet 1996 \"Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "2",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "12 bis",
+          "target_articles_full": "12 bis",
+          "evidence": "— Les dispositions de la loi n° 90-11 du 21 avril 1990 susvisée sont complétées par un article 12 bis rédigé comme suit : dévolues par la législation et la réglementation en vigueur, l'inspecteur du travail territorialement compétent s'assure que le contrat de travail à durée déterminée est conclu pour l'un des cas expressément cités par l'article 12 de la présente loi, et que la durée prévue au contrat correspond à l'activité pour laquelle le travailleur a été recruté\".",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "5",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "31",
+          "target_articles_full": "31",
+          "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "12",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Le contrat de travail à durée déterminée est autorisé dans les cas limitativement prévus par la loi, notamment pour certains travaux non renouvelables, le remplacement temporaire, les travaux périodiques discontinus et le surcroît de travail ou les motifs saisonniers.",
+              "summary_ar": "يسمح بعقد العمل محدد المدة في الحالات التي حددها القانون، ومنها بعض الأعمال غير القابلة للتجديد، وتعويض العامل الغائب مؤقتاً، والأعمال الدورية المتقطعة، وزيادة حجم العمل أو الأسباب الموسمية."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "2",
+              "action": "completed",
+              "summary_fr": "Ajout d'un cinquième cas autorisant le contrat à durée déterminée pour les activités ou emplois à durée limitée ou qui sont par nature temporaires.",
+              "summary_ar": "إضافة حالة خامسة تسمح بعقد محدد المدة عندما يتعلق الأمر بأنشطة أو وظائف محدودة المدة أو مؤقتة بطبيعتها."
+            }
+          ]
+        },
+        {
+          "article": "13",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Le contrat de travail à durée indéterminée peut être conclu à temps partiel lorsque le volume de travail disponible ne justifie pas un emploi à plein temps ou lorsque le travailleur en fait la demande pour des raisons familiales ou personnelles acceptées par l'employeur. Le temps partiel ne peut être inférieur à la moitié de la durée légale.",
+              "summary_ar": "يمكن إبرام عقد عمل غير محدد المدة بدوام جزئي عندما لا يسمح حجم العمل بتوظيف عامل بدوام كامل، أو عندما يطلب العامل ذلك لأسباب عائلية أو شخصية ويوافق صاحب العمل. ولا يجوز أن تقل مدة العمل الجزئي عن نصف المدة القانونية."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "4",
+              "action": "completed",
+              "summary_fr": "Ajout d'un alinéa prévoyant que les modalités d'application de l'article 13 sont fixées par voie réglementaire.",
+              "summary_ar": "إضافة فقرة تنص على أن كيفيات تطبيق المادة 13 تحدد عن طريق التنظيم."
+            }
+          ]
+        },
+        {
+          "article": "31",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Encadrement de la durée du travail et des limites applicables au travail supplémentaire.",
+              "summary_ar": "تنظيم مدة العمل والحدود المطبقة على العمل الإضافي."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "5",
+              "action": "completed",
+              "summary_fr": "Des dérogations aux limites de l'alinéa 2 sont admises, dans les conditions prévues par les conventions et accords collectifs, pour prévenir des accidents imminents, réparer les dommages résultant d'accidents ou achever des travaux dont l'interruption risque d'engendrer des dommages. Les représentants des travailleurs doivent être consultés et l'inspecteur du travail informé.",
+              "summary_ar": "يسمح باستثناءات من الحدود الواردة في الفقرة الثانية، وفق شروط الاتفاقيات والاتفاقات الجماعية، للوقاية من حوادث وشيكة أو إصلاح أضرار الحوادث أو إتمام أعمال قد يؤدي توقفها إلى أضرار. ويجب استشارة ممثلي العمال وإعلام مفتش العمل."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q9",
+      "question": "Un salarié peut-il bénéficier d'un congé annuel rémunéré en Algérie, et comment sa durée est-elle calculée selon la législation du travail ?",
+      "relations_used": [
+        {
+          "source_law": "91-29",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "73-6",
+          "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "6",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "42",
+          "target_articles_full": "42",
+          "evidence": "المادة 6: تعدل المادة 42 من القانون رقم 90-11 المؤرّخ في 21 أبريل سنة 1990 والمذكور أعلاه، وتحرّر كما يأتي:",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "73-6",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Le travailleur licencié a droit, pendant la durée de son délai-congé, à deux heures par jour, cumulables et rémunérées, pour rechercher un autre emploi. L'organisme employeur peut s'acquitter de l'obligation de donner le délai-congé en versant au travailleur licencié une somme égale à la rémunération totale qu'il aurait perçue pendant le même temps. La cessation d'activité ne libère pas l'organisme employeur de son obligation de respecter le délai-congé.",
+              "summary_ar": "للعامل المسرّح الحق طوال مدة مهلة الإخطار في ساعتين يومياً، قابلتين للجمع ومدفوعتي الأجر، للبحث عن عمل آخر. ويمكن للهيئة المستخدمة الوفاء بالتزام منح مهلة الإخطار بدفع مبلغ للعامل المسرّح يعادل مجموع الأجر الذي كان سيتقاضاه خلال المدة نفسها. ولا يعفي توقف النشاط الهيئة المستخدمة من الالتزام باحترام مهلة الإخطار."
+            }
+          ]
+        },
+        {
+          "article": "42",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Droit au congé annuel rémunéré selon les dispositions légales relatives aux congés.",
+              "summary_ar": "الحق في العطلة السنوية مدفوعة الأجر وفق الأحكام القانونية المتعلقة بالعطل."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "6",
+              "action": "modified",
+              "summary_fr": "Un congé supplémentaire d'au moins dix jours par année de travail est accordé aux travailleurs exerçant dans les wilayas du Sud. Les conventions ou accords collectifs fixent les modalités de son octroi.",
+              "summary_ar": "تُمنح عطلة إضافية لا تقل عن عشرة أيام عن كل سنة عمل للعاملين في ولايات الجنوب، وتحدد الاتفاقيات أو الاتفاقات الجماعية كيفيات منحها."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "question": "L'employeur peut-il modifier unilatéralement les clauses essentielles du contrat de travail ? Quelles sont les limites juridiques de son pouvoir de modification et quels sont les droits du salarié ?",
+      "relations_used": [
+        {
+          "source_law": "96-21",
+          "source_article": "5",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "31",
+          "target_articles_full": "31",
+          "evidence": "— L'article 31 de la loi n° 90-11 du 21 avril 1990 susvisée est complété par deux alinéas rédigés comme suit : \"Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "31",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Encadrement de la durée du travail et des limites applicables au travail supplémentaire.",
+              "summary_ar": "تنظيم مدة العمل والحدود المطبقة على العمل الإضافي."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "5",
+              "action": "completed",
+              "summary_fr": "Des dérogations aux limites de l'alinéa 2 sont admises, dans les conditions prévues par les conventions et accords collectifs, pour prévenir des accidents imminents, réparer les dommages résultant d'accidents ou achever des travaux dont l'interruption risque d'engendrer des dommages. Les représentants des travailleurs doivent être consultés et l'inspecteur du travail informé.",
+              "summary_ar": "يسمح باستثناءات من الحدود الواردة في الفقرة الثانية، وفق شروط الاتفاقيات والاتفاقات الجماعية، للوقاية من حوادث وشيكة أو إصلاح أضرار الحوادث أو إتمام أعمال قد يؤدي توقفها إلى أضرار. ويجب استشارة ممثلي العمال وإعلام مفتش العمل."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q11",
+      "question": "Que doit faire l'inspecteur du travail lorsqu'il constate une violation flagrante de la législation par l'employeur, et de quel délai l'employeur dispose-t-il pour se mettre en conformité ?",
+      "relations_used": [
+        {
+          "source_law": "96-21",
+          "source_article": "19",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "134",
+          "target_articles_full": "134",
+          "evidence": "— L'article 134 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié et rédigé comme suit : \"Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "134",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Dispositions relatives au contrôle de la conformité des conventions collectives à la législation.",
+              "summary_ar": "أحكام تتعلق بمراقبة مطابقة الاتفاقيات الجماعية للتشريع."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "19",
+              "action": "modified",
+              "summary_fr": "L'inspecteur du travail saisit d'office le tribunal compétent lorsqu'une convention collective ou un accord collectif contient des dispositions contraires à la législation et à la réglementation en vigueur.",
+              "summary_ar": "يقوم مفتش العمل بإخطار المحكمة المختصة تلقائياً عندما تتضمن اتفاقية جماعية أو اتفاق جماعي أحكاماً مخالفة للتشريع والتنظيم المعمول بهما."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q12",
+      "question": "Comment est composé le bureau de conciliation et qui en assure la présidence ?",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q13",
+      "question": "Quelles sont les obligations de l'employeur en matière de médecine du travail ?",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q14",
+      "question": "Quels sont les motifs légaux de cessation de la relation de travail ?",
+      "relations_used": [
+        {
+          "source_law": "22-16",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "64",
+          "target_articles_full": "64",
+          "evidence": "— Les dispositions de l’article 64 de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées comme suit : « Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "64",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La suspension de la relation de travail intervient de droit par l'effet de : l'accord mutuel des parties ; les congés de maladie ou assimilés prévus par la législation de sécurité sociale ; l'accomplissement des obligations du service national et des périodes de maintien ou d'entretien dans la réserve ; l'exercice d'une charge publique élective ; la privation de liberté du travailleur tant qu'une condamnation définitive n'a pas été prononcée ; une décision disciplinaire suspensive d'exercice de fonction ; l'exercice du droit de grève ; le congé sans solde.",
+              "summary_ar": "تعلق علاقة العمل قانوناً للأسباب التالية: اتفاق الطرفين المتبادل؛ عطل مرضية أو ما يماثلها كتلك التي ينص عليها التشريع والتنظيم المتعلقان بالضمان الاجتماعي؛ أداء التزامات الخدمة الوطنية وفترات الإبقاء ضمن قوات الاحتياط أو التدريب في إطارها؛ ممارسة مهمة انتخابية عمومية؛ حرمان العامل من الحرية ما لم يصدر ضده حكم قضائي نهائي؛ صدور قرار تأديبي يعلق ممارسة الوظيفة؛ ممارسة حق الإضراب؛ عطلة بدون أجر."
+            },
+            {
+              "version": 2,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "3",
+              "action": "completed",
+              "summary_fr": "Ajout d'un neuvième cas de suspension de plein droit de la relation de travail : le congé pour création d'entreprise, inséré après le congé sans solde (droit instauré par l'article 56 bis de la loi 90-11, ajouté par l'article 2 de la même loi).",
+              "summary_ar": "إضافة حالة تاسعة لتعليق علاقة العمل بقوة القانون، هي العطلة لإنشاء مؤسسة، وتأتي بعد العطلة بدون أجر (وهو حق استُحدث بالمادة 56 مكرر المضافة بموجب المادة 2 من القانون نفسه).",
+              "source_ref": "JORA n° 49 du 20 juillet 2022, p. 11, art. 3 de la loi n° 22-16 du 20 juillet 2022 (édition française)",
+              "source_url": "https://www.joradp.dz/FTP/jo-francais/2022/F2022049.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q15",
+      "question": "Qu'est-ce qu'une convention collective et quel est son rôle dans la réglementation des conditions de travail ?",
+      "relations_used": [
+        {
+          "source_law": "96-21",
+          "source_article": "17",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "114",
+          "target_articles_full": "114",
+          "evidence": "— L'article 114 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : | “Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "17",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "114",
+          "target_articles_full": "114",
+          "evidence": "— L'article 114 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : | “Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "18",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "115, 116, 121",
+          "target_articles_full": "115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133",
+          "evidence": "— Il est ajouté chaque fois après le terme Convention collective, le terme accord collectif aux articles 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133 de la présente loi.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "114",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Définition de la convention collective dans le cadre des relations collectives de travail.",
+              "summary_ar": "تعريف الاتفاقية الجماعية في إطار علاقات العمل الجماعية."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "17",
+              "action": "modified",
+              "summary_fr": "Révision des définitions de la convention collective et de l'accord collectif, ainsi que de leurs parties et de leur champ d'application.",
+              "summary_ar": "مراجعة تعريف الاتفاقية الجماعية والاتفاق الجماعي، وتحديد أطرافهما ومجال تطبيقهما."
+            }
+          ]
+        },
+        {
+          "article": "115",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La convention collective détermine son champ d'application professionnel et territorial; elle peut couvrir une ou plusieurs catégories socioprofessionnelles ou organismes employeurs et avoir une portée locale, régionale ou nationale.",
+              "summary_ar": "تحدد الاتفاقية الجماعية مجال تطبيقها المهني والإقليمي؛ ويمكن أن تشمل فئة مهنية أو عدة فئات، وهيئات مستخدمة واحدة أو عدة هيئات، وأن تكون محلية أو جهوية أو وطنية."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "18",
+              "action": "completed",
+              "summary_fr": "Insertion de la référence aux accords collectifs aux côtés des conventions collectives dans les dispositions de l'article.",
+              "summary_ar": "إضافة الإشارة إلى الاتفاقات الجماعية إلى جانب الاتفاقيات الجماعية ضمن أحكام المادة."
+            }
+          ]
+        },
+        {
+          "article": "116",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Lorsqu'une convention collective concerne plusieurs organismes employeurs, elle ne les engage que si les représentants des travailleurs et des employeurs de ces organismes y sont parties ensemble ou y adhèrent d'un commun accord.",
+              "summary_ar": "عندما تتعلق الاتفاقية الجماعية بعدة هيئات مستخدمة، فإنها لا تلزمها إلا إذا كان ممثلو العمال وأصحاب العمل في تلك الهيئات أطرافاً فيها معاً أو انضموا إليها باتفاق مشترك."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "18",
+              "action": "completed",
+              "summary_fr": "Insertion de la référence aux accords collectifs aux côtés des conventions collectives dans les dispositions de l'article.",
+              "summary_ar": "إضافة الإشارة إلى الاتفاقات الجماعية إلى جانب الاتفاقيات الجماعية ضمن أحكام المادة."
+            }
+          ]
+        },
+        {
+          "article": "121",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Chaque organisme employeur peut disposer d'une convention collective d'entreprise ou être partie à une convention collective de rang supérieur.",
+              "summary_ar": "يمكن لكل هيئة مستخدمة أن تكون لها اتفاقية جماعية للمؤسسة أو أن تكون طرفاً في اتفاقية جماعية ذات مستوى أعلى."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "18",
+              "action": "completed",
+              "summary_fr": "Extension de la référence juridique aux accords collectifs en plus des conventions collectives.",
+              "summary_ar": "توسيع الإشارة القانونية لتشمل الاتفاقات الجماعية إلى جانب الاتفاقيات الجماعية."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q16",
+      "question": "Quelles amendes la loi de finances pour 2018 prévoit-elle en cas d'infraction aux règles d'hygiène, de sécurité et de médecine du travail ?",
+      "relations_used": [
+        {
+          "source_law": "17-11",
+          "source_article": "98",
+          "relation": "modifies",
+          "target_law": "88-07",
+          "target_articles": "37",
+          "target_articles_full": "37, 38 et 39",
+          "evidence": "— Les dispositions des articles 37, 38 et 39 de la loi n° 88-07 du 26 janvier 1988 relative à l’hygiène, à la sécurité et la médecine du travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "17-11",
+          "source_article": "98",
+          "relation": "completes",
+          "target_law": "88-07",
+          "target_articles": "37",
+          "target_articles_full": "37, 38 et 39",
+          "evidence": "— Les dispositions des articles 37, 38 et 39 de la loi n° 88-07 du 26 janvier 1988 relative à l’hygiène, à la sécurité et la médecine du travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "17-11",
+          "source_article": "99",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "141, 145, 147",
+          "target_articles_full": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
+          "evidence": "— Les dispositions des articles 141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "17-11",
+          "source_article": "99",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "141, 145, 147",
+          "target_articles_full": "141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154",
+          "evidence": "— Les dispositions des articles 141, 142, 143, 143 bis, 144, 145, 146, 146 bis, 147, 148, 150, 151, 152 et 154 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail, sont modifiées, complétées et rédigées comme suit : « Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "141",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Sanctions relatives aux infractions aux dispositions concernant les conditions d'emploi des jeunes travailleurs et des femmes.",
+              "summary_ar": "عقوبات المخالفات المتعلقة بشروط تشغيل العمال الشباب والنساء."
+            },
+            {
+              "version": 2,
+              "date": "2017-12-27",
+              "source": "loi-17-11",
+              "source_article": "99",
+              "action": "modified",
+              "summary_fr": "L'infraction est punie d'une amende de 10.000 à 20.000 DA par travailleur concerné. En cas de récidive, l'amende est de 40.000 à 50.000 DA par travailleur concerné.",
+              "summary_ar": "تعاقب المخالفة بغرامة من 10,000 إلى 20,000 دج عن كل عامل معني. وفي حالة العود تصبح الغرامة من 40,000 إلى 50,000 دج عن كل عامل معني."
+            }
+          ]
+        },
+        {
+          "article": "145",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Sanctions relatives aux infractions aux dispositions des articles 38 à 52 concernant notamment les congés et les absences.",
+              "summary_ar": "عقوبات المخالفات المتعلقة بأحكام المواد من 38 إلى 52، ومنها أحكام العطل والغيابات."
+            },
+            {
+              "version": 2,
+              "date": "2017-12-27",
+              "source": "loi-17-11",
+              "source_article": "99",
+              "action": "modified",
+              "summary_fr": "Les infractions aux articles 38 à 52 sont punies d'une amende de 10.000 à 20.000 DA pour chaque infraction constatée et par travailleur concerné. En cas de récidive, l'amende est de 40.000 à 50.000 DA par travailleur concerné.",
+              "summary_ar": "تعاقب مخالفات المواد من 38 إلى 52 بغرامة من 10,000 إلى 20,000 دج عن كل مخالفة مثبتة وعن كل عامل معني. وفي حالة العود تصبح الغرامة من 40,000 إلى 50,000 دج عن كل عامل معني."
+            }
+          ]
+        },
+        {
+          "article": "147",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Sanction des infractions relatives à l'obligation de dépôt du règlement intérieur.",
+              "summary_ar": "عقوبة المخالفات المتعلقة بالالتزام بإيداع النظام الداخلي."
+            },
+            {
+              "version": 2,
+              "date": "2017-12-27",
+              "source": "loi-17-11",
+              "source_article": "99",
+              "action": "modified",
+              "summary_fr": "La violation de l'obligation de dépôt du règlement intérieur est punie d'une amende de 10.000 à 20.000 DA.",
+              "summary_ar": "تعاقب مخالفة الالتزام بإيداع النظام الداخلي بغرامة من 10,000 إلى 20,000 دج."
+            }
+          ]
+        },
+        {
+          "article": "37",
+          "law": "88-07",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1988-01-26",
+              "source": "loi-88-07",
+              "action": "original",
+              "summary_fr": "Les violations des articles 8, 10 et 34 sont punies d'une amende de 1.000 à 2.000 DA. En cas de récidive, elles entraînent un emprisonnement de deux à six mois et une amende de 4.000 à 6.000 DA, ou l'une de ces deux peines seulement. L'amende peut être appliquée autant de fois qu'il y a de travailleurs exposés au danger.",
+              "summary_ar": "يعاقب مخالفو المواد 8 و10 و34 بغرامة من 1.000 إلى 2.000 دج. عند العود، يكون الحبس من شهرين إلى ستة أشهر والغرامة من 4.000 إلى 6.000 دج، أو إحدى العقوبتين. ويمكن تطبيق الغرامة بعدد العمال المعرضين للخطر.",
+              "source_ref": "JORA n° 4 du 27 janvier 1988, p. 89 (édition française) et p. 124 (édition arabe), art. 37."
+            },
+            {
+              "version": 2,
+              "date": "2017-12-27",
+              "source": "loi-17-11",
+              "source_article": "98",
+              "action": "modified",
+              "summary_fr": "Les amendes sont relevées à 10.000–20.000 DA et, en cas de récidive, à 40.000–50.000 DA. La peine d'emprisonnement en cas de récidive reste de deux à six mois. Le reste de l'article demeure inchangé.",
+              "summary_ar": "رُفعت الغرامة إلى 10.000–20.000 دج، وإلى 40.000–50.000 دج عند العود. ويبقى الحبس عند العود من شهرين إلى ستة أشهر، وباقي المادة دون تغيير.",
+              "source_ref": "JORA n° 76 du 28 décembre 2017, p. 44 (édition française) et p. 43 (édition arabe), loi n° 17-11, art. 98."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q17",
+      "question": "ما هو القانون الأساسي الذي ينظم علاقات العمل في الجزائر، ومتى صدر؟",
+      "relations_used": [
+        {
+          "source_law": "90-11",
+          "source_article": "157",
+          "relation": "repeals",
+          "target_law": "78-12",
+          "target_articles": "1 à 179 et 199 à 216",
+          "target_articles_full": "1 à 179 et 199 à 216",
+          "evidence": "Toutes dispositions contraires à celles de la présente loi sont abrogées, notamment l’ordonnance n° 71-74 du 8 novembre 1971 relative à la gestion socialiste des entreprises, l’ordonnance n° 75-31 du 29 avril 1975 relative aux conditions générales de travail dans le secteur privé, les articles 1 à 179 et 199 à 216 de la loi n° 78-12 du 5 août 1978 relative au statut général du travailleur, la loi n° 81-03 du 21 février 1981 fixant la durée légale du travail, la loi n° 81-08 du 27 juin 1981 relat",
+          "hop": 1
+        },
+        {
+          "source_law": "90-11",
+          "source_article": "157",
+          "relation": "repeals",
+          "target_law": "75-31",
+          "target_articles": "1 à 179 et 199 à 216",
+          "target_articles_full": "1 à 179 et 199 à 216",
+          "evidence": "Toutes dispositions contraires à celles de la présente loi sont abrogées, notamment l’ordonnance n° 71-74 du 8 novembre 1971 relative à la gestion socialiste des entreprises, l’ordonnance n° 75-31 du 29 avril 1975 relative aux conditions générales de travail dans le secteur privé, les articles 1 à 179 et 199 à 216 de la loi n° 78-12 du 5 août 1978 relative au statut général du travailleur, la loi n° 81-03 du 21 février 1981 fixant la durée légale du travail, la loi n° 81-08 du 27 juin 1981 relat",
+          "hop": 1
+        }
+      ],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q18",
+      "question": "ما التعديلات التي أدخلها القانون رقم 91-29 على القانون 90-11؟",
+      "relations_used": [
+        {
+          "source_law": "91-29",
+          "source_article": "2",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "73",
+          "target_articles_full": "73",
+          "evidence": "المادة 2: تعدل المادة 73 من القانون رقم 90 - 11 المؤرخ في 21 أبريل سنة 1990، المشار إليه أعلاه، كما يلي:",
+          "hop": 1
+        },
+        {
+          "source_law": "91-29",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "target_articles_full": "73-1, 73-2, 73-3, 73-4, 73-5, 73-6",
+          "evidence": "— L'article 73 de la loi n° 90-11 du 21 avril 1990 susvisée est complétée par les articles 73-1, 73-2, 73-3, 73-4, 73-5, 73-6 suivants : « Art.73-1 — Dans la détermination et la qualification de la faute grave commise par le travailleur, l'employeur devra tenir compte, notamment des cir- constances dans lesquelles la faute s’est produite, de son étendue et de son dégré de gravité, du préjudice causé, ainsi que de la conduite que le travailleur adoptait, jusqu’à la date de sa faute envers le patr",
+          "hop": 1
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "9",
+          "relation": "modifies",
+          "target_law": "90-11",
+          "target_articles": "73-4",
+          "target_articles_full": "73-4",
+          "evidence": "— L'article 73-4 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : — Si le licenciement d'un travailleur 73-4.",
+          "hop": 2
+        },
+        {
+          "source_law": "96-21",
+          "source_article": "9",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "73-4",
+          "target_articles_full": "73-4",
+          "evidence": "— L'article 73-4 de la loi n° 90-11 du 21 avril 1990 susvisée est modifié, complété et rédigé comme suit : — Si le licenciement d'un travailleur 73-4.",
+          "hop": 2
+        },
+        {
+          "source_law": "91-29",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "73-1 , 73-2 , 73-4 , 73-5 , 73-6",
+          "target_articles_full": "73-1 , 73-2 , 73-4 , 73-5 , 73-6",
+          "evidence": "المادة 3: تتمم المادة 73 من القانون رقم 90 - 11 المؤرخ في 21 أبريل سنة 1990 المشار إليه أعلاه بالمواد 73 - 1 و 73 - 2 و 73 - 4 و 73 - 5 و 73 - 6 التالية:",
+          "hop": 2
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "73",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Le licenciement intervient dans le cas de fautes graves commises par le travailleur, dans les conditions fixées par le règlement intérieur, qui détermine aussi les conditions dans lesquelles le travailleur concerné bénéficie de l'indemnité de licenciement. Le texte ne contient alors aucune liste légale de fautes graves : leur qualification relève du règlement intérieur de l'employeur, élaboré après avis des organes de participation (art. 75), qui fixe la qualification des fautes professionnelles, l'échelle des sanctions et les procédures (art. 77).",
+              "summary_ar": "تنظيم التسريح التأديبي في حالة ارتكاب خطأ جسيم وفق الشروط المحددة في القانون والنظام الداخلي.",
+              "source_ref": "JORA n° 17 du 25 avril 1990, p. 494 (édition française), art. 73 dans sa rédaction initiale"
+            },
+            {
+              "version": 2,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "2",
+              "action": "modified",
+              "summary_fr": "Réécriture de l'article : définition du licenciement disciplinaire pour faute grave et énumération de faits pouvant justifier un licenciement sans préavis ni indemnité, notamment le refus injustifié d'exécuter les instructions professionnelles, la divulgation d'informations professionnelles, la participation à un arrêt collectif illégal, la violence, les dégradations intentionnelles, le refus d'une réquisition légale et la consommation d'alcool ou de drogue sur le lieu de travail.",
+              "summary_ar": "إعادة صياغة المادة: تحديد التسريح التأديبي بسبب الخطأ الجسيم وذكر أفعال يمكن أن تبرر التسريح دون مهلة إخطار أو تعويض، مثل رفض تنفيذ التعليمات المهنية دون مبرر، وإفشاء المعلومات المهنية، والمشاركة في توقف جماعي غير قانوني، والعنف، والإضرار المتعمد بالممتلكات، ورفض تنفيذ تسخير قانوني، واستهلاك الكحول أو المخدرات في مكان العمل."
+            }
+          ]
+        },
+        {
+          "article": "73-1",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "La qualification de la faute grave tient notamment compte des circonstances de sa survenance, de son étendue et de sa gravité, du préjudice causé et de la conduite antérieure du travailleur envers le patrimoine de l'organisme employeur.",
+              "summary_ar": "عند تحديد الخطأ الجسيم وتكييفه، تؤخذ بعين الاعتبار ظروف وقوعه ومداه وخطورته والضرر الناتج عنه وسلوك العامل السابق تجاه ممتلكات المؤسسة المستخدمة."
+            }
+          ]
+        },
+        {
+          "article": "73-2",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Le licenciement disciplinaire doit respecter les procédures du règlement intérieur, notamment la notification écrite de la décision et l'audition du travailleur, qui peut se faire assister par un autre travailleur de son choix appartenant à l'organisme employeur.",
+              "summary_ar": "يجب أن يحترم التسريح التأديبي إجراءات النظام الداخلي، ولا سيما التبليغ الكتابي بقرار التسريح والاستماع إلى العامل، مع حقه في الاستعانة بعامل آخر يختاره من المؤسسة المستخدمة."
+            }
+          ]
+        },
+        {
+          "article": "73-3",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Tout licenciement individuel intervenu en violation des dispositions de la loi est présumé abusif, à charge pour l'employeur d'apporter la preuve du contraire.",
+              "summary_ar": "يُفترض أن كل تسريح فردي يتم بالمخالفة لأحكام القانون تعسفي، ويقع على عاتق صاحب العمل إثبات العكس."
+            }
+          ]
+        },
+        {
+          "article": "73-4",
+          "law": "90-11",
+          "current_status": "modified",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "En cas de licenciement présumé abusif ou effectué en violation des procédures légales ou conventionnelles obligatoires, le travailleur peut demander devant la juridiction compétente l'annulation de la décision et/ou des dommages-intérêts.",
+              "summary_ar": "في حالة التسريح المفترض تعسفياً أو المنفذ بالمخالفة للإجراءات القانونية أو الاتفاقية الإلزامية، يمكن للعامل طلب إلغاء قرار التسريح و/أو الحصول على تعويض عن الضرر أمام الجهة القضائية المختصة."
+            },
+            {
+              "version": 2,
+              "date": "1996-07-09",
+              "source": "ordonnance-96-21",
+              "source_article": "9",
+              "action": "modified",
+              "summary_fr": "En cas de violation des procédures obligatoires, le tribunal annule la décision, impose à l'employeur d'accomplir la procédure et accorde une compensation au moins égale au salaire que le travailleur aurait perçu s'il avait continué à travailler. Si le licenciement viole l'article 73, il est présumé abusif : le tribunal peut ordonner la réintégration avec maintien des avantages acquis ou, en cas de refus de l'une des parties, une compensation d'au moins six mois de salaire, sans préjudice des dommages-intérêts éventuels.",
+              "summary_ar": "عند مخالفة الإجراءات الإلزامية، تلغي المحكمة قرار التسريح وتلزم صاحب العمل باستكمال الإجراءات، مع تعويض لا يقل عن الأجر الذي كان العامل سيتقاضاه لو استمر في العمل. وإذا خالف التسريح المادة 73، فيُفترض أنه تعسفي؛ ويمكن للمحكمة الحكم بإعادة إدماج العامل مع الاحتفاظ بمزاياه المكتسبة، أو عند رفض أحد الطرفين، بتعويض لا يقل عن أجر ستة أشهر، دون الإخلال بالتعويضات الإضافية المحتملة."
+            }
+          ]
+        },
+        {
+          "article": "73-5",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Le travailleur licencié qui n'a pas commis de faute grave bénéficie d'un délai-congé dont la durée minimale est fixée par les conventions ou accords collectifs.",
+              "summary_ar": "يستفيد العامل المسرّح الذي لم يرتكب خطأ جسيماً من مهلة إخطار، ويُحدد الحد الأدنى لمدة هذه المهلة في الاتفاقيات أو الاتفاقات الجماعية."
+            }
+          ]
+        },
+        {
+          "article": "73-6",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1991-12-21",
+              "source": "loi-91-29",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Le travailleur licencié a droit, pendant la durée de son délai-congé, à deux heures par jour, cumulables et rémunérées, pour rechercher un autre emploi. L'organisme employeur peut s'acquitter de l'obligation de donner le délai-congé en versant au travailleur licencié une somme égale à la rémunération totale qu'il aurait perçue pendant le même temps. La cessation d'activité ne libère pas l'organisme employeur de son obligation de respecter le délai-congé.",
+              "summary_ar": "للعامل المسرّح الحق طوال مدة مهلة الإخطار في ساعتين يومياً، قابلتين للجمع ومدفوعتي الأجر، للبحث عن عمل آخر. ويمكن للهيئة المستخدمة الوفاء بالتزام منح مهلة الإخطار بدفع مبلغ للعامل المسرّح يعادل مجموع الأجر الذي كان سيتقاضاه خلال المدة نفسها. ولا يعفي توقف النشاط الهيئة المستخدمة من الالتزام باحترام مهلة الإخطار."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q19",
+      "question": "ما أثر الأمر رقم 97-03 على مدة العمل الأسبوعية والمواد من 22 إلى 26 من القانون 90-11؟",
+      "relations_used": [
+        {
+          "source_law": "97-03",
+          "source_article": "8",
+          "relation": "repeals",
+          "target_law": "90-11",
+          "target_articles": "22",
+          "target_articles_full": "22 à 26",
+          "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "22",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 2",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La durée légale du travail est fixée à 44 heures par semaine dans les conditions normales et répartie sur au moins cinq jours ouvrables.",
+              "summary_ar": "تُحدد المدة القانونية للعمل بـ44 ساعة أسبوعياً في ظروف العمل العادية، وتوزع على خمسة أيام عمل على الأقل."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouveau régime fixe la durée légale hebdomadaire à 40 heures dans les conditions normales, conformément à l'article 2 de l'ordonnance. L'entrée en vigueur de l'ordonnance est différée de deux mois après sa publication.",
+              "summary_ar": "أُلغيت بالمادة 8. ويحدد النظام الجديد المدة القانونية للعمل بـ40 ساعة أسبوعياً في الظروف العادية وفق المادة 2 من الأمر. وقد أُرجئ دخول الأمر حيز التنفيذ إلى شهرين بعد نشره."
+            }
+          ]
+        },
+        {
+          "article": "23",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 4",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La durée hebdomadaire du travail peut être réduite pour les travaux particulièrement pénibles ou dangereux, ou augmentée pour certains postes comportant des périodes d'inactivité. Les conventions ou accords collectifs déterminent les postes concernés et le niveau de réduction ou d'augmentation.",
+              "summary_ar": "يمكن تخفيض المدة الأسبوعية للعمل بالنسبة إلى الأعمال الشاقة أو الخطيرة بصفة خاصة، أو زيادتها لبعض المناصب التي تتخللها فترات عدم نشاط. وتحدد الاتفاقيات أو الاتفاقات الجماعية المناصب المعنية ومستوى التخفيض أو الزيادة."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouveau régime prévoit notamment, à l'article 4 de l'ordonnance 97-03, des possibilités de réduction ou d'augmentation de la durée hebdomadaire dans des situations déterminées.",
+              "summary_ar": "أُلغيت بالمادة 8. وينص النظام الجديد، ولا سيما المادة 4 من الأمر 97-03، على إمكان تخفيض أو زيادة المدة الأسبوعية في حالات محددة."
+            }
+          ]
+        },
+        {
+          "article": "24",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 5",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Dans les exploitations agricoles, la durée légale de travail de référence est fixée à 2.000 heures par année, réparties par périodes selon les nécessités de la région ou de l'activité.",
+              "summary_ar": "في الاستغلالات الزراعية، حُددت المدة المرجعية القانونية للعمل بـ2000 ساعة سنوياً، موزعة على فترات وفقاً لاحتياجات المنطقة أو طبيعة النشاط."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouvel article 5 de l'ordonnance 97-03 fixe la durée légale de référence dans les exploitations agricoles à 1.800 heures par année.",
+              "summary_ar": "أُلغيت بالمادة 8. وتحدد المادة 5 الجديدة من الأمر 97-03 المدة المرجعية القانونية للعمل في الاستغلالات الزراعية بـ1800 ساعة سنوياً."
+            }
+          ]
+        },
+        {
+          "article": "25",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 6",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "Lorsque les horaires sont effectués en séance continue, l'employeur doit aménager une pause ne dépassant pas une heure, dont une demi-heure est considérée comme temps de travail.",
+              "summary_ar": "عندما يُنظم العمل بنظام الحصة المستمرة، يجب على صاحب العمل توفير فترة استراحة لا تتجاوز ساعة واحدة، تُحسب نصف ساعة منها ضمن وقت العمل."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouvel article 6 de l'ordonnance 97-03 prévoit également une pause maximale d'une heure en séance continue, dont une demi-heure est considérée comme temps de travail.",
+              "summary_ar": "أُلغيت بالمادة 8. وتنص المادة 6 الجديدة من الأمر 97-03 كذلك على استراحة لا تتجاوز ساعة في نظام الحصة المستمرة، تُحسب نصف ساعة منها ضمن وقت العمل."
+            }
+          ]
+        },
+        {
+          "article": "26",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 7",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "L'amplitude journalière du travail ne doit en aucune façon dépasser douze heures.",
+              "summary_ar": "يجب ألا يتجاوز الامتداد اليومي للعمل بأي حال اثنتي عشرة ساعة."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouvel article 7 de l'ordonnance 97-03 maintient une limite maximale de douze heures pour l'amplitude journalière du travail effectif.",
+              "summary_ar": "أُلغيت بالمادة 8. وتحافظ المادة 7 الجديدة من الأمر 97-03 على حد أقصى قدره اثنتا عشرة ساعة للامتداد اليومي للعمل الفعلي."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q20",
+      "question": "ما المواد التي أضافها القانون رقم 22-16 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "relations_used": [
+        {
+          "source_law": "22-16",
+          "source_article": "2",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6",
+          "target_articles_full": "56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6",
+          "evidence": "— Les dispositions de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées par les articles 56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6, rédigés comme suit : « Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "22-16",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "64",
+          "target_articles_full": "64",
+          "evidence": "— Les dispositions de l’article 64 de la loi n° 90-11 du 21 avril 1990, susvisée, sont complétées comme suit : « Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "56 bis",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "Le travailleur a droit, une fois durant sa carrière professionnelle, à un congé non rémunéré pour création d'entreprise. Il peut également recourir au travail à temps partiel pour création d'entreprise.",
+              "summary_ar": "يحق للعامل، مرة واحدة خلال مساره المهني، الحصول على عطلة غير مدفوعة الأجر لإنشاء مؤسسة. كما يمكنه اللجوء إلى العمل بدوام جزئي من أجل إنشاء مؤسسة."
+            }
+          ]
+        },
+        {
+          "article": "56 bis 1",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "La durée du congé ou du travail à temps partiel pour création d'entreprise est fixée à une année au maximum. Elle peut être prorogée exceptionnellement pour une durée maximale de six mois sur justification du travailleur.",
+              "summary_ar": "تحدد مدة العطلة أو العمل بدوام جزئي لإنشاء مؤسسة بسنة واحدة كحد أقصى، ويمكن تمديدها استثنائياً لمدة لا تتجاوز ستة أشهر بناءً على مبررات يقدمها العامل."
+            }
+          ]
+        },
+        {
+          "article": "56 bis 2",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "Pour nécessité de service, l'employeur peut, après avis du comité de participation, reporter le départ en congé ou le recours au temps partiel pour création d'entreprise de six mois au maximum lorsque l'absence risque de causer un préjudice majeur à l'entreprise.",
+              "summary_ar": "يمكن لصاحب العمل، لضرورة المصلحة وبعد أخذ رأي لجنة المشاركة، تأجيل بداية العطلة أو العمل بدوام جزئي لإنشاء مؤسسة لمدة لا تتجاوز ستة أشهر إذا كان غياب العامل قد يسبب ضرراً كبيراً للمؤسسة."
+            }
+          ]
+        },
+        {
+          "article": "56 bis 3",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "Le congé pour création d'entreprise suspend la rémunération ainsi que les droits liés à l'ancienneté et à l'avancement, tout en préservant les droits acquis liés au poste. La couverture de sécurité sociale est maintenue selon les modalités réglementaires.",
+              "summary_ar": "تؤدي عطلة إنشاء المؤسسة إلى توقيف الأجر والحقوق المرتبطة بالأقدمية والترقية، مع الحفاظ على الحقوق المكتسبة المرتبطة بمنصب العمل. وتستمر التغطية في مجال الضمان الاجتماعي وفق الكيفيات التنظيمية."
+            }
+          ]
+        },
+        {
+          "article": "56 bis 4",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "Si le projet n'est pas réalisé dans les délais fixés, le travailleur peut demander sa réintégration dans son poste ou son réemploi à temps plein au moins un mois avant l'expiration du congé ou de la période de travail à temps partiel.",
+              "summary_ar": "إذا لم يتحقق المشروع في الآجال المحددة، يمكن للعامل طلب إعادة إدماجه في منصبه أو إعادة تشغيله بدوام كامل، وذلك قبل شهر واحد على الأقل من انتهاء العطلة أو فترة العمل بدوام جزئي."
+            }
+          ]
+        },
+        {
+          "article": "56 bis 5",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "La relation de travail prend fin lorsque le travailleur crée son entreprise et, le cas échéant, n'a pas présenté sa demande de réintégration dans les délais prévus à l'article 56 bis 4.",
+              "summary_ar": "تنتهي علاقة العمل عندما ينشئ العامل مؤسسته، ولا سيما إذا لم يقدم طلب إعادة الإدماج ضمن الآجال المحددة في المادة 56 مكرر 4."
+            }
+          ]
+        },
+        {
+          "article": "56 bis 6",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "Le travailleur qui souhaite créer une entreprise peut bénéficier des avantages et aides accordés dans le cadre des dispositifs publics de création et d'extension d'activités.",
+              "summary_ar": "يمكن للعامل الراغب في إنشاء مؤسسة الاستفادة من الامتيازات والمساعدات الممنوحة في إطار أجهزة الدولة المخصصة لإنشاء الأنشطة وتوسيعها."
+            }
+          ]
+        },
+        {
+          "article": "64",
+          "law": "90-11",
+          "current_status": "completed",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La suspension de la relation de travail intervient de droit par l'effet de : l'accord mutuel des parties ; les congés de maladie ou assimilés prévus par la législation de sécurité sociale ; l'accomplissement des obligations du service national et des périodes de maintien ou d'entretien dans la réserve ; l'exercice d'une charge publique élective ; la privation de liberté du travailleur tant qu'une condamnation définitive n'a pas été prononcée ; une décision disciplinaire suspensive d'exercice de fonction ; l'exercice du droit de grève ; le congé sans solde.",
+              "summary_ar": "تعلق علاقة العمل قانوناً للأسباب التالية: اتفاق الطرفين المتبادل؛ عطل مرضية أو ما يماثلها كتلك التي ينص عليها التشريع والتنظيم المتعلقان بالضمان الاجتماعي؛ أداء التزامات الخدمة الوطنية وفترات الإبقاء ضمن قوات الاحتياط أو التدريب في إطارها؛ ممارسة مهمة انتخابية عمومية؛ حرمان العامل من الحرية ما لم يصدر ضده حكم قضائي نهائي؛ صدور قرار تأديبي يعلق ممارسة الوظيفة؛ ممارسة حق الإضراب؛ عطلة بدون أجر."
+            },
+            {
+              "version": 2,
+              "date": "2022-07-20",
+              "source": "loi-22-16",
+              "source_article": "3",
+              "action": "completed",
+              "summary_fr": "Ajout d'un neuvième cas de suspension de plein droit de la relation de travail : le congé pour création d'entreprise, inséré après le congé sans solde (droit instauré par l'article 56 bis de la loi 90-11, ajouté par l'article 2 de la même loi).",
+              "summary_ar": "إضافة حالة تاسعة لتعليق علاقة العمل بقوة القانون، هي العطلة لإنشاء مؤسسة، وتأتي بعد العطلة بدون أجر (وهو حق استُحدث بالمادة 56 مكرر المضافة بموجب المادة 2 من القانون نفسه).",
+              "source_ref": "JORA n° 49 du 20 juillet 2022, p. 11, art. 3 de la loi n° 22-16 du 20 juillet 2022 (édition française)",
+              "source_url": "https://www.joradp.dz/FTP/jo-francais/2022/F2022049.pdf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q21",
+      "question": "ما هي حقوق العامل في حالة التسريح التعسفي؟",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q22",
+      "question": "هل يجب عرض النزاع الفردي في العمل على مكتب المصالحة قبل رفع دعوى أمام المحكمة؟",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q23",
+      "question": "ما هي الحقوق الأساسية للعامل في إطار علاقة العمل؟",
+      "relations_used": [],
+      "versions_used": []
+    },
+    {
+      "question_id": "Q24",
+      "question": "ما هي مدة العمل القانونية الأسبوعية في الجزائر؟",
+      "relations_used": [
+        {
+          "source_law": "97-03",
+          "source_article": "8",
+          "relation": "repeals",
+          "target_law": "90-11",
+          "target_articles": "22",
+          "target_articles_full": "22 à 26",
+          "evidence": "— Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "22",
+          "law": "90-11",
+          "current_status": "repealed",
+          "replaced_by": "ordonnance-97-03, article 2",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1990-04-21",
+              "source": "loi-90-11",
+              "action": "original",
+              "summary_fr": "La durée légale du travail est fixée à 44 heures par semaine dans les conditions normales et répartie sur au moins cinq jours ouvrables.",
+              "summary_ar": "تُحدد المدة القانونية للعمل بـ44 ساعة أسبوعياً في ظروف العمل العادية، وتوزع على خمسة أيام عمل على الأقل."
+            },
+            {
+              "version": 2,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-03",
+              "source_article": "8",
+              "action": "repealed",
+              "summary_fr": "Abrogé par l'article 8. Le nouveau régime fixe la durée légale hebdomadaire à 40 heures dans les conditions normales, conformément à l'article 2 de l'ordonnance. L'entrée en vigueur de l'ordonnance est différée de deux mois après sa publication.",
+              "summary_ar": "أُلغيت بالمادة 8. ويحدد النظام الجديد المدة القانونية للعمل بـ40 ساعة أسبوعياً في الظروف العادية وفق المادة 2 من الأمر. وقد أُرجئ دخول الأمر حيز التنفيذ إلى شهرين بعد نشره."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q25",
+      "question": "ما المواد التي أضافها الأمر رقم 97-02 إلى القانون 90-11، وما الموضوع الذي تتناوله؟",
+      "relations_used": [
+        {
+          "source_law": "97-02",
+          "source_article": "2",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "52 bis",
+          "target_articles_full": "52 bis",
+          "evidence": "— Il est inséré dans la loi n° 90-11 du 21 avril 1990 un article 52 bis, rédigé comme suit: \"Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "97-02",
+          "source_article": "3",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "52 ter",
+          "target_articles_full": "52 ter",
+          "evidence": "— Il est inséré dans la loi n° 90:11 du 21 avril 1990 un article 52 ter , rédigé comme suit : \"Art.",
+          "hop": 1
+        },
+        {
+          "source_law": "97-02",
+          "source_article": "4",
+          "relation": "completes",
+          "target_law": "90-11",
+          "target_articles": "52 quater",
+          "target_articles_full": "52 quater",
+          "evidence": "— Il est inséré dans la loi n° 90-11 du 21 avril 1990 un article 52 quater , rédigé comme suit: \"Art.",
+          "hop": 1
+        }
+      ],
+      "versions_used": [
+        {
+          "article": "52 bis",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-02",
+              "source_article": "2",
+              "action": "added",
+              "summary_fr": "L'indemnité de congé annuel due aux travailleurs des professions, branches et secteurs d'activité qui ne sont pas habituellement occupés d'une façon continue par un même organisme employeur au cours de la période retenue pour l'appréciation du droit au congé est payée par une caisse spécifique. Les organismes employeurs concernés doivent obligatoirement s'affilier à cette caisse. Les professions, branches et secteurs d'activité concernés sont fixés par voie réglementaire.",
+              "summary_ar": "تُدفع منحة العطلة السنوية المستحقة للعاملين في المهن والفروع وقطاعات النشاط التي لا يُشغَّل عمالها عادةً بصفة مستمرة لدى الهيئة المستخدمة نفسها خلال الفترة المعتمدة لتقدير الحق في العطلة، عن طريق صندوق خاص. ويجب على الهيئات المستخدمة المعنية الانتساب إلى هذا الصندوق. وتُحدد المهن والفروع وقطاعات النشاط المعنية عن طريق التنظيم."
+            }
+          ]
+        },
+        {
+          "article": "52 ter",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-02",
+              "source_article": "3",
+              "action": "added",
+              "summary_fr": "Les dépenses afférentes au paiement de l'indemnité de congé prévue à l'article 52 bis, ainsi que les frais de gestion, sont couverts par une cotisation à la charge exclusive des organismes employeurs. Le taux et les modalités de recouvrement de cette cotisation sont fixés par voie réglementaire.",
+              "summary_ar": "تُغطى النفقات المتعلقة بدفع منحة العطلة المنصوص عليها في المادة 52 مكرر، إضافةً إلى مصاريف التسيير، باشتراك تتحمله الهيئات المستخدمة حصرياً. ويُحدد معدل هذا الاشتراك وكيفيات تحصيله عن طريق التنظيم."
+            }
+          ]
+        },
+        {
+          "article": "52 quater",
+          "law": "90-11",
+          "current_status": "in_force",
+          "versions": [
+            {
+              "version": 1,
+              "date": "1997-01-11",
+              "source": "ordonnance-97-02",
+              "source_article": "4",
+              "action": "added",
+              "summary_fr": "La création de la caisse spécifique chargée de l'indemnité de congé annuel ainsi que ses conditions et modalités de fonctionnement sont fixées par voie réglementaire.",
+              "summary_ar": "يُحدد عن طريق التنظيم إنشاء الصندوق الخاص المكلف بتعويض العطلة السنوية وشروط وكيفيات عمله."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "question_id": "Q26",
+      "question": "ما هي مهام مفتشية العمل واختصاصاتها؟",
+      "relations_used": [],
+      "versions_used": []
+    }
+  ]
+}

@@ -20,6 +20,7 @@ CORPUS_FILE = ROOT / "data" / "corpus_index.csv"
 ARTICLES_FILE = ROOT / "data" / "processed" / "articles_all.json"
 VERSIONS_FILE = ROOT / "data" / "processed" / "article_versions.json"
 RELATIONS_FILE = ROOT / "data" / "processed" / "relations.json"
+DIVERGENCES_FILE = ROOT / "data" / "processed" / "divergences_ar_fr.json"
 
 OUTPUT_FILE = ROOT / "data" / "processed" / "knowledge_graph.graphml"
 
@@ -128,6 +129,7 @@ def build_graph():
     articles_data = load_json(ARTICLES_FILE)
     versions_data = load_json(VERSIONS_FILE)
     relations_data = load_json(RELATIONS_FILE)
+    divergences_data = load_json(DIVERGENCES_FILE)
 
 
     number_to_id = {}
@@ -662,6 +664,39 @@ def build_graph():
                     "REPEALS": "repealed"
                 }[relation]
             )
+
+
+    # ============================================================
+    # 11.5 ADD OFFICIAL-EDITION DIVERGENCES
+    # ============================================================
+
+    for divergence in divergences_data:
+        law = str(divergence.get("law", "")).strip()
+        article = str(divergence.get("article", "")).strip()
+        if not law or not article:
+            continue
+
+        law_id = get_law_id(law)
+        if law_id is None:
+            raise ValueError(
+                f"Expected divergence node does not exist: "
+                f"L-{law}:{article}"
+            )
+
+        node_id = article_id(law_id, article)
+        if not G.has_node(node_id):
+            raise ValueError(
+                f"Expected divergence node does not exist: {node_id}"
+            )
+
+        G.nodes[node_id].update(clean_attributes({
+            "divergence_ar_fr": "true",
+            "divergence_value_ar": divergence.get("value_ar"),
+            "divergence_value_fr": divergence.get("value_fr"),
+            "divergence_ref_ar": divergence.get("ref_ar"),
+            "divergence_ref_fr": divergence.get("ref_fr"),
+            "reference_edition": divergence.get("reference_edition"),
+        }))
 
 
     # ============================================================
