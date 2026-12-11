@@ -2,9 +2,10 @@
   "summary": {
     "in_scope_questions": 26,
     "with_named_version": 12,
-    "with_reported_conflict": 3,
+    "with_reported_conflict": 4,
     "conflicts_by_kind": {
-      "repealed": 4
+      "repealed": 4,
+      "divergence_ar_fr": 1
     }
   },
   "questions": [
@@ -905,8 +906,13 @@
           "date": null,
           "source": null,
           "status": "no_history",
-          "rule": null,
-          "conflict": null
+          "rule": "R12",
+          "conflict": "divergence_ar_fr",
+          "values": {
+            "ar": "الأمر رقم 71-74 المؤرخ في 16 نوفمبر سنة 1971",
+            "fr": "ordonnance n° 71-74 du 8 novembre 1971"
+          },
+          "reference_edition": "ar"
         },
         {
           "law": "91-29",
