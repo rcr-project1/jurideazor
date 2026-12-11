@@ -59,10 +59,5 @@ Developed the legal reasoning engine (`src/search/engine.py`) and integrated it 
 
 ---
 
-## Week 6 (18/12/2026) - Agent, Platform & Defense
-**Focus:** Autonomous step chaining, final platform preparation, report, defense prep.
-
-- **Nouha HAROUDI:**
-- **Hadil BOUKHALFA:**
-- **Rania Halima BENZERAFA:**
-- **Malak ALIOUAT:**
+## Week 6 (18/12/2026) - Cancelled
+Cancelled by the teacher (announcement of 11/12/2026): no week 6 report, no autonomous agent, no mandatory real tool and no new features. The project ends with the week 5 deposit (12/12/2026 at 12:00) and the defense on 13 or 14/12/2026 (15-minute live demo through a simple web interface, all members present).
