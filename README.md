@@ -85,6 +85,20 @@ python src/search/pipeline.py "Quelle est la durée légale du travail ?" --no-l
 
 Une question hors du droit du travail est refusée avant l'appel au LLM (seuil E5 dans `src/search/scope_threshold.json`, recalculé par `python eval/calibrate_scope.py`).
 
+## Interface web
+
+Interface Streamlit (`app/streamlit_app.py`) construite sur le même pipeline (`run_traced`). Depuis la racine du dépôt :
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+- **Poser une question** : réponse au format (a)-(d) et trace en 5 onglets (Étapes, Sources, Graphe, Règles et versions, Citations vérifiées) ; option « Comparer avec le LLM seul » ; option « Sans appel au LLM » (recherche, règles et calculs seulement, sans clé).
+- **Questions neuves** : les 10 questions jamais utilisées pour régler le système (`eval/held_out_questions.json`), recherche E5 sans appel au LLM.
+- **Résultats et limites** : chiffres lus dans `eval/week5_traces.json`.
+
+Les questions déjà posées sont servies par le cache (`data/llm_cache/responses.jsonl`) ; une nouvelle question demande une clé Groq.
+
 ## Évaluation
 
 ```bash

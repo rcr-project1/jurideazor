@@ -8,7 +8,7 @@ Journal de l'usage des outils d'intelligence artificielle dans le projet Juridea
 |---|---|---|
 | ChatGPT (OpenAI), site web | Explications, aide à la rédaction, relecture de scripts | Le code est relu et exécuté ; les tests passent |
 | Claude (Anthropic), site web | Écrire et relire du code et des scripts (pipeline, trace, format de réponse, cache, jeu de test, filtre hors périmètre, vérificateur de citations), rédiger et relire les rapports et les guides de l'équipe, vérifier les chiffres et les commits des rapports | Chaque chiffre est remesuré par un script ; chaque correction OCR et chaque écart AR/FR est relu sur les PDF du JORADP;Chaque étape relue, testée et vérifiée avant chaque commit |
-| GitHub Copilot | Aide au code du graphe et de GraphRAG | Tests du graphe et de la trace ; relecture de la PR #71 |
+| GitHub Copilot et OpenCode | Vibe coding : aide au code du graphe et de GraphRAG, et interface web Streamlit (`app/streamlit_app.py`) | Tests du graphe et de la trace ; relecture de la PR #71 ; interface testée sur les questions de la démonstration, chiffres affichés lus dans les fichiers de résultats |
 
 Contenus rédigés avec l'aide de l'IA, puis vérifiés par l'équipe :
 - les réponses attendues et les points clés des 30 questions de test (`eval/test_questions.json`) : écrits à partir du texte des articles du corpus, relus par l'équipe ;
